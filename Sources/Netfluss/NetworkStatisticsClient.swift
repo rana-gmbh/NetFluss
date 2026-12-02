@@ -55,6 +55,18 @@ final class NetworkStatisticsClient {
         var tx: UInt64
     }
 
+    /// Pending bytes awaiting owner/address resolution, split by whether
+    /// local-network filtering was active when those bytes were observed so
+    /// toggling the preference only applies from now on.
+    struct PendingFlowCounts: Equatable, Sendable {
+        var unfiltered = FlowCounts(rx: 0, tx: 0)
+        var filtered = FlowCounts(rx: 0, tx: 0)
+
+        var isEmpty: Bool {
+            unfiltered.rx == 0 && unfiltered.tx == 0 && filtered.rx == 0 && filtered.tx == 0
+        }
+    }
+
     struct Endpoint: Equatable, Sendable {
         /// Numeric address; nil while unbound or unconnected (`*`).
         let host: String?
@@ -194,7 +206,7 @@ final class NetworkStatisticsClient {
     /// Bytes of flows whose owner wasn't known yet, handed to the app once it
     /// is: browsers open many short connections, so dropping a flow's first
     /// second loses much of their traffic.
-    private var unattributed: [UInt64: FlowCounts] = [:]
+    private var unattributed: [UInt64: PendingFlowCounts] = [:]
     /// Flows the kernel reported closed since the last poll. Their final counts
     /// are still folded in once before they are forgotten.
     private var removedSrcrefs: Set<UInt64> = []
@@ -202,6 +214,11 @@ final class NetworkStatisticsClient {
     /// yet, emitted once it has one: otherwise a connection would show up as
     /// one row under "*" and another under its host.
     private var heldFlowBytes: [UInt64: FlowCounts] = [:]
+    /// App bytes of TCP flows whose descriptor has no remote address yet while
+    /// local-network filtering is on, attributed or discarded once it has one.
+    private var heldAppBytes: [UInt64: FlowCounts] = [:]
+    private var excludeLocalNetwork = false
+    private var localClassifier = LocalNetworkClassifier.shared
     private var ifNameCache: [UInt32: String] = [:]
     private let loopbackIndex = if_nametoindex("lo0")
     private static let descriptorRequestsPerPoll = 64
@@ -253,6 +270,22 @@ final class NetworkStatisticsClient {
             let totals = pendingAppTotals
             pendingAppTotals.removeAll(keepingCapacity: true)
             return totals
+        }
+    }
+
+    /// Excludes local-network flows from Top Apps and per-app statistics.
+    /// Leaves `rxFallback` and Network Slice (`onFlowSample`) unfiltered.
+    func setExcludeLocalNetwork(_ enabled: Bool) {
+        queue.async { [weak self] in
+            self?.excludeLocalNetwork = enabled
+        }
+    }
+
+    /// Updates the cached classifier (including active interface subnets) used
+    /// when local-network filtering is enabled.
+    func setLocalNetworkClassifier(_ classifier: LocalNetworkClassifier) {
+        queue.async { [weak self] in
+            self?.localClassifier = classifier
         }
     }
 
@@ -350,6 +383,7 @@ final class NetworkStatisticsClient {
         unattributed.removeAll(keepingCapacity: false)
         removedSrcrefs.removeAll(keepingCapacity: false)
         heldFlowBytes.removeAll(keepingCapacity: false)
+        heldAppBytes.removeAll(keepingCapacity: false)
         baselined = false
         warmupPolls = 0
         lastPollAt = nil
@@ -577,63 +611,23 @@ final class NetworkStatisticsClient {
         let now = Date()
         let resolveOwners = needsOwners
         let wantFlows = resolveOwners && demands.contains(.networkSlice) && onFlowSample != nil
-        var intervalRx: UInt64 = 0
-        var intervalRxByIf: [UInt32: UInt64] = [:]
-        var appDeltas: [String: (rx: UInt64, tx: UInt64)] = [:]
-        var flows: [FlowSample] = []
-        var unresolved: [(srcref: UInt64, bytes: UInt64)] = []
-        var addressless: [(srcref: UInt64, bytes: UInt64)] = []
 
         if resolveOwners { ProcessNetworkSampler.clearNameCacheIfNeeded() }
-        for (ref, counts) in currentCounts {
-            let delta = Self.flowDelta(current: counts, previous: lastCounts[ref])
-            guard let descriptor = descriptors[ref] else {
-                unresolved.append((ref, delta.rx &+ delta.tx))
-                // Owner unknown: the total gets the bytes now, the app later.
-                intervalRx &+= delta.rx
-                if baselined, delta.rx > 0 || delta.tx > 0 {
-                    let held = unattributed[ref] ?? FlowCounts(rx: 0, tx: 0)
-                    unattributed[ref] = FlowCounts(rx: held.rx &+ delta.rx, tx: held.tx &+ delta.tx)
-                }
-                continue
-            }
-            let held = unattributed.removeValue(forKey: ref) ?? FlowCounts(rx: 0, tx: 0)
-            // Local IPC is not network traffic, and lo0 is not in the totals (#54).
-            if descriptor.ifindex == loopbackIndex
-                || (Self.isLoopback(descriptor.local) && Self.isLoopback(descriptor.remote)) { continue }
-            guard delta.rx > 0 || delta.tx > 0 || held.rx > 0 || held.tx > 0 else { continue }
-            intervalRx &+= delta.rx
-            if delta.rx > 0 {
-                intervalRxByIf[descriptor.ifindex, default: 0] &+= delta.rx
-            }
-            guard resolveOwners, descriptor.pid > 0 else { continue }
-            let name = descriptor.appName ?? appName(for: descriptor)
-            let rx = delta.rx &+ held.rx
-            let tx = delta.tx &+ held.tx
-            let existing = appDeltas[name] ?? (rx: 0, tx: 0)
-            appDeltas[name] = (existing.rx &+ rx, existing.tx &+ tx)
-            if descriptor.protocolName == "TCP", descriptor.remote?.host == nil {
-                // Described before it connected: ask again for the addresses.
-                addressless.append((ref, rx &+ tx))
-                if wantFlows {
-                    let flowHeld = heldFlowBytes[ref] ?? FlowCounts(rx: 0, tx: 0)
-                    heldFlowBytes[ref] = FlowCounts(rx: flowHeld.rx &+ rx, tx: flowHeld.tx &+ tx)
-                }
-                continue
-            }
-            if wantFlows {
-                let flowHeld = heldFlowBytes.removeValue(forKey: ref) ?? FlowCounts(rx: 0, tx: 0)
-                flows.append(FlowSample(
-                    id: Self.flowID(descriptor),
-                    appName: name,
-                    protocolName: descriptor.protocolName,
-                    local: descriptor.local,
-                    remote: descriptor.remote,
-                    rx: rx &+ flowHeld.rx,
-                    tx: tx &+ flowHeld.tx
-                ))
-            }
-        }
+        let result = Self.accumulatePoll(
+            currentCounts: currentCounts,
+            lastCounts: lastCounts,
+            descriptors: descriptors,
+            unattributed: &unattributed,
+            heldAppBytes: &heldAppBytes,
+            heldFlowBytes: &heldFlowBytes,
+            baselined: baselined,
+            resolveOwners: resolveOwners,
+            wantFlows: wantFlows,
+            excludeLocalNetwork: excludeLocalNetwork,
+            localClassifier: localClassifier,
+            loopbackIndex: loopbackIndex,
+            resolveAppName: appName(for:)
+        )
         lastCounts = currentCounts
         for ref in removedSrcrefs {
             currentCounts.removeValue(forKey: ref)
@@ -641,15 +635,16 @@ final class NetworkStatisticsClient {
             descriptors.removeValue(forKey: ref)
             descRequestedAt.removeValue(forKey: ref)
             unattributed.removeValue(forKey: ref)
+            heldAppBytes.removeValue(forKey: ref)
             heldFlowBytes.removeValue(forKey: ref)
         }
         removedSrcrefs.removeAll(keepingCapacity: true)
 
         if baselined {
             let elapsed = max(now.timeIntervalSince(lastPollAt ?? now), 0.001)
-            let totalRate = Double(intervalRx) / elapsed
+            let totalRate = Double(result.intervalRx) / elapsed
             var ratesByName: [String: Double] = [:]
-            for (ifindex, bytes) in intervalRxByIf {
+            for (ifindex, bytes) in result.intervalRxByIf {
                 guard let name = interfaceName(for: ifindex) else { continue }
                 ratesByName[name] = Double(bytes) / elapsed
             }
@@ -657,14 +652,14 @@ final class NetworkStatisticsClient {
                 DispatchQueue.main.async { onSample(totalRate, ratesByName, now) }
             }
             if resolveOwners, demands.contains(.topApps), let onAppSample {
-                let apps = ProcessNetworkSampler.rates(from: appDeltas, elapsed: elapsed, limit: .max)
+                let apps = ProcessNetworkSampler.rates(from: result.appDeltas, elapsed: elapsed, limit: .max)
                 DispatchQueue.main.async { onAppSample(apps, now) }
             }
             if wantFlows, let onFlowSample {
-                DispatchQueue.main.async { onFlowSample(flows, elapsed, now) }
+                DispatchQueue.main.async { onFlowSample(result.flows, elapsed, now) }
             }
             if resolveOwners, demands.contains(.statistics) {
-                for (name, delta) in appDeltas {
+                for (name, delta) in result.appDeltas {
                     let total = pendingAppTotals[name] ?? FlowCounts(rx: 0, tx: 0)
                     pendingAppTotals[name] = FlowCounts(rx: total.rx &+ delta.rx, tx: total.tx &+ delta.tx)
                 }
@@ -683,8 +678,131 @@ final class NetworkStatisticsClient {
 
         // Request fresh counts for the next interval.
         query()
-        requestDescriptors(for: unresolved, retryAfter: Self.descriptorRetryInterval, at: now)
-        requestDescriptors(for: addressless, retryAfter: Self.addresslessRetryInterval, at: now)
+        requestDescriptors(for: result.unresolved, retryAfter: Self.descriptorRetryInterval, at: now)
+        requestDescriptors(for: result.addressless, retryAfter: Self.addresslessRetryInterval, at: now)
+    }
+
+    struct PollResult {
+        var intervalRx: UInt64 = 0
+        var intervalRxByIf: [UInt32: UInt64] = [:]
+        var appDeltas: [String: (rx: UInt64, tx: UInt64)] = [:]
+        var flows: [FlowSample] = []
+        var unresolved: [(srcref: UInt64, bytes: UInt64)] = []
+        var addressless: [(srcref: UInt64, bytes: UInt64)] = []
+    }
+
+    /// Pure per-poll accumulation step shared by `pollLocked()` and unit tests.
+    static func accumulatePoll(
+        currentCounts: [UInt64: FlowCounts],
+        lastCounts: [UInt64: FlowCounts],
+        descriptors: [UInt64: FlowDescriptor],
+        unattributed: inout [UInt64: PendingFlowCounts],
+        heldAppBytes: inout [UInt64: FlowCounts],
+        heldFlowBytes: inout [UInt64: FlowCounts],
+        baselined: Bool,
+        resolveOwners: Bool,
+        wantFlows: Bool,
+        excludeLocalNetwork: Bool,
+        localClassifier: LocalNetworkClassifier,
+        loopbackIndex: UInt32,
+        resolveAppName: (FlowDescriptor) -> String
+    ) -> PollResult {
+        var result = PollResult()
+        for (ref, counts) in currentCounts {
+            let delta = Self.flowDelta(current: counts, previous: lastCounts[ref])
+            guard let descriptor = descriptors[ref] else {
+                result.unresolved.append((ref, delta.rx &+ delta.tx))
+                // Owner unknown: the total gets the bytes now, the app later.
+                result.intervalRx &+= delta.rx
+                if baselined, delta.rx > 0 || delta.tx > 0 {
+                    var pending = unattributed[ref] ?? PendingFlowCounts()
+                    if excludeLocalNetwork {
+                        pending.filtered = FlowCounts(rx: pending.filtered.rx &+ delta.rx, tx: pending.filtered.tx &+ delta.tx)
+                    } else {
+                        pending.unfiltered = FlowCounts(rx: pending.unfiltered.rx &+ delta.rx, tx: pending.unfiltered.tx &+ delta.tx)
+                    }
+                    unattributed[ref] = pending
+                }
+                continue
+            }
+            let pending = unattributed.removeValue(forKey: ref) ?? PendingFlowCounts()
+            // Local IPC is not network traffic, and lo0 is not in the totals (#54).
+            if descriptor.ifindex == loopbackIndex
+                || (Self.isLoopback(descriptor.local) && Self.isLoopback(descriptor.remote)) {
+                heldAppBytes.removeValue(forKey: ref)
+                heldFlowBytes.removeValue(forKey: ref)
+                continue
+            }
+            let hasNewBytes = delta.rx > 0 || delta.tx > 0 || !pending.isEmpty
+            let hasHeldApp = heldAppBytes[ref] != nil
+            let hasHeldFlow = wantFlows && heldFlowBytes[ref] != nil
+            guard hasNewBytes || hasHeldApp || hasHeldFlow else { continue }
+            result.intervalRx &+= delta.rx
+            if delta.rx > 0 {
+                result.intervalRxByIf[descriptor.ifindex, default: 0] &+= delta.rx
+            }
+            guard resolveOwners, descriptor.pid > 0 else { continue }
+            let name = descriptor.appName ?? resolveAppName(descriptor)
+            let unfilteredRx = pending.unfiltered.rx &+ (excludeLocalNetwork ? 0 : delta.rx)
+            let unfilteredTx = pending.unfiltered.tx &+ (excludeLocalNetwork ? 0 : delta.tx)
+            let filteredRx = pending.filtered.rx &+ (excludeLocalNetwork ? delta.rx : 0)
+            let filteredTx = pending.filtered.tx &+ (excludeLocalNetwork ? delta.tx : 0)
+            let totalRx = unfilteredRx &+ filteredRx
+            let totalTx = unfilteredTx &+ filteredTx
+            if descriptor.protocolName == "TCP", descriptor.remote?.host == nil {
+                // Described before it connected: ask again for the addresses.
+                if unfilteredRx > 0 || unfilteredTx > 0 {
+                    let existing = result.appDeltas[name] ?? (rx: 0, tx: 0)
+                    result.appDeltas[name] = (existing.rx &+ unfilteredRx, existing.tx &+ unfilteredTx)
+                }
+                if baselined, filteredRx > 0 || filteredTx > 0 {
+                    let appHeld = heldAppBytes[ref] ?? FlowCounts(rx: 0, tx: 0)
+                    heldAppBytes[ref] = FlowCounts(rx: appHeld.rx &+ filteredRx, tx: appHeld.tx &+ filteredTx)
+                }
+                if wantFlows, baselined, totalRx > 0 || totalTx > 0 {
+                    let flowHeld = heldFlowBytes[ref] ?? FlowCounts(rx: 0, tx: 0)
+                    heldFlowBytes[ref] = FlowCounts(rx: flowHeld.rx &+ totalRx, tx: flowHeld.tx &+ totalTx)
+                }
+                let heldAppTotal = heldAppBytes[ref].map { $0.rx &+ $0.tx } ?? 0
+                let heldFlowTotal = heldFlowBytes[ref].map { $0.rx &+ $0.tx } ?? 0
+                result.addressless.append((ref, max(totalRx &+ totalTx, max(heldAppTotal, heldFlowTotal))))
+                continue
+            }
+            let appHeld = heldAppBytes.removeValue(forKey: ref) ?? FlowCounts(rx: 0, tx: 0)
+            let pendingFilteredRx = filteredRx &+ appHeld.rx
+            let pendingFilteredTx = filteredTx &+ appHeld.tx
+            let isLocalFlow: Bool
+            if let remoteHost = descriptor.remote?.host,
+               pendingFilteredRx > 0 || pendingFilteredTx > 0 {
+                isLocalFlow = localClassifier.isLocalAddress(remoteHost)
+            } else {
+                // Unconnected UDP sockets have no remote address; count as internet.
+                isLocalFlow = false
+            }
+            let appRx = unfilteredRx &+ (isLocalFlow ? 0 : pendingFilteredRx)
+            let appTx = unfilteredTx &+ (isLocalFlow ? 0 : pendingFilteredTx)
+            if appRx > 0 || appTx > 0 {
+                let existing = result.appDeltas[name] ?? (rx: 0, tx: 0)
+                result.appDeltas[name] = (existing.rx &+ appRx, existing.tx &+ appTx)
+            }
+            if wantFlows {
+                let flowHeld = heldFlowBytes.removeValue(forKey: ref) ?? FlowCounts(rx: 0, tx: 0)
+                let flowRx = totalRx &+ flowHeld.rx
+                let flowTx = totalTx &+ flowHeld.tx
+                if flowRx > 0 || flowTx > 0 {
+                    result.flows.append(FlowSample(
+                        id: Self.flowID(descriptor),
+                        appName: name,
+                        protocolName: descriptor.protocolName,
+                        local: descriptor.local,
+                        remote: descriptor.remote,
+                        rx: flowRx,
+                        tx: flowTx
+                    ))
+                }
+            }
+        }
+        return result
     }
 
     static func flowID(_ descriptor: FlowDescriptor) -> String {

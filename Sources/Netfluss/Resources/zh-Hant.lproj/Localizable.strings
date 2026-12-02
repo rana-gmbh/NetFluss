@@ -59,6 +59,8 @@
 "Shows the top 5 processes ranked by current network traffic." = "按目前網路流量顯示前 5 個程序。";
 "Keep apps visible after traffic stops" = "流量停止後仍保持 App 可見";
 "Visible for" = "保持可見";
+"Exclude local network traffic" = "排除區域網路流量";
+"Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps and app statistics. Adapter totals and existing history are not changed; applies from now on." = "傳送至區域網路裝置（NAS、家庭伺服器、印表機）的流量將從熱門 App 與 App 統計中排除。轉接器總計與現有歷史記錄不會變更；從現在起生效。";
 "DNS" = "DNS";
 "DNS Switcher" = "DNS 切換器";
 "Show DNS switcher in popover" = "在彈出視窗中顯示 DNS 切換器";

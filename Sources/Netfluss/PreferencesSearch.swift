@@ -147,6 +147,8 @@ enum PreferenceSearch {
         Entry("Shows the top 5 processes ranked by current network traffic.", .topApps),
         Entry("Keep apps visible after traffic stops", .topApps),
         Entry("Visible for", .topApps),
+        Entry("Exclude local network traffic", .topApps),
+        Entry("Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps and app statistics. Adapter totals and existing history are not changed; applies from now on.", .topApps),
         Entry("Top Apps", .topApps),
         Entry("Show DNS switcher in popover", .dns),
         Entry("DNS changes and Ethernet reconnects install a privileged helper the first time. macOS may ask for administrator approval and, on some systems, additional approval in System Settings.", .dns),

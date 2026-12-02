@@ -224,6 +224,12 @@
   <data name="Visible for" xml:space="preserve">
     <value>Sichtbar für</value>
   </data>
+  <data name="Exclude local network traffic" xml:space="preserve">
+    <value>Lokalen Netzwerkverkehr ausschließen</value>
+  </data>
+  <data name="Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps and app statistics. Adapter totals and existing history are not changed; applies from now on." xml:space="preserve">
+    <value>Datenverkehr zu Geräten im lokalen Netzwerk (NAS, Heimserver, Drucker) wird aus Top-Apps und App-Statistiken ausgeschlossen. Adaptersummen und bestehender Verlauf bleiben unverändert; gilt ab sofort.</value>
+  </data>
   <data name="DNS" xml:space="preserve">
     <value>DNS</value>
   </data>

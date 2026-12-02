@@ -328,6 +328,7 @@ struct PreferencesView: View {
     @AppStorage("adapterGracePeriodSeconds") private var adapterGracePeriodSeconds: Double = 3.0
     @AppStorage("topAppsGracePeriodEnabled") private var topAppsGracePeriodEnabled: Bool = false
     @AppStorage("topAppsGracePeriodSeconds") private var topAppsGracePeriodSeconds: Double = 3.0
+    @AppStorage("excludeLocalNetworkTraffic") private var excludeLocalNetworkTraffic: Bool = false
     @AppStorage("collectStatistics") private var collectStatistics: Bool = false
     @AppStorage("collectAppStatistics") private var collectAppStatistics: Bool = true
     @AppStorage("collectProxyNodeStatistics") private var collectProxyNodeStatistics: Bool = false
@@ -872,6 +873,10 @@ struct PreferencesView: View {
                         }
                     }
                 }
+                Toggle(isOn: $excludeLocalNetworkTraffic) {
+                    LText("Exclude local network traffic")
+                }
+                PreferenceNote("Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps and app statistics. Adapter totals and existing history are not changed; applies from now on.")
             } header: {
                 LText("Top Apps")
             }

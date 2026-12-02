@@ -95,6 +95,8 @@ final class NetworkMonitor: NSObject, ObservableObject {
     // Per-flow kernel counters at ~0% CPU: the rx fallback's inbound rate
     // (issues #31/#45), Top Apps, app statistics and the Network Slice.
     private let netStatClient = NetworkStatisticsClient()
+    private var localSubnetMonitor: LocalNetworkSubnetMonitor?
+    private var lastExcludeLocalNetworkTraffic = false
     var flowStatistics: NetworkStatisticsClient { netStatClient }
     let diagnostics = NetworkDiagnostics()
 
@@ -221,6 +223,10 @@ final class NetworkMonitor: NSObject, ObservableObject {
         UserDefaults.standard.bool(forKey: "menuBarLinkIndicator")
     }
 
+    private static var excludeLocalNetworkTrafficEnabled: Bool {
+        UserDefaults.standard.bool(forKey: "excludeLocalNetworkTraffic")
+    }
+
     private lazy var linkHealthTracker: LinkHealthTracker = {
         let tracker = LinkHealthTracker()
         tracker.onChange = { [weak self] status in
@@ -242,6 +248,17 @@ final class NetworkMonitor: NSObject, ObservableObject {
             self.fallbackRxByInterface = byInterface
             self.fallbackLastSampleAt = at
         }
+        let initialClassifier = LocalNetworkClassifier.refreshShared()
+        netStatClient.setLocalNetworkClassifier(initialClassifier)
+        let excludeLocal = Self.excludeLocalNetworkTrafficEnabled
+        lastExcludeLocalNetworkTraffic = excludeLocal
+        netStatClient.setExcludeLocalNetwork(excludeLocal)
+        let client = netStatClient
+        let subnetMonitor = LocalNetworkSubnetMonitor { updated in
+            client.setLocalNetworkClassifier(updated)
+        }
+        subnetMonitor.start()
+        localSubnetMonitor = subnetMonitor
         startListeningForWiFiEvents()
         encryptedDNS.onChange = { [weak self] in
             guard let self else { return }
@@ -285,7 +302,16 @@ final class NetworkMonitor: NSObject, ObservableObject {
         if !kernelRxBroken.isEmpty {
             fallbackActivityCounter = Self.fallbackActivityGraceTicks
         }
+        netStatClient.setLocalNetworkClassifier(LocalNetworkClassifier.refreshShared())
         updateFallbackSource()
+    }
+
+    func applyPreferences() {
+        let excludeLocal = Self.excludeLocalNetworkTrafficEnabled
+        if excludeLocal != lastExcludeLocalNetworkTraffic {
+            lastExcludeLocalNetworkTraffic = excludeLocal
+            netStatClient.setExcludeLocalNetwork(excludeLocal)
+        }
     }
 
     func start(interval: Double) {
@@ -850,18 +876,30 @@ final class NetworkMonitor: NSObject, ObservableObject {
             let elapsed = sampleTime.timeIntervalSince(previousTime)
             guard elapsed >= 0.5, elapsed <= Self.processSampleInterval * 3 else { return }
 
-            let allActive = ProcessNetworkSampler.rates(
-                from: ProcessNetworkSampler.appDeltas(current: snapshot, previous: previousSnapshot),
-                elapsed: elapsed,
-                limit: Int.max
-            )
             if self.fallbackSource == .netstat {
+                let allActive = ProcessNetworkSampler.rates(
+                    from: ProcessNetworkSampler.appDeltas(current: snapshot, previous: previousSnapshot),
+                    elapsed: elapsed,
+                    limit: Int.max
+                )
                 self.fallbackTotalRxRate = allActive.reduce(0) { $0 + $1.rxRateBps }
                 self.fallbackRxByInterface = [:]
                 self.fallbackLastSampleAt = sampleTime
             }
             if self.topAppsVisible, self.topAppsUseNetstat, self.detailMonitoringGeneration == generation {
-                self.applyTopAppsSample(allActive, sampledAt: sampleTime)
+                let excludeLocal = Self.excludeLocalNetworkTrafficEnabled
+                    ? LocalNetworkClassifier.shared
+                    : nil
+                let topAppsActive = ProcessNetworkSampler.rates(
+                    from: ProcessNetworkSampler.appDeltas(
+                        current: snapshot,
+                        previous: previousSnapshot,
+                        excludeLocal: excludeLocal
+                    ),
+                    elapsed: elapsed,
+                    limit: Int.max
+                )
+                self.applyTopAppsSample(topAppsActive, sampledAt: sampleTime)
             }
         }
     }
@@ -2281,6 +2319,7 @@ extension NetworkMonitor: CWEventDelegate {
         lastWiFiDetailsRefresh = nil
         _cachedWifiInfo = [:]
         forceDetailRefresh = true
+        netStatClient.setLocalNetworkClassifier(LocalNetworkClassifier.refreshShared())
         if detailMonitoringEnabled && !refreshInFlight {
             refresh()
         }
@@ -2298,6 +2337,8 @@ struct ProcessConnectionSnapshot: Equatable, Sendable {
     let uploadBytes: UInt64
     /// Both ends on 127.0.0.0/8 or ::1 — local IPC, not network traffic.
     var isLoopback: Bool = false
+    /// Numeric foreign address for TCP/UDP sockets; nil for wildcard (`*.*`) or kctl.
+    var remoteHost: String? = nil
 }
 
 enum ProcessTrafficSource: Hashable, Sendable {
@@ -2437,6 +2478,7 @@ enum ProcessNetworkSampler {
 
             let connectionID: String
             var isLoopback = false
+            var remoteHost: String? = nil
             if isNetworkSource, parts.count >= 19 {
                 connectionID = [
                     proto,
@@ -2454,6 +2496,9 @@ enum ProcessNetworkSampler {
                 ].joined(separator: "|")
                 isLoopback = !isNetworkSource &&
                     isLoopbackEndpoint(parts[3]) && isLoopbackEndpoint(parts[4])
+                if !isNetworkSource {
+                    remoteHost = endpointHost(parts[4])
+                }
             }
 
             connections[connectionID] = ProcessConnectionSnapshot(
@@ -2462,7 +2507,8 @@ enum ProcessNetworkSampler {
                 source: source,
                 downloadBytes: rx,
                 uploadBytes: tx,
-                isLoopback: isLoopback
+                isLoopback: isLoopback,
+                remoteHost: remoteHost
             )
         }
         return connections
@@ -2474,12 +2520,26 @@ enum ProcessNetworkSampler {
         endpoint.hasPrefix("127.") || endpoint.hasPrefix("::1.") || endpoint == "*.*"
     }
 
+    /// Extracts the numeric host part of a netstat `address.port` token,
+    /// stripping any IPv6 `%zone` and returning nil for wildcards (`*.*`).
+    private static func endpointHost(_ token: Substring) -> String? {
+        guard let lastDot = token.lastIndex(of: ".") else { return nil }
+        var host = token[..<lastDot]
+        if host == "*" || host.isEmpty { return nil }
+        if let percent = host.firstIndex(of: "%") {
+            host = host[..<percent]
+        }
+        return host.isEmpty ? nil : String(host)
+    }
+
     /// Aggregate per-connection deltas back to app names.
     static func appDeltas(
         current: [String: ProcessConnectionSnapshot],
-        previous: [String: ProcessConnectionSnapshot]
+        previous: [String: ProcessConnectionSnapshot],
+        excludeLocal: LocalNetworkClassifier? = nil
     ) -> [String: (rx: UInt64, tx: UInt64)] {
         var totals: [String: [ProcessTrafficSource: (rx: UInt64, tx: UInt64)]] = [:]
+        var appsWithExcludedLocalTraffic: Set<String> = []
 
         for connection in current.values {
             let previousConnection = previous[connection.id]
@@ -2494,6 +2554,12 @@ enum ProcessNetworkSampler {
                 txDelta = connection.uploadBytes
             }
             guard rxDelta > 0 || txDelta > 0 else { continue }
+
+            if let excludeLocal, let remoteHost = connection.remoteHost,
+               excludeLocal.isLocalAddress(remoteHost) {
+                appsWithExcludedLocalTraffic.insert(connection.name)
+                continue
+            }
 
             var sourceTotals = totals[connection.name] ?? [:]
             let existing = sourceTotals[connection.source] ?? (rx: 0, tx: 0)
@@ -2512,7 +2578,12 @@ enum ProcessNetworkSampler {
             let networkSourceTotals = sourceTotals[.networkSource] ?? (rx: 0, tx: 0)
             let socketBytes = socketTotals.rx + socketTotals.tx
             let networkSourceBytes = networkSourceTotals.rx + networkSourceTotals.tx
-            selectedTotals[name] = networkSourceBytes > socketBytes ? networkSourceTotals : socketTotals
+            if appsWithExcludedLocalTraffic.contains(name) {
+                // Do not let an unclassified com.apple.netsrc aggregate pull excluded LAN bytes back in.
+                if socketBytes > 0 { selectedTotals[name] = socketTotals }
+            } else {
+                selectedTotals[name] = networkSourceBytes > socketBytes ? networkSourceTotals : socketTotals
+            }
         }
 
         return selectedTotals
@@ -2546,8 +2617,11 @@ enum ProcessNetworkSampler {
 
     // MARK: - Helpers
 
+    /// `-l` prints full IPv6 addresses instead of truncating them to 16 chars.
+    static let netstatArguments = ["-n", "-b", "-v", "-l"]
+
     private static func runNetstat() -> String {
-        ProcessRunner.run("/usr/sbin/netstat", ["-n", "-b", "-v"]).stdoutText
+        ProcessRunner.run("/usr/sbin/netstat", netstatArguments).stdoutText
     }
 
     /// Best-effort process name: tries full path (for clean app names), falls back to proc_name.

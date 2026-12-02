@@ -59,6 +59,8 @@
 "Shows the top 5 processes ranked by current network traffic." = "Muestra los 5 procesos con más tráfico de red en este momento.";
 "Keep apps visible after traffic stops" = "Mantener las apps visibles cuando el tráfico se detiene";
 "Visible for" = "Visibles durante";
+"Exclude local network traffic" = "Excluir el tráfico de la red local";
+"Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps and app statistics. Adapter totals and existing history are not changed; applies from now on." = "El tráfico hacia dispositivos de tu red local (NAS, servidor doméstico, impresora) se excluye de Top apps y de las estadísticas de apps. Los totales de los adaptadores y el historial existente no cambian; se aplica a partir de ahora.";
 "DNS" = "DNS";
 "DNS Switcher" = "Selector de DNS";
 "Show DNS switcher in popover" = "Mostrar el selector de DNS en la ventana emergente";

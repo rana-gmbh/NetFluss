@@ -58,6 +58,7 @@ final class AppState {
             "adapterGracePeriodSeconds": 3.0,
             "topAppsGracePeriodEnabled": false,
             "topAppsGracePeriodSeconds": 3.0,
+            "excludeLocalNetworkTraffic": false,
             "collectStatistics": false,
             "collectProxyNodeStatistics": false,
             "clashAPIHost": "",
@@ -155,6 +156,7 @@ final class AppState {
         ) { [weak self] _ in
             Task { @MainActor [weak self] in
                 self?.syncAutomaticUpdateChecks()
+                self?.monitor.applyPreferences()
                 self?.statisticsManager.applyPreferences()
             }
         }

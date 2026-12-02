@@ -59,6 +59,8 @@
 "Shows the top 5 processes ranked by current network traffic." = "Shows the top 5 processes ranked by current network traffic.";
 "Keep apps visible after traffic stops" = "Keep apps visible after traffic stops";
 "Visible for" = "Visible for";
+"Exclude local network traffic" = "Exclude local network traffic";
+"Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps and app statistics. Adapter totals and existing history are not changed; applies from now on." = "Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps and app statistics. Adapter totals and existing history are not changed; applies from now on.";
 "DNS" = "DNS";
 "DNS Switcher" = "DNS Switcher";
 "Show DNS switcher in popover" = "Show DNS switcher in popover";

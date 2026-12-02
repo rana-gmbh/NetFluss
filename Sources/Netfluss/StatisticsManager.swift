@@ -544,7 +544,14 @@ final class StatisticsManager: ObservableObject {
                 let previousTime = self.previousAppSampleTime
 
                 if let previousTime, !previousSnapshot.isEmpty, sampleTime.timeIntervalSince(previousTime) >= 1 {
-                    let deltas = ProcessNetworkSampler.appDeltas(current: snapshot, previous: previousSnapshot).compactMap {
+                    let excludeLocal = UserDefaults.standard.bool(forKey: "excludeLocalNetworkTraffic")
+                        ? LocalNetworkClassifier.shared
+                        : nil
+                    let deltas = ProcessNetworkSampler.appDeltas(
+                        current: snapshot,
+                        previous: previousSnapshot,
+                        excludeLocal: excludeLocal
+                    ).compactMap {
                         name, totals -> StatisticsAppDelta? in
                         guard totals.rx > 0 || totals.tx > 0 else { return nil }
                         return StatisticsAppDelta(

@@ -108,7 +108,6 @@ final class NetworkSliceManager: ObservableObject {
     private var lastServiceDeltas: [String: (rx: UInt64, tx: UInt64)] = [:]
     private var lastProgramDeltas: [String: (rx: UInt64, tx: UInt64)] = [:]
     private var lastApplyDate: Date?
-    private var privateHosts: Set<String> = []
     private var serviceTotals: [String: (rx: UInt64, tx: UInt64)] = [:]
     private var programTotals: [String: (rx: UInt64, tx: UInt64)] = [:]
 
@@ -152,7 +151,6 @@ final class NetworkSliceManager: ObservableObject {
         isPaused = false
         previousSnapshot = nil
         hostTotals = [:]
-        privateHosts = []
         serviceTotals = [:]
         programTotals = [:]
         connectionTotals = [:]
@@ -261,7 +259,6 @@ final class NetworkSliceManager: ObservableObject {
             let existing = hostTotals[host] ?? (rx: 0, tx: 0)
             hostTotals[host] = (rx: existing.rx &+ delta.rx, tx: existing.tx &+ delta.tx)
         }
-        privateHosts.formUnion(aggregate.privateHosts)
         for (service, delta) in aggregate.serviceDeltas {
             let existing = serviceTotals[service] ?? (rx: 0, tx: 0)
             serviceTotals[service] = (rx: existing.rx &+ delta.rx, tx: existing.tx &+ delta.tx)
@@ -359,7 +356,7 @@ final class NetworkSliceManager: ObservableObject {
             id: host,
             label: resolved ?? host,
             detail: resolved != nil ? host : nil,
-            isPrivateHost: privateHosts.contains(host),
+            isPrivateHost: NetworkSliceSampler.isPrivateHost(host),
             countryCode: countryCodes[host] ?? nil,
             rxBytes: rx,
             txBytes: tx
@@ -677,18 +674,8 @@ enum NetworkSliceSampler {
         return host.hasPrefix("127.") || host == "::1"
     }
 
-    static func isPrivateHost(_ host: String) -> Bool {
-        if host.contains(":") {
-            let lower = host.lowercased()
-            return lower.hasPrefix("fe80") || lower.hasPrefix("fd") || lower.hasPrefix("fc") || lower.hasPrefix("ff")
-        }
-        if host.hasPrefix("10.") || host.hasPrefix("192.168.") || host.hasPrefix("169.254.") { return true }
-        if host.hasPrefix("172.") {
-            let second = host.dropFirst(4).prefix(while: { $0 != "." })
-            if let value = Int(second), (16...31).contains(value) { return true }
-        }
-        if host.hasPrefix("224.") || host.hasPrefix("239.") || host.hasSuffix(".255") { return true }
-        return false
+    static func isPrivateHost(_ host: String, classifier: LocalNetworkClassifier = .shared) -> Bool {
+        classifier.isLocalAddress(host)
     }
 
     // MARK: - Services
@@ -794,7 +781,10 @@ enum NetworkSliceSampler {
         return labels.suffix(keep).joined(separator: ".")
     }
 
+    /// `-l` prints full IPv6 addresses instead of truncating them to 16 chars.
+    static let netstatArguments = ["-n", "-b", "-v", "-l"]
+
     private static func runNetstat() -> String {
-        ProcessRunner.run("/usr/sbin/netstat", ["-n", "-b", "-v"]).stdoutText
+        ProcessRunner.run("/usr/sbin/netstat", netstatArguments).stdoutText
     }
 }
