@@ -779,6 +779,9 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
     private var accessoryImages: [String: NSImage] = [:]
     /// The resolver label, which otherwise decodes every preset on every tick.
     private var resolverLabel: (presetID: String, name: String)?
+    /// Closes the popover on a click in another app while it is open; see
+    /// `watchOutsideClicks()`.
+    private var outsideClickMonitor: Any?
 
     private struct MenuBarRenderState: Equatable {
         let mode: String
@@ -1056,10 +1059,36 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
     }
 
     private func teardownPopover() {
+        stopWatchingOutsideClicks()
         if popover.contentViewController != nil {
             popover.contentViewController = nil
         }
         updateDetailMonitoring()
+    }
+
+    /// `.transient` only closes the popover on clicks NetFluss itself sees,
+    /// which in practice means while it is the active app. When something takes
+    /// that away with the popover open (a system dialog during a VPN connect,
+    /// for one), clicks elsewhere never reach it and the popover stayed open
+    /// until the menu bar item was clicked again (#74). A global monitor gets
+    /// exactly the clicks that go to other apps, never NetFluss's own (its
+    /// status item, its dialogs), and needs no Accessibility permission.
+    private func watchOutsideClicks() {
+        stopWatchingOutsideClicks()
+        outsideClickMonitor = NSEvent.addGlobalMonitorForEvents(
+            matching: [.leftMouseDown, .rightMouseDown, .otherMouseDown]
+        ) { [weak self] _ in
+            guard let self, self.popover.isShown else { return }
+            self.popover.performClose(nil)
+            self.teardownPopover()
+        }
+    }
+
+    private func stopWatchingOutsideClicks() {
+        if let monitor = outsideClickMonitor {
+            NSEvent.removeMonitor(monitor)
+            outsideClickMonitor = nil
+        }
     }
 
     private func configureContextMenu() {
@@ -1143,6 +1172,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         popover.contentSize = NSSize(width: presentation.contentWidth, height: cap)
 
         popover.show(relativeTo: presentation.sourceRect, of: button, preferredEdge: .minY)
+        watchOutsideClicks()
         button.highlight(true)
         DispatchQueue.main.async { [weak button] in
             button?.highlight(true)
