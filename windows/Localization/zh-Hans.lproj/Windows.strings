@@ -43,8 +43,6 @@
 "Could not start the elevated helper." = "无法启动提权的辅助工具。";
 "Creates an IKEv2 connection in Windows (username and password, EAP-MSCHAPv2) that NetFluss connects directly. The password is stored in Windows Credential Manager. If the server uses a private CA, import its certificate into the Trusted Root store first." = "在 Windows 中创建一个 IKEv2 连接（用户名和密码，EAP-MSCHAPv2），由 NetFluss 直接连接。密码存储在 Windows 凭据管理器中。如果服务器使用私有 CA，请先将其证书导入“受信任的根证书颁发机构”存储。";
 "Creating the Windows VPN connection…" = "正在创建 Windows VPN 连接…";
-"Credentials required" = "需要凭据";
-"Credentials stored" = "凭据已存储";
 "DNS preset" = "DNS 预设";
 "Darkens or brightens the rate colours so both rows read equally on your taskbar." = "调暗或调亮速率颜色，使两行在任务栏上同样清晰易读。";
 "Dashboard Basic" = "基础仪表盘";
@@ -159,7 +157,6 @@
 "Statistics were reset." = "统计已重置。";
 "Switch a preset off to keep it out of the popover. A green check marks the one in use." = "关闭某个预设即可使其不出现在弹出窗口中。绿色对勾表示正在使用的预设。";
 "System Default follows the language selected in Windows." = "“系统默认”跟随 Windows 中选择的语言。";
-"System VPN · %@" = "系统 VPN · %@";
 "Taskbar and widget layout" = "任务栏和小组件布局";
 "Teal" = "青色";
 "Text size" = "文字大小";
@@ -223,7 +220,6 @@
 "%@ seconds left. Start a large download now." = "剩余 %@ 秒。请立即开始一个大文件下载。";
 "%@ snapshots were captured. Paste them into a GitHub issue so the developer can see what each adapter reported." = "已捕获 %@ 个快照。请将其粘贴到 GitHub issue 中，以便开发者查看每个适配器报告的内容。";
 "%@ uses %@." = "%@ 使用 %@。";
-"%@ · %@ server(s)" = "%@ · %@ 个服务器";
 "Taskbar" = "任务栏";
 "Downloading…" = "正在下载…";
 "Downloading… %@" = "正在下载… %@";

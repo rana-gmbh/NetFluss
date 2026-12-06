@@ -325,7 +325,7 @@ OpenVPN and WireGuard now need macOS 14 or later; IKEv2 and system VPNs still wo
 ### Preferences
 
 - Clear pane-based Preferences window with sections for General, Adapters, Statistics, Appearance, Top Apps, DNS, Wi-Fi, and Router settings
-- **Language selector** — choose English, German, Simplified Chinese, Traditional Chinese, or follow the macOS system language
+- **Language selector** — choose English, German, French, Spanish, Simplified Chinese, Traditional Chinese, or follow the macOS system language
 - **General** — launch at login, refresh interval (0.5 – 5 seconds), display rates in bits or bytes, and automatic update checks once per day (can be switched off)
 - **Adapters** — show/hide inactive adapters, show/hide other adapters (VPN, virtual interfaces), adapter grace period, per-adapter visibility toggles, custom names, and drag-to-reorder
 - **Statistics** — toggle historical adapter statistics and app statistics separately

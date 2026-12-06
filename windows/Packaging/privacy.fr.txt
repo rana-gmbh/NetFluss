@@ -1,0 +1,13 @@
+﻿NetFluss et votre vie privée
+
+NetFluss n'a ni compte, ni outil d'analyse, ni télémétrie. Tout ce qu'il enregistre reste sur ce PC (%LOCALAPPDATA%\NetFluss).
+
+Il contacte de lui-même les services suivants. Vous pouvez les désactiver à la page suivante, et plus tard sous Préférences > Général :
+
+- Recherche de mises à jour, une fois par jour : GitHub (api.github.com) voit votre adresse IP et la version de NetFluss.
+- Adresse IP publique et son pays, affichés dans la fenêtre contextuelle et, en option, dans la barre des tâches : ipify (api.ipify.org) et ipwho.is voient votre adresse IP.
+- Pays des serveurs dans la fenêtre Network Slice : country.is (api.country.is) voit votre adresse IP et les adresses des serveurs avec lesquels votre PC communique.
+
+Uniquement à votre demande : le test de débit (M-Lab, qui publie les tests avec votre adresse IP, ou Cloudflare), le téléchargement d'une mise à jour, les routeurs que vous configurez et les serveurs VPN de vos profils.
+
+Politique de confidentialité complète : https://github.com/rana-gmbh/NetFluss/blob/main/PRIVACY.md

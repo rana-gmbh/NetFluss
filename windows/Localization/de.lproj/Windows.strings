@@ -43,8 +43,6 @@
 "Could not start the elevated helper." = "Der Helfer mit erhöhten Rechten konnte nicht gestartet werden.";
 "Creates an IKEv2 connection in Windows (username and password, EAP-MSCHAPv2) that NetFluss connects directly. The password is stored in Windows Credential Manager. If the server uses a private CA, import its certificate into the Trusted Root store first." = "Erstellt eine IKEv2-Verbindung in Windows (Benutzername und Passwort, EAP-MSCHAPv2), die NetFluss direkt verbindet. Das Passwort wird in der Windows-Anmeldeinformationsverwaltung gespeichert. Verwendet der Server eine eigene Zertifizierungsstelle, importiere zuerst deren Zertifikat in den Speicher „Vertrauenswürdige Stammzertifizierungsstellen“.";
 "Creating the Windows VPN connection…" = "Windows-VPN-Verbindung wird erstellt…";
-"Credentials required" = "Zugangsdaten erforderlich";
-"Credentials stored" = "Zugangsdaten gespeichert";
 "DNS preset" = "DNS-Vorlage";
 "Darkens or brightens the rate colours so both rows read equally on your taskbar." = "Dunkelt die Farben der Raten ab oder hellt sie auf, damit beide Zeilen auf deiner Taskleiste gleich gut lesbar sind.";
 "Dashboard Basic" = "Dashboard Basis";
@@ -159,7 +157,6 @@
 "Statistics were reset." = "Statistiken wurden zurückgesetzt.";
 "Switch a preset off to keep it out of the popover. A green check marks the one in use." = "Schalte eine Vorlage aus, um sie aus dem Popover herauszuhalten. Ein grünes Häkchen markiert die verwendete.";
 "System Default follows the language selected in Windows." = "Systemstandard folgt der in Windows gewählten Sprache.";
-"System VPN · %@" = "System-VPN · %@";
 "Taskbar and widget layout" = "Layout von Taskleiste und Widget";
 "Teal" = "Blaugrün";
 "Text size" = "Textgröße";
@@ -223,7 +220,6 @@
 "%@ seconds left. Start a large download now." = "Noch %@ Sekunden. Starte jetzt einen großen Download.";
 "%@ snapshots were captured. Paste them into a GitHub issue so the developer can see what each adapter reported." = "%@ Momentaufnahmen wurden erfasst. Füge sie in ein GitHub-Issue ein, damit der Entwickler sieht, was jeder Adapter gemeldet hat.";
 "%@ uses %@." = "%@ verwendet %@.";
-"%@ · %@ server(s)" = "%@ · %@ Server";
 "Taskbar" = "Taskleiste";
 "Downloading…" = "Wird geladen…";
 "Downloading… %@" = "Wird geladen… %@";

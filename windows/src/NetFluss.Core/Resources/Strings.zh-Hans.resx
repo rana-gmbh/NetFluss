@@ -2158,6 +2158,18 @@
   <data name="Chosen by hand on {0}. The rules apply again on the next network you join." xml:space="preserve">
     <value>已在 {0} 上手动选择。加入下一个网络时，规则将再次生效。</value>
   </data>
+  <data name="Credentials stored" xml:space="preserve">
+    <value>凭据已存储</value>
+  </data>
+  <data name="Credentials required" xml:space="preserve">
+    <value>需要凭据</value>
+  </data>
+  <data name="{0} · {1} server(s)" xml:space="preserve">
+    <value>{0} · {1} 个服务器</value>
+  </data>
+  <data name="System VPN · {0}" xml:space="preserve">
+    <value>系统 VPN · {0}</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>“{0}”已存在。</value>
   </data>
@@ -2283,12 +2295,6 @@
   </data>
   <data name="Creating the Windows VPN connection…" xml:space="preserve">
     <value>正在创建 Windows VPN 连接…</value>
-  </data>
-  <data name="Credentials required" xml:space="preserve">
-    <value>需要凭据</value>
-  </data>
-  <data name="Credentials stored" xml:space="preserve">
-    <value>凭据已存储</value>
   </data>
   <data name="DNS preset" xml:space="preserve">
     <value>DNS 预设</value>
@@ -2632,9 +2638,6 @@
   <data name="System Default follows the language selected in Windows." xml:space="preserve">
     <value>“系统默认”跟随 Windows 中选择的语言。</value>
   </data>
-  <data name="System VPN · {0}" xml:space="preserve">
-    <value>系统 VPN · {0}</value>
-  </data>
   <data name="Taskbar and widget layout" xml:space="preserve">
     <value>任务栏和小组件布局</value>
   </data>
@@ -2823,9 +2826,6 @@
   </data>
   <data name="{0} uses {1}." xml:space="preserve">
     <value>{0} 使用 {1}。</value>
-  </data>
-  <data name="{0} · {1} server(s)" xml:space="preserve">
-    <value>{0} · {1} 个服务器</value>
   </data>
   <data name="Taskbar" xml:space="preserve">
     <value>任务栏</value>

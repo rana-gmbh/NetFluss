@@ -18,6 +18,8 @@
 		<string>de</string>
 		<string>zh-Hans</string>
 		<string>zh-Hant</string>
+		<string>fr</string>
+		<string>es</string>
 	</array>
 	<key>CFBundleName</key>
 	<string>NetFluss</string>

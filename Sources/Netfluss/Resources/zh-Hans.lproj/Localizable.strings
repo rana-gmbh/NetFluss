@@ -735,3 +735,7 @@
 "System Settings › Network › VPN & Filters" = "系统设置 › 网络 › VPN与过滤条件";
 "Chosen by hand on this network. The rules apply again on the next network you join." = "已在此网络上手动选择。加入下一个网络时，规则将再次生效。";
 "Chosen by hand on %@. The rules apply again on the next network you join." = "已在 %@ 上手动选择。加入下一个网络时，规则将再次生效。";
+"Credentials stored" = "凭据已存储";
+"Credentials required" = "需要凭据";
+"%@ · %@ server(s)" = "%@ · %@ 个服务器";
+"System VPN · %@" = "系统 VPN · %@";

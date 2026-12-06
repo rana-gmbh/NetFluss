@@ -1,0 +1,3016 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="System Default" xml:space="preserve">
+    <value>Langue du système</value>
+  </data>
+  <data name="Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="System Default follows the language selected in macOS." xml:space="preserve">
+    <value>« Langue du système » suit la langue choisie dans Windows.</value>
+  </data>
+  <data name="Preferences" xml:space="preserve">
+    <value>Préférences</value>
+  </data>
+  <data name="Preferences…" xml:space="preserve">
+    <value>Préférences…</value>
+  </data>
+  <data name="General" xml:space="preserve">
+    <value>Général</value>
+  </data>
+  <data name="Update" xml:space="preserve">
+    <value>Mise à jour</value>
+  </data>
+  <data name="Units" xml:space="preserve">
+    <value>Unités</value>
+  </data>
+  <data name="Launch" xml:space="preserve">
+    <value>Démarrage</value>
+  </data>
+  <data name="Launch at login" xml:space="preserve">
+    <value>Lancer à la connexion</value>
+  </data>
+  <data name="Refresh interval" xml:space="preserve">
+    <value>Intervalle d'actualisation</value>
+  </data>
+  <data name="Check GitHub for updates automatically" xml:space="preserve">
+    <value>Rechercher automatiquement les mises à jour sur GitHub</value>
+  </data>
+  <data name="When enabled, NetFluss checks once per day in the background. The manual Check for Updates button in About stays available." xml:space="preserve">
+    <value>Si cette option est activée, NetFluss vérifie une fois par jour en arrière-plan. Le bouton « Rechercher les mises à jour » dans « À propos » reste disponible.</value>
+  </data>
+  <data name="Display rates in bits per second" xml:space="preserve">
+    <value>Afficher les débits en bits par seconde</value>
+  </data>
+  <data name="Adapters" xml:space="preserve">
+    <value>Adaptateurs</value>
+  </data>
+  <data name="Adapter Visibility" xml:space="preserve">
+    <value>Visibilité des adaptateurs</value>
+  </data>
+  <data name="Show inactive adapters" xml:space="preserve">
+    <value>Afficher les adaptateurs inactifs</value>
+  </data>
+  <data name="Show other adapters (VPN, virtual)" xml:space="preserve">
+    <value>Afficher les autres adaptateurs (VPN, virtuels)</value>
+  </data>
+  <data name="Hide adapters after inactivity" xml:space="preserve">
+    <value>Masquer les adaptateurs inactifs</value>
+  </data>
+  <data name="Hide after" xml:space="preserve">
+    <value>Masquer après</value>
+  </data>
+  <data name="No adapters match current filters." xml:space="preserve">
+    <value>Aucun adaptateur ne correspond aux filtres actuels.</value>
+  </data>
+  <data name="Only include visible adapters in totals" xml:space="preserve">
+    <value>N'inclure que les adaptateurs visibles dans les totaux</value>
+  </data>
+  <data name="Exclude VPN/tunnel adapters from totals" xml:space="preserve">
+    <value>Exclure les adaptateurs VPN/tunnel des totaux</value>
+  </data>
+  <data name="When enabled, the Download/Upload summary and menu bar use only adapters that are visible here." xml:space="preserve">
+    <value>Si cette option est activée, le résumé Téléchargement/Envoi et la barre des menus n'utilisent que les adaptateurs visibles ici.</value>
+  </data>
+  <data name="Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list." xml:space="preserve">
+    <value>Les adaptateurs tunnel comme utun, tun, tap, ipsec et ppp sont exclus des totaux, mais restent visibles dans la liste des adaptateurs.</value>
+  </data>
+  <data name="Statistics" xml:space="preserve">
+    <value>Statistiques</value>
+  </data>
+  <data name="Collect historical statistics" xml:space="preserve">
+    <value>Collecter l'historique des statistiques</value>
+  </data>
+  <data name="Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." xml:space="preserve">
+    <value>Désactivé par défaut pour éviter un travail en arrière-plan et une consommation d'énergie supplémentaires. Si cette option est activée, NetFluss conserve des cumuls horaires et quotidiens pour les adaptateurs et, en option, une analyse du trafic par app.</value>
+  </data>
+  <data name="Collect app statistics" xml:space="preserve">
+    <value>Collecter les statistiques des apps</value>
+  </data>
+  <data name="App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." xml:space="preserve">
+    <value>Les statistiques des apps sont activées par défaut et peuvent augmenter la consommation d'énergie, car NetFluss échantillonne régulièrement l'utilisation du réseau par app en arrière-plan.</value>
+  </data>
+  <data name="Appearance" xml:space="preserve">
+    <value>Apparence</value>
+  </data>
+  <data name="Upload arrow ↑" xml:space="preserve">
+    <value>Flèche d'envoi ↑</value>
+  </data>
+  <data name="Download arrow ↓" xml:space="preserve">
+    <value>Flèche de téléchargement ↓</value>
+  </data>
+  <data name="Upload number ↑" xml:space="preserve">
+    <value>Valeur d'envoi ↑</value>
+  </data>
+  <data name="Download number ↓" xml:space="preserve">
+    <value>Valeur de téléchargement ↓</value>
+  </data>
+  <data name="Menu bar icon style" xml:space="preserve">
+    <value>Style de l'icône de la barre des menus</value>
+  </data>
+  <data name="Menu bar icon" xml:space="preserve">
+    <value>Icône de la barre des menus</value>
+  </data>
+  <data name="Menu bar size" xml:space="preserve">
+    <value>Taille dans la barre des menus</value>
+  </data>
+  <data name="Menu bar font" xml:space="preserve">
+    <value>Police de la barre des menus</value>
+  </data>
+  <data name="Menu bar unit" xml:space="preserve">
+    <value>Unité dans la barre des menus</value>
+  </data>
+  <data name="Decimals" xml:space="preserve">
+    <value>Décimales</value>
+  </data>
+  <data name="Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Unified pill" xml:space="preserve">
+    <value>Pilule unifiée</value>
+  </data>
+  <data name="Dashboard" xml:space="preserve">
+    <value>Tableau de bord</value>
+  </data>
+  <data name="Icon" xml:space="preserve">
+    <value>Icône</value>
+  </data>
+  <data name="Monospaced" xml:space="preserve">
+    <value>Chasse fixe</value>
+  </data>
+  <data name="System" xml:space="preserve">
+    <value>Système</value>
+  </data>
+  <data name="Rounded" xml:space="preserve">
+    <value>Arrondie</value>
+  </data>
+  <data name="Auto" xml:space="preserve">
+    <value>Auto</value>
+  </data>
+  <data name="IP addresses" xml:space="preserve">
+    <value>Adresses IP</value>
+  </data>
+  <data name="IP display" xml:space="preserve">
+    <value>Affichage des IP</value>
+  </data>
+  <data name="External IP" xml:space="preserve">
+    <value>IP externe</value>
+  </data>
+  <data name="List" xml:space="preserve">
+    <value>Liste</value>
+  </data>
+  <data name="Flow" xml:space="preserve">
+    <value>Flux</value>
+  </data>
+  <data name="None" xml:space="preserve">
+    <value>Aucun</value>
+  </data>
+  <data name="Dashboard uses router-wide traffic when Fritz!Box, UniFi, OpenWRT, or OPNsense bandwidth is enabled and available." xml:space="preserve">
+    <value>Le tableau de bord utilise le trafic de l'ensemble du routeur lorsque la bande passante Fritz!Box, UniFi, OpenWRT ou OPNsense est activée et disponible.</value>
+  </data>
+  <data name="Top Apps" xml:space="preserve">
+    <value>Top apps</value>
+  </data>
+  <data name="Show top apps by network usage" xml:space="preserve">
+    <value>Afficher les apps qui utilisent le plus le réseau</value>
+  </data>
+  <data name="Shows the top 5 processes ranked by current network traffic." xml:space="preserve">
+    <value>Affiche les 5 processus ayant le plus de trafic réseau en ce moment.</value>
+  </data>
+  <data name="Keep apps visible after traffic stops" xml:space="preserve">
+    <value>Garder les apps visibles après la fin du trafic</value>
+  </data>
+  <data name="Visible for" xml:space="preserve">
+    <value>Visibles pendant</value>
+  </data>
+  <data name="DNS" xml:space="preserve">
+    <value>DNS</value>
+  </data>
+  <data name="DNS Switcher" xml:space="preserve">
+    <value>Sélecteur DNS</value>
+  </data>
+  <data name="Show DNS switcher in popover" xml:space="preserve">
+    <value>Afficher le sélecteur DNS dans la fenêtre contextuelle</value>
+  </data>
+  <data name="DNS changes and Ethernet reconnects install a privileged helper the first time. macOS may ask for administrator approval and, on some systems, additional approval in System Settings." xml:space="preserve">
+    <value>La première modification DNS ou reconnexion Ethernet installe un assistant privilégié. Windows peut demander l'autorisation d'un administrateur et, sur certains systèmes, une approbation supplémentaire dans Réglages Système.</value>
+  </data>
+  <data name="Add Custom DNS…" xml:space="preserve">
+    <value>Ajouter un DNS personnalisé…</value>
+  </data>
+  <data name="Router" xml:space="preserve">
+    <value>Routeur</value>
+  </data>
+  <data name="Fritz!Box Bandwidth" xml:space="preserve">
+    <value>Bande passante Fritz!Box</value>
+  </data>
+  <data name="UniFi Bandwidth" xml:space="preserve">
+    <value>Bande passante UniFi</value>
+  </data>
+  <data name="OpenWRT Bandwidth" xml:space="preserve">
+    <value>Bande passante OpenWRT</value>
+  </data>
+  <data name="OPNsense Bandwidth" xml:space="preserve">
+    <value>Bande passante OPNsense</value>
+  </data>
+  <data name="Show Fritz!Box bandwidth in popover" xml:space="preserve">
+    <value>Afficher la bande passante Fritz!Box dans la fenêtre contextuelle</value>
+  </data>
+  <data name="Show UniFi bandwidth in popover" xml:space="preserve">
+    <value>Afficher la bande passante UniFi dans la fenêtre contextuelle</value>
+  </data>
+  <data name="Show OpenWRT bandwidth in popover" xml:space="preserve">
+    <value>Afficher la bande passante OpenWRT dans la fenêtre contextuelle</value>
+  </data>
+  <data name="Show OPNsense bandwidth in popover" xml:space="preserve">
+    <value>Afficher la bande passante OPNsense dans la fenêtre contextuelle</value>
+  </data>
+  <data name="Router address" xml:space="preserve">
+    <value>Adresse du routeur</value>
+  </data>
+  <data name="Credentials" xml:space="preserve">
+    <value>Identifiants</value>
+  </data>
+  <data name="API Credentials" xml:space="preserve">
+    <value>Identifiants API</value>
+  </data>
+  <data name="Configured" xml:space="preserve">
+    <value>Configuré</value>
+  </data>
+  <data name="Not set" xml:space="preserve">
+    <value>Non défini</value>
+  </data>
+  <data name="Edit…" xml:space="preserve">
+    <value>Modifier…</value>
+  </data>
+  <data name="(auto)" xml:space="preserve">
+    <value>(auto)</value>
+  </data>
+  <data name="Connecting…" xml:space="preserve">
+    <value>Connexion…</value>
+  </data>
+  <data name="Gathering data…" xml:space="preserve">
+    <value>Collecte des données…</value>
+  </data>
+  <data name="System Default DNS" xml:space="preserve">
+    <value>Par défaut du système</value>
+  </data>
+  <data name="Automatic (DHCP)" xml:space="preserve">
+    <value>Automatique (DHCP)</value>
+  </data>
+  <data name="Bandwidth Statistics" xml:space="preserve">
+    <value>Statistiques de bande passante</value>
+  </data>
+  <data name="Speed Test…" xml:space="preserve">
+    <value>Test de débit…</value>
+  </data>
+  <data name="About NetFluss" xml:space="preserve">
+    <value>À propos de NetFluss</value>
+  </data>
+  <data name="Try FileFluss" xml:space="preserve">
+    <value>Essayer FileFluss</value>
+  </data>
+  <data name="Support NetFluss project" xml:space="preserve">
+    <value>Soutenir le projet NetFluss</value>
+  </data>
+  <data name="Quit NetFluss" xml:space="preserve">
+    <value>Quitter NetFluss</value>
+  </data>
+  <data name="Speed Test" xml:space="preserve">
+    <value>Test de débit</value>
+  </data>
+  <data name="About" xml:space="preserve">
+    <value>À propos</value>
+  </data>
+  <data name="Refresh" xml:space="preserve">
+    <value>Actualiser</value>
+  </data>
+  <data name="Range" xml:space="preserve">
+    <value>Période</value>
+  </data>
+  <data name="Custom date range" xml:space="preserve">
+    <value>Période personnalisée</value>
+  </data>
+  <data name="Custom Date Range~2" xml:space="preserve">
+    <value>Période personnalisée</value>
+  </data>
+  <data name="From" xml:space="preserve">
+    <value>Du</value>
+  </data>
+  <data name="To" xml:space="preserve">
+    <value>Au</value>
+  </data>
+  <data name="Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Apply" xml:space="preserve">
+    <value>Appliquer</value>
+  </data>
+  <data name="Change" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Done" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Save" xml:space="preserve">
+    <value>Enregistrer</value>
+  </data>
+  <data name="Clear" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="Later" xml:space="preserve">
+    <value>Plus tard</value>
+  </data>
+  <data name="Open Release Page" xml:space="preserve">
+    <value>Ouvrir la page de la version</value>
+  </data>
+  <data name="0" xml:space="preserve">
+    <value>0</value>
+  </data>
+  <data name="1" xml:space="preserve">
+    <value>1</value>
+  </data>
+  <data name="10 s" xml:space="preserve">
+    <value>10 s</value>
+  </data>
+  <data name="2" xml:space="preserve">
+    <value>2</value>
+  </data>
+  <data name="3" xml:space="preserve">
+    <value>3</value>
+  </data>
+  <data name="3 s" xml:space="preserve">
+    <value>3 s</value>
+  </data>
+  <data name="5 s" xml:space="preserve">
+    <value>5 s</value>
+  </data>
+  <data name="A newer version is available on GitHub. Open the latest release page to download it." xml:space="preserve">
+    <value>Une version plus récente est disponible sur GitHub. Ouvrez la page de la dernière version pour la télécharger.</value>
+  </data>
+  <data name="Add a short note so you can remember exactly where you took this measurement later." xml:space="preserve">
+    <value>Ajoutez une courte note pour vous rappeler plus tard où vous avez effectué cette mesure.</value>
+  </data>
+  <data name="App statistics are disabled" xml:space="preserve">
+    <value>Les statistiques des apps sont désactivées</value>
+  </data>
+  <data name="Apps that used bandwidth in the last 60 seconds:" xml:space="preserve">
+    <value>Apps ayant utilisé de la bande passante au cours des 60 dernières secondes :</value>
+  </data>
+  <data name="BSSID" xml:space="preserve">
+    <value>BSSID</value>
+  </data>
+  <data name="Buy me a coffee ↗" xml:space="preserve">
+    <value>Buy me a coffee ↗</value>
+  </data>
+  <data name="Check Again" xml:space="preserve">
+    <value>Vérifier à nouveau</value>
+  </data>
+  <data name="Check for Updates" xml:space="preserve">
+    <value>Rechercher les mises à jour</value>
+  </data>
+  <data name="Checking for updates…" xml:space="preserve">
+    <value>Recherche de mises à jour…</value>
+  </data>
+  <data name="Cloudflare measures against nearby Cloudflare edge locations, so results can differ from broader Internet-path tests." xml:space="preserve">
+    <value>Cloudflare mesure par rapport à des sites périphériques Cloudflare proches ; les résultats peuvent donc différer de ceux des tests sur des chemins Internet plus larges.</value>
+  </data>
+  <data name="Connection successful" xml:space="preserve">
+    <value>Connexion réussie</value>
+  </data>
+  <data name="Continue with M-Lab" xml:space="preserve">
+    <value>Continuer avec M-Lab</value>
+  </data>
+  <data name="Could not check for updates" xml:space="preserve">
+    <value>Impossible de rechercher les mises à jour</value>
+  </data>
+  <data name="Custom Color" xml:space="preserve">
+    <value>Couleur personnalisée</value>
+  </data>
+  <data name="Download" xml:space="preserve">
+    <value>Téléchargement</value>
+  </data>
+  <data name="Download and upload history for the selected range." xml:space="preserve">
+    <value>Historique de téléchargement et d'envoi pour la période choisie.</value>
+  </data>
+  <data name="Fritz!Box" xml:space="preserve">
+    <value>Fritz!Box</value>
+  </data>
+  <data name="Fritz!Box Address" xml:space="preserve">
+    <value>Adresse de la Fritz!Box</value>
+  </data>
+  <data name="GNU General Public License v3.0 ↗" xml:space="preserve">
+    <value>GNU General Public License v3.0 ↗</value>
+  </data>
+  <data name="Generate these in OPNsense: System → User Management → API" xml:space="preserve">
+    <value>Générez-les dans OPNsense : System → User Management → API</value>
+  </data>
+  <data name="Hidden apps:" xml:space="preserve">
+    <value>Apps masquées :</value>
+  </data>
+  <data name="Hide Apps" xml:space="preserve">
+    <value>Masquer des apps</value>
+  </data>
+  <data name="History" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="IPv4" xml:space="preserve">
+    <value>IPv4</value>
+  </data>
+  <data name="IPv6" xml:space="preserve">
+    <value>IPv6</value>
+  </data>
+  <data name="If you want to support this project," xml:space="preserve">
+    <value>Si vous souhaitez soutenir ce projet,</value>
+  </data>
+  <data name="Latency" xml:space="preserve">
+    <value>Latence</value>
+  </data>
+  <data name="M-Lab keeps results public, so NetFluss stores your consent once before the first test." xml:space="preserve">
+    <value>M-Lab rend les résultats publics ; NetFluss enregistre donc votre consentement une seule fois, avant le premier test.</value>
+  </data>
+  <data name="M-Lab publishes measurement data publicly, including your public IP address. NetFluss needs your consent before running the first M-Lab speed test." xml:space="preserve">
+    <value>M-Lab publie les données de mesure, y compris votre adresse IP publique. NetFluss a besoin de votre consentement avant le premier test de débit M-Lab.</value>
+  </data>
+  <data name="Made by Rana GmbH" xml:space="preserve">
+    <value>Créé par Rana GmbH</value>
+  </data>
+  <data name="NetFluss" xml:space="preserve">
+    <value>NetFluss</value>
+  </data>
+  <data name="No active adapters" xml:space="preserve">
+    <value>Aucun adaptateur actif</value>
+  </data>
+  <data name="No adapter history yet." xml:space="preserve">
+    <value>Pas encore d'historique des adaptateurs.</value>
+  </data>
+  <data name="No recent apps detected yet. Keep Top Apps enabled and check back shortly." xml:space="preserve">
+    <value>Aucune app récente détectée pour l'instant. Laissez les Top apps activées et revenez dans un moment.</value>
+  </data>
+  <data name="No speed tests yet" xml:space="preserve">
+    <value>Aucun test de débit pour l'instant</value>
+  </data>
+  <data name="Note" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="OPNsense" xml:space="preserve">
+    <value>OPNsense</value>
+  </data>
+  <data name="OPNsense API Credentials" xml:space="preserve">
+    <value>Identifiants API OPNsense</value>
+  </data>
+  <data name="Open Preferences" xml:space="preserve">
+    <value>Ouvrir les Préférences</value>
+  </data>
+  <data name="OpenWRT" xml:space="preserve">
+    <value>OpenWRT</value>
+  </data>
+  <data name="Provider" xml:space="preserve">
+    <value>Fournisseur</value>
+  </data>
+  <data name="Queries your Fritz!Box via TR-064 (no authentication needed for bandwidth data). Auto uses the current default gateway. Set a fixed address if your Fritz!Box is reachable at a different IP. Port 49000 must be reachable." xml:space="preserve">
+    <value>Interroge votre Fritz!Box via TR-064 (aucune authentification requise pour les données de bande passante). « Auto » utilise la passerelle par défaut actuelle. Indiquez une adresse fixe si votre Fritz!Box est joignable à une autre IP. Le port 49000 doit être accessible.</value>
+  </data>
+  <data name="Queries your OPNsense router via its REST API over HTTPS. Auto uses the current default gateway. If the web interface uses plain HTTP or a different port, enter the full URL (e.g. http://192.168.1.1 or https://192.168.1.1:8443). Requires an API key and secret configured in OPNsense." xml:space="preserve">
+    <value>Interroge votre routeur OPNsense via son API REST en HTTPS. « Auto » utilise la passerelle par défaut actuelle. Si l'interface web utilise HTTP simple ou un autre port, saisissez l'URL complète (p. ex. http://192.168.1.1 ou https://192.168.1.1:8443). Nécessite une clé et un secret d'API configurés dans OPNsense.</value>
+  </data>
+  <data name="Queries your OpenWRT router via ubus JSON-RPC over HTTPS. Auto uses the current default gateway, which may be the wrong router on dual-router setups. Set a fixed OpenWRT IP or URL if needed — for plain HTTP, enter http://&lt;IP&gt;. Requires the router&apos;s admin credentials and the uhttpd-mod-ubus package." xml:space="preserve">
+    <value>Interroge votre routeur OpenWRT via ubus JSON-RPC en HTTPS. « Auto » utilise la passerelle par défaut actuelle, qui peut être le mauvais routeur dans une configuration à deux routeurs. Indiquez si besoin une IP ou une URL OpenWRT fixe — pour HTTP simple, saisissez http://&lt;IP&gt;. Nécessite les identifiants administrateur du routeur et le paquet uhttpd-mod-ubus.</value>
+  </data>
+  <data name="Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller." xml:space="preserve">
+    <value>Interroge votre passerelle UniFi via son API locale (HTTPS). Nécessite un compte administrateur local sur le contrôleur UniFi.</value>
+  </data>
+  <data name="Recent results saved on this Mac. Add notes to remember the exact place." xml:space="preserve">
+    <value>Résultats récents enregistrés sur ce Mac. Ajoutez des notes pour vous rappeler le lieu exact.</value>
+  </data>
+  <data name="Release Notes ↗" xml:space="preserve">
+    <value>Notes de version ↗</value>
+  </data>
+  <data name="Release Page ↗" xml:space="preserve">
+    <value>Page de la version ↗</value>
+  </data>
+  <data name="Released under the" xml:space="preserve">
+    <value>Publié sous la</value>
+  </data>
+  <data name="Reset to Auto" xml:space="preserve">
+    <value>Rétablir « Auto »</value>
+  </data>
+  <data name="Run a speed test when you want and NetFluss will keep the recent results here." xml:space="preserve">
+    <value>Lancez un test de débit quand vous le souhaitez ; NetFluss conservera ici les résultats récents.</value>
+  </data>
+  <data name="Sample history loaded" xml:space="preserve">
+    <value>Historique d'exemple chargé</value>
+  </data>
+  <data name="Speed Test History" xml:space="preserve">
+    <value>Historique des tests de débit</value>
+  </data>
+  <data name="Speed Test Note" xml:space="preserve">
+    <value>Note du test de débit</value>
+  </data>
+  <data name="This is generated demo traffic so you can review the charts, adapter ranking, and top-app lists across all ranges." xml:space="preserve">
+    <value>Il s'agit de trafic de démonstration généré pour vous permettre d'examiner les graphiques, le classement des adaptateurs et les listes de top apps sur toutes les périodes.</value>
+  </data>
+  <data name="Top adapters by transferred data for the selected range." xml:space="preserve">
+    <value>Adaptateurs ayant transféré le plus de données sur la période choisie.</value>
+  </data>
+  <data name="Try Again" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Turn them on in Preferences if you want top download and upload apps in this view." xml:space="preserve">
+    <value>Activez-les dans les Préférences pour voir dans cette vue les apps qui téléchargent et envoient le plus.</value>
+  </data>
+  <data name="UniFi" xml:space="preserve">
+    <value>UniFi</value>
+  </data>
+  <data name="Update Available" xml:space="preserve">
+    <value>Mise à jour disponible</value>
+  </data>
+  <data name="Upload" xml:space="preserve">
+    <value>Envoi</value>
+  </data>
+  <data name="When" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="You&apos;re up to date" xml:space="preserve">
+    <value>Vous êtes à jour</value>
+  </data>
+  <data name="please consider to " xml:space="preserve">
+    <value>pensez à</value>
+  </data>
+  <data name="www.ranagmbh.de" xml:space="preserve">
+    <value>www.ranagmbh.de</value>
+  </data>
+  <data name="Loading statistics…" xml:space="preserve">
+    <value>Chargement des statistiques…</value>
+  </data>
+  <data name="Live Data" xml:space="preserve">
+    <value>Données en direct</value>
+  </data>
+  <data name="Load Sample Data" xml:space="preserve">
+    <value>Charger des données d'exemple</value>
+  </data>
+  <data name="Top Downloads" xml:space="preserve">
+    <value>Top téléchargements</value>
+  </data>
+  <data name="Top Uploads" xml:space="preserve">
+    <value>Top envois</value>
+  </data>
+  <data name="Top 10 apps by received data." xml:space="preserve">
+    <value>Les 10 apps ayant reçu le plus de données.</value>
+  </data>
+  <data name="Top 10 apps by sent data." xml:space="preserve">
+    <value>Les 10 apps ayant envoyé le plus de données.</value>
+  </data>
+  <data name="App statistics collection is currently off." xml:space="preserve">
+    <value>La collecte des statistiques des apps est actuellement désactivée.</value>
+  </data>
+  <data name="No app history yet." xml:space="preserve">
+    <value>Pas encore d'historique des apps.</value>
+  </data>
+  <data name="Not enough statistics yet" xml:space="preserve">
+    <value>Pas encore assez de statistiques</value>
+  </data>
+  <data name="Statistics collection is off" xml:space="preserve">
+    <value>La collecte des statistiques est désactivée</value>
+  </data>
+  <data name="Previewing generated sample statistics for the last year. Live collection continues with your current preferences." xml:space="preserve">
+    <value>Aperçu de statistiques d'exemple générées pour l'année écoulée. La collecte en direct continue selon vos préférences actuelles.</value>
+  </data>
+  <data name="Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every {0}." xml:space="preserve">
+    <value>Les statistiques des adaptateurs sont collectées en continu tant que NetFluss est ouvert. Intervalle d'échantillonnage des statistiques des apps : {0}.</value>
+  </data>
+  <data name="Adapter statistics are being collected. App statistics are currently disabled." xml:space="preserve">
+    <value>Les statistiques des adaptateurs sont collectées. Les statistiques des apps sont actuellement désactivées.</value>
+  </data>
+  <data name="Statistics collection is disabled in Preferences." xml:space="preserve">
+    <value>La collecte des statistiques est désactivée dans les Préférences.</value>
+  </data>
+  <data name="Keep NetFluss running for a while and this view will fill in with adapter and app history." xml:space="preserve">
+    <value>Laissez NetFluss tourner un moment : cette vue se remplira avec l'historique des adaptateurs et des apps.</value>
+  </data>
+  <data name="Enable statistics in Preferences to start collecting preset and custom date range network history." xml:space="preserve">
+    <value>Activez les statistiques dans les Préférences pour commencer à collecter l'historique réseau, par période prédéfinie ou personnalisée.</value>
+  </data>
+  <data name="Collecting since {0}" xml:space="preserve">
+    <value>Collecte depuis {0}</value>
+  </data>
+  <data name="Last adapter update {0}" xml:space="preserve">
+    <value>Dernière mise à jour des adaptateurs : {0}</value>
+  </data>
+  <data name="Last app update {0}" xml:space="preserve">
+    <value>Dernière mise à jour des apps : {0}</value>
+  </data>
+  <data name="Peak" xml:space="preserve">
+    <value>Pic</value>
+  </data>
+  <data name="Avg" xml:space="preserve">
+    <value>Moy.</value>
+  </data>
+  <data name="Last Hour" xml:space="preserve">
+    <value>Dernière heure</value>
+  </data>
+  <data name="Last 24 Hours" xml:space="preserve">
+    <value>24 dernières heures</value>
+  </data>
+  <data name="Last 7 Days" xml:space="preserve">
+    <value>7 derniers jours</value>
+  </data>
+  <data name="Last 30 Days" xml:space="preserve">
+    <value>30 derniers jours</value>
+  </data>
+  <data name="Last Year" xml:space="preserve">
+    <value>Dernière année</value>
+  </data>
+  <data name="Minute Traffic" xml:space="preserve">
+    <value>Trafic par minute</value>
+  </data>
+  <data name="Hourly Traffic" xml:space="preserve">
+    <value>Trafic horaire</value>
+  </data>
+  <data name="Daily Traffic" xml:space="preserve">
+    <value>Trafic quotidien</value>
+  </data>
+  <data name="Monthly Traffic" xml:space="preserve">
+    <value>Trafic mensuel</value>
+  </data>
+  <data name="Data Usage" xml:space="preserve">
+    <value>Consommation de données</value>
+  </data>
+  <data name="Today" xml:space="preserve">
+    <value>Aujourd'hui</value>
+  </data>
+  <data name="This Month" xml:space="preserve">
+    <value>Ce mois-ci</value>
+  </data>
+  <data name="Total" xml:space="preserve">
+    <value>Total</value>
+  </data>
+  <data name="Display usage summary on popover" xml:space="preserve">
+    <value>Afficher le résumé de consommation dans la fenêtre contextuelle</value>
+  </data>
+  <data name="Shows today&apos;s and this month&apos;s upload, download, and total data in the popover. Requires historical statistics collection." xml:space="preserve">
+    <value>Affiche dans la fenêtre contextuelle les données envoyées, téléchargées et totales d'aujourd'hui et de ce mois-ci. Nécessite la collecte de l'historique des statistiques.</value>
+  </data>
+  <data name="Run Test" xml:space="preserve">
+    <value>Lancer le test</value>
+  </data>
+  <data name="Run Again" xml:space="preserve">
+    <value>Relancer</value>
+  </data>
+  <data name="Connection Details" xml:space="preserve">
+    <value>Détails de la connexion</value>
+  </data>
+  <data name="Server" xml:space="preserve">
+    <value>Serveur</value>
+  </data>
+  <data name="Waiting for a server selection" xml:space="preserve">
+    <value>En attente de la sélection d'un serveur</value>
+  </data>
+  <data name="Started" xml:space="preserve">
+    <value>Démarré</value>
+  </data>
+  <data name="Started {0}" xml:space="preserve">
+    <value>Démarré {0}</value>
+  </data>
+  <data name="Not started" xml:space="preserve">
+    <value>Non démarré</value>
+  </data>
+  <data name="Finished" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Finished {0}" xml:space="preserve">
+    <value>Terminé {0}</value>
+  </data>
+  <data name="In progress" xml:space="preserve">
+    <value>En cours</value>
+  </data>
+  <data name="Notes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Error" xml:space="preserve">
+    <value>Erreur</value>
+  </data>
+  <data name="Final Result" xml:space="preserve">
+    <value>Résultat final</value>
+  </data>
+  <data name="Jitter" xml:space="preserve">
+    <value>Gigue</value>
+  </data>
+  <data name="Remember This Test" xml:space="preserve">
+    <value>Mémoriser ce test</value>
+  </data>
+  <data name="Edit Note" xml:space="preserve">
+    <value>Modifier la note</value>
+  </data>
+  <data name="Add Note" xml:space="preserve">
+    <value>Ajouter une note</value>
+  </data>
+  <data name="Add note~2" xml:space="preserve">
+    <value>Ajouter une note</value>
+  </data>
+  <data name="M-Lab Consent" xml:space="preserve">
+    <value>Consentement M-Lab</value>
+  </data>
+  <data name="Review M-Lab privacy policy" xml:space="preserve">
+    <value>Consulter la politique de confidentialité de M-Lab</value>
+  </data>
+  <data name="M-Lab (Recommended)" xml:space="preserve">
+    <value>M-Lab (recommandé)</value>
+  </data>
+  <data name="Public measurement servers with a more Internet-path-oriented result." xml:space="preserve">
+    <value>Serveurs de mesure publics, pour un résultat plus représentatif du chemin Internet.</value>
+  </data>
+  <data name="Nearby Cloudflare edge locations for a fast CDN-oriented result." xml:space="preserve">
+    <value>Sites périphériques Cloudflare proches, pour un résultat rapide orienté CDN.</value>
+  </data>
+  <data name="M-Lab chooses a nearby public measurement server and runs a full ndt7 download and upload test." xml:space="preserve">
+    <value>M-Lab choisit un serveur de mesure public proche et exécute un test ndt7 complet de téléchargement et d'envoi.</value>
+  </data>
+  <data name="Cloudflare measures against its nearest edge, which can be faster than broader Internet-path tests." xml:space="preserve">
+    <value>Cloudflare mesure par rapport à son site périphérique le plus proche, ce qui peut être plus rapide que des tests sur des chemins Internet plus larges.</value>
+  </data>
+  <data name="Ready" xml:space="preserve">
+    <value>Prêt</value>
+  </data>
+  <data name="Consent required" xml:space="preserve">
+    <value>Consentement requis</value>
+  </data>
+  <data name="Preparing" xml:space="preserve">
+    <value>Préparation</value>
+  </data>
+  <data name="Finding server" xml:space="preserve">
+    <value>Recherche d'un serveur</value>
+  </data>
+  <data name="Measuring latency" xml:space="preserve">
+    <value>Mesure de la latence</value>
+  </data>
+  <data name="Testing download" xml:space="preserve">
+    <value>Test du téléchargement</value>
+  </data>
+  <data name="Testing upload" xml:space="preserve">
+    <value>Test de l'envoi</value>
+  </data>
+  <data name="Finalizing" xml:space="preserve">
+    <value>Finalisation</value>
+  </data>
+  <data name="Complete" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Cancelled" xml:space="preserve">
+    <value>Annulé</value>
+  </data>
+  <data name="Failed" xml:space="preserve">
+    <value>Échec</value>
+  </data>
+  <data name="Choose a provider and run a speed test when you want." xml:space="preserve">
+    <value>Choisissez un fournisseur et lancez un test de débit quand vous le souhaitez.</value>
+  </data>
+  <data name="Speed test stopped." xml:space="preserve">
+    <value>Test de débit arrêté.</value>
+  </data>
+  <data name="M-Lab publishes measurement data publicly, so NetFluss asks for consent before the first test." xml:space="preserve">
+    <value>M-Lab publie les données de mesure ; NetFluss demande donc votre consentement avant le premier test.</value>
+  </data>
+  <data name="Preparing the M-Lab test..." xml:space="preserve">
+    <value>Préparation du test M-Lab...</value>
+  </data>
+  <data name="Preparing the Cloudflare test..." xml:space="preserve">
+    <value>Préparation du test Cloudflare...</value>
+  </data>
+  <data name="M-Lab speed test complete." xml:space="preserve">
+    <value>Test de débit M-Lab terminé.</value>
+  </data>
+  <data name="Cloudflare speed test complete." xml:space="preserve">
+    <value>Test de débit Cloudflare terminé.</value>
+  </data>
+  <data name="Wi-Fi" xml:space="preserve">
+    <value>Wi-Fi</value>
+  </data>
+  <data name="Wi-Fi Networks" xml:space="preserve">
+    <value>Réseaux Wi-Fi</value>
+  </data>
+  <data name="Wi-Fi Switcher" xml:space="preserve">
+    <value>Sélecteur Wi-Fi</value>
+  </data>
+  <data name="No Wi-Fi adapter found." xml:space="preserve">
+    <value>Aucun adaptateur Wi-Fi trouvé.</value>
+  </data>
+  <data name="Location access is required to list nearby Wi-Fi networks. macOS uses the same restriction in System Settings → Wi-Fi." xml:space="preserve">
+    <value>L'accès à la localisation est nécessaire pour lister les réseaux Wi-Fi à proximité. Windows applique la même restriction dans Réglages Système → Wi-Fi.</value>
+  </data>
+  <data name="Open Location Settings…" xml:space="preserve">
+    <value>Ouvrir les réglages de localisation…</value>
+  </data>
+  <data name="Waiting for Location permission…" xml:space="preserve">
+    <value>En attente de l'autorisation de localisation…</value>
+  </data>
+  <data name="Scanning for networks…" xml:space="preserve">
+    <value>Recherche de réseaux…</value>
+  </data>
+  <data name="Not available" xml:space="preserve">
+    <value>Non disponible</value>
+  </data>
+  <data name="Pin to top" xml:space="preserve">
+    <value>Épingler en haut</value>
+  </data>
+  <data name="Unpin" xml:space="preserve">
+    <value>Détacher</value>
+  </data>
+  <data name="ESSID" xml:space="preserve">
+    <value>ESSID</value>
+  </data>
+  <data name="Security" xml:space="preserve">
+    <value>Sécurité</value>
+  </data>
+  <data name="Band" xml:space="preserve">
+    <value>Bande</value>
+  </data>
+  <data name="Channel" xml:space="preserve">
+    <value>Canal</value>
+  </data>
+  <data name="RSSI" xml:space="preserve">
+    <value>RSSI</value>
+  </data>
+  <data name="Status" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="Not in range" xml:space="preserve">
+    <value>Hors de portée</value>
+  </data>
+  <data name="Pinned" xml:space="preserve">
+    <value>Épinglé</value>
+  </data>
+  <data name="Yes" xml:space="preserve">
+    <value>Oui</value>
+  </data>
+  <data name="Connect to {0}" xml:space="preserve">
+    <value>Se connecter à {0}</value>
+  </data>
+  <data name="Enter the password for this {0} network." xml:space="preserve">
+    <value>Saisissez le mot de passe de ce réseau {0}.</value>
+  </data>
+  <data name="Enter the network password." xml:space="preserve">
+    <value>Saisissez le mot de passe du réseau.</value>
+  </data>
+  <data name="Join" xml:space="preserve">
+    <value>Rejoindre</value>
+  </data>
+  <data name="Password" xml:space="preserve">
+    <value>Mot de passe</value>
+  </data>
+  <data name="Network is not in range right now." xml:space="preserve">
+    <value>Le réseau n'est pas à portée pour le moment.</value>
+  </data>
+  <data name="Network is no longer in range." xml:space="preserve">
+    <value>Le réseau n'est plus à portée.</value>
+  </data>
+  <data name="Show Wi-Fi networks in popover" xml:space="preserve">
+    <value>Afficher les réseaux Wi-Fi dans la fenêtre contextuelle</value>
+  </data>
+  <data name="Lists nearby Wi-Fi networks from the system&apos;s cached scan. Tap a row to join — saved networks reconnect immediately, new secured networks prompt for a password." xml:space="preserve">
+    <value>Liste les réseaux Wi-Fi à proximité d'après le dernier balayage du système. Cliquez sur une ligne pour vous connecter — les réseaux enregistrés se reconnectent immédiatement, les nouveaux réseaux sécurisés demandent un mot de passe.</value>
+  </data>
+  <data name="Only show the strongest networks" xml:space="preserve">
+    <value>N'afficher que les réseaux les plus puissants</value>
+  </data>
+  <data name="Maximum networks shown" xml:space="preserve">
+    <value>Nombre maximal de réseaux affichés</value>
+  </data>
+  <data name="Pinned networks and the currently-connected network always appear regardless of this limit." xml:space="preserve">
+    <value>Les réseaux épinglés et le réseau connecté apparaissent toujours, quelle que soit cette limite.</value>
+  </data>
+  <data name="System access" xml:space="preserve">
+    <value>Accès système</value>
+  </data>
+  <data name="Grant Location Access…" xml:space="preserve">
+    <value>Autoriser l'accès à la localisation…</value>
+  </data>
+  <data name="Refresh Wi-Fi Scan" xml:space="preserve">
+    <value>Actualiser la recherche Wi-Fi</value>
+  </data>
+  <data name="Granted" xml:space="preserve">
+    <value>Autorisé</value>
+  </data>
+  <data name="Not requested yet" xml:space="preserve">
+    <value>Pas encore demandé</value>
+  </data>
+  <data name="Denied — open System Settings to allow" xml:space="preserve">
+    <value>Refusé — ouvrez Réglages Système pour autoriser</value>
+  </data>
+  <data name="Required to list nearby Wi-Fi networks. macOS uses the same gate for its own Wi-Fi menu." xml:space="preserve">
+    <value>Nécessaire pour lister les réseaux Wi-Fi à proximité. Windows applique la même règle à son propre menu Wi-Fi.</value>
+  </data>
+  <data name="Install Privileged Helper…" xml:space="preserve">
+    <value>Installer l'assistant privilégié…</value>
+  </data>
+  <data name="Installing…" xml:space="preserve">
+    <value>Installation…</value>
+  </data>
+  <data name="Used to change DNS servers and to persist new Wi-Fi credentials into macOS&apos;s Known Networks. macOS may show a &quot;Background Items Added&quot; approval prompt the first time." xml:space="preserve">
+    <value>Sert à modifier les serveurs DNS et à enregistrer les nouveaux identifiants Wi-Fi dans les réseaux connus de Windows. La première fois, Windows peut afficher une demande d'approbation « Éléments d'arrière-plan ajoutés ».</value>
+  </data>
+  <data name="Already installed" xml:space="preserve">
+    <value>Déjà installé</value>
+  </data>
+  <data name="Registered" xml:space="preserve">
+    <value>Enregistré</value>
+  </data>
+  <data name="Popover sections" xml:space="preserve">
+    <value>Sections de la fenêtre contextuelle</value>
+  </data>
+  <data name="Drag to reorder sections in the popover. Toggling a row mirrors the corresponding pref in DNS, Wi-Fi, Router, or Top Apps panels." xml:space="preserve">
+    <value>Faites glisser pour réordonner les sections de la fenêtre contextuelle. Activer ou désactiver une ligne modifie aussi le réglage correspondant dans les sections DNS, Wi-Fi, Routeur ou Top apps.</value>
+  </data>
+  <data name="Download / Upload" xml:space="preserve">
+    <value>Téléchargement / Envoi</value>
+  </data>
+  <data name="Network adapters" xml:space="preserve">
+    <value>Adaptateurs réseau</value>
+  </data>
+  <data name="Network flow" xml:space="preserve">
+    <value>Flux réseau</value>
+  </data>
+  <data name="Copy Network Diagnostics…" xml:space="preserve">
+    <value>Copier les diagnostics réseau…</value>
+  </data>
+  <data name="Record network diagnostics?" xml:space="preserve">
+    <value>Enregistrer des diagnostics réseau ?</value>
+  </data>
+  <data name="Start" xml:space="preserve">
+    <value>Démarrer</value>
+  </data>
+  <data name="Diagnostics copied to clipboard" xml:space="preserve">
+    <value>Diagnostics copiés dans le presse-papiers</value>
+  </data>
+  <data name="OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="NetFluss will record per-interface byte counters for {0} seconds. After you click Start, begin a large download (for example a Speed Test) and let it run until the capture finishes. The diagnostics will then be copied to your clipboard so you can paste them into a GitHub issue.&#10;&#10;No network traffic is sent — only local counters from your machine are recorded." xml:space="preserve">
+    <value>NetFluss va enregistrer les compteurs d'octets de chaque interface pendant {0} secondes. Après avoir cliqué sur Démarrer, lancez un gros téléchargement (par exemple un test de débit) et laissez-le tourner jusqu'à la fin de la capture. Les diagnostics seront ensuite copiés dans votre presse-papiers pour que vous puissiez les coller dans un ticket GitHub.
+
+Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machine sont enregistrés.</value>
+  </data>
+  <data name="{0} snapshots were captured. Paste them into the GitHub issue (issue #31) so the developer can identify which interface accumulates download bytes on your Mac." xml:space="preserve">
+    <value>{0} instantanés ont été capturés. Collez-les dans le ticket GitHub (ticket #31) pour que le développeur puisse identifier l'interface qui accumule les octets téléchargés sur votre Mac.</value>
+  </data>
+  <data name="Wi-Fi Details" xml:space="preserve">
+    <value>Détails Wi-Fi</value>
+  </data>
+  <data name="Reconnect" xml:space="preserve">
+    <value>Reconnecter</value>
+  </data>
+  <data name="Reconnect automatically" xml:space="preserve">
+    <value>Reconnecter automatiquement</value>
+  </data>
+  <data name="Connect when NetFluss starts" xml:space="preserve">
+    <value>Se connecter au démarrage de NetFluss</value>
+  </data>
+  <data name="Use custom DNS while connected" xml:space="preserve">
+    <value>Utiliser un DNS personnalisé pendant la connexion</value>
+  </data>
+  <data name="Choose a DNS preset" xml:space="preserve">
+    <value>Choisir un préréglage DNS</value>
+  </data>
+  <data name="Edit" xml:space="preserve">
+    <value>Modifier</value>
+  </data>
+  <data name="Delete" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="Rename" xml:space="preserve">
+    <value>Renommer</value>
+  </data>
+  <data name="Custom color~2" xml:space="preserve">
+    <value>Couleur personnalisée</value>
+  </data>
+  <data name="Dashboard (basic)" xml:space="preserve">
+    <value>Tableau de bord (simple)</value>
+  </data>
+  <data name="Clear custom date range" xml:space="preserve">
+    <value>Effacer la période personnalisée</value>
+  </data>
+  <data name="Apps to Hide…" xml:space="preserve">
+    <value>Apps à masquer…</value>
+  </data>
+  <data name="Apps to Hide ({0})…" xml:space="preserve">
+    <value>Apps à masquer ({0})…</value>
+  </data>
+  <data name="VPN" xml:space="preserve">
+    <value>VPN</value>
+  </data>
+  <data name="Show VPN in popover" xml:space="preserve">
+    <value>Afficher le VPN dans la fenêtre contextuelle</value>
+  </data>
+  <data name="Import OpenVPN profile…" xml:space="preserve">
+    <value>Importer un profil OpenVPN…</value>
+  </data>
+  <data name="Import WireGuard profile…" xml:space="preserve">
+    <value>Importer un profil WireGuard…</value>
+  </data>
+  <data name="Import a single config file, or a folder or .zip of them (e.g. a provider&apos;s router profiles). Each config becomes a selectable server." xml:space="preserve">
+    <value>Importez un seul fichier de configuration, ou un dossier ou un .zip qui en contient plusieurs (p. ex. les profils routeur d'un fournisseur). Chaque configuration devient un serveur sélectionnable.</value>
+  </data>
+  <data name="Add system VPN…" xml:space="preserve">
+    <value>Ajouter un VPN système…</value>
+  </data>
+  <data name="Add IKEv2 VPN…" xml:space="preserve">
+    <value>Ajouter un VPN IKEv2…</value>
+  </data>
+  <data name="Install configuration profile (.mobileconfig)…" xml:space="preserve">
+    <value>Installer un profil de configuration (.mobileconfig)…</value>
+  </data>
+  <data name="Refresh system VPNs" xml:space="preserve">
+    <value>Actualiser les VPN système</value>
+  </data>
+  <data name="System VPN (IKEv2 / IPsec / L2TP)" xml:space="preserve">
+    <value>VPN système (IKEv2 / IPsec / L2TP)</value>
+  </data>
+  <data name="No system VPNs found. Configure one in System Settings → VPN, or install a provider configuration profile below." xml:space="preserve">
+    <value>Aucun VPN système trouvé. Configurez-en un dans Réglages Système → VPN, ou installez ci-dessous un profil de configuration de votre fournisseur.</value>
+  </data>
+  <data name="Profiles" xml:space="preserve">
+    <value>Profils</value>
+  </data>
+  <data name="No VPN profiles. Add one in Preferences → VPN." xml:space="preserve">
+    <value>Aucun profil VPN. Ajoutez-en un dans Préférences → VPN.</value>
+  </data>
+  <data name="Not connected" xml:space="preserve">
+    <value>Non connecté</value>
+  </data>
+  <data name="Connected" xml:space="preserve">
+    <value>Connecté</value>
+  </data>
+  <data name="Connect" xml:space="preserve">
+    <value>Se connecter</value>
+  </data>
+  <data name="Disconnect" xml:space="preserve">
+    <value>Se déconnecter</value>
+  </data>
+  <data name="Disconnecting…" xml:space="preserve">
+    <value>Déconnexion…</value>
+  </data>
+  <data name="Reconnecting…" xml:space="preserve">
+    <value>Reconnexion…</value>
+  </data>
+  <data name="Name" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="Username" xml:space="preserve">
+    <value>Nom d'utilisateur</value>
+  </data>
+  <data name="Save credentials" xml:space="preserve">
+    <value>Enregistrer les identifiants</value>
+  </data>
+  <data name="Saved" xml:space="preserve">
+    <value>Enregistré</value>
+  </data>
+  <data name="Move up" xml:space="preserve">
+    <value>Monter</value>
+  </data>
+  <data name="Move down" xml:space="preserve">
+    <value>Descendre</value>
+  </data>
+  <data name="Add IKEv2 VPN" xml:space="preserve">
+    <value>Ajouter un VPN IKEv2</value>
+  </data>
+  <data name="Add" xml:space="preserve">
+    <value>Ajouter</value>
+  </data>
+  <data name="Creates an IKEv2 profile NetFluss connects directly (username/password). The password is stored in your Keychain. If the server uses a private CA, trust its certificate in Keychain Access first." xml:space="preserve">
+    <value>Crée un profil IKEv2 auquel NetFluss se connecte directement (nom d'utilisateur/mot de passe). Le mot de passe est stocké dans votre trousseau. Si le serveur utilise une autorité de certification privée, faites d'abord confiance à son certificat dans Trousseaux d'accès.</value>
+  </data>
+  <data name="VPN Diagnostics" xml:space="preserve">
+    <value>Diagnostics VPN</value>
+  </data>
+  <data name="Copy VPN diagnostics" xml:space="preserve">
+    <value>Copier les diagnostics VPN</value>
+  </data>
+  <data name="Reveal VPN log in Finder" xml:space="preserve">
+    <value>Afficher le journal VPN dans le Finder</value>
+  </data>
+  <data name="Clear VPN log" xml:space="preserve">
+    <value>Effacer le journal VPN</value>
+  </data>
+  <data name="Copied to clipboard." xml:space="preserve">
+    <value>Copié dans le presse-papiers.</value>
+  </data>
+  <data name="If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool&apos;s full output." xml:space="preserve">
+    <value>Si une connexion VPN échoue, copiez ce journal et envoyez-le — il indique les outils intégrés, leur architecture et la sortie complète de l'outil de connexion.</value>
+  </data>
+  <data name="When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." xml:space="preserve">
+    <value>Si cette option est activée, les adaptateurs VPN/tunnel (utun, tun, tap, ipsec, ppp) sont exclus des totaux. Le bouclage et AirDrop sont toujours exclus, car ils ne transportent jamais de trafic Internet. Tous les adaptateurs restent visibles dans la liste des adaptateurs.</value>
+  </data>
+  <data name="Network Slice" xml:space="preserve">
+    <value>Network Slice</value>
+  </data>
+  <data name="Who your Mac is talking to right now." xml:space="preserve">
+    <value>Avec qui votre Mac communique en ce moment.</value>
+  </data>
+  <data name="Traffic Rate" xml:space="preserve">
+    <value>Débit du trafic</value>
+  </data>
+  <data name="Network Hosts" xml:space="preserve">
+    <value>Hôtes réseau</value>
+  </data>
+  <data name="Services" xml:space="preserve">
+    <value>Services</value>
+  </data>
+  <data name="Apps" xml:space="preserve">
+    <value>Apps</value>
+  </data>
+  <data name="Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Resume" xml:space="preserve">
+    <value>Reprendre</value>
+  </data>
+  <data name="Port {0}" xml:space="preserve">
+    <value>Port {0}</value>
+  </data>
+  <data name="No traffic captured yet." xml:space="preserve">
+    <value>Aucun trafic capturé pour l'instant.</value>
+  </data>
+  <data name="Other" xml:space="preserve">
+    <value>Autre</value>
+  </data>
+  <data name="Local Address" xml:space="preserve">
+    <value>Adresse locale</value>
+  </data>
+  <data name="Local Port" xml:space="preserve">
+    <value>Port local</value>
+  </data>
+  <data name="Remote Port" xml:space="preserve">
+    <value>Port distant</value>
+  </data>
+  <data name="Protocol" xml:space="preserve">
+    <value>Protocole</value>
+  </data>
+  <data name="Service" xml:space="preserve">
+    <value>Service</value>
+  </data>
+  <data name="Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="{0} connections" xml:space="preserve">
+    <value>{0} connexions</value>
+  </data>
+  <data name="Live view — traffic from the last few seconds." xml:space="preserve">
+    <value>Vue en direct — trafic des dernières secondes.</value>
+  </data>
+  <data name="Accumulated view — total traffic since this window was opened." xml:space="preserve">
+    <value>Vue cumulée — trafic total depuis l'ouverture de cette fenêtre.</value>
+  </data>
+  <data name="No active hosts right now." xml:space="preserve">
+    <value>Aucun hôte actif pour le moment.</value>
+  </data>
+  <data name="No active services right now." xml:space="preserve">
+    <value>Aucun service actif pour le moment.</value>
+  </data>
+  <data name="No active apps right now." xml:space="preserve">
+    <value>Aucune app active pour le moment.</value>
+  </data>
+  <data name="App" xml:space="preserve">
+    <value>App</value>
+  </data>
+  <data name="Host" xml:space="preserve">
+    <value>Hôte</value>
+  </data>
+  <data name="Authentication" xml:space="preserve">
+    <value>Authentification</value>
+  </data>
+  <data name="Local admin" xml:space="preserve">
+    <value>Administrateur local</value>
+  </data>
+  <data name="API key" xml:space="preserve">
+    <value>Clé API</value>
+  </data>
+  <data name="Queries your UniFi gateway via its local API (HTTPS) using a Network API key. Create one in the UniFi Network app under Settings → Control Plane → Integrations. API keys work with 2FA enabled and never expire." xml:space="preserve">
+    <value>Interroge votre passerelle UniFi via son API locale (HTTPS) avec une clé API Network. Créez-en une dans l'app UniFi Network sous Settings → Control Plane → Integrations. Les clés API fonctionnent avec la 2FA activée et n'expirent jamais.</value>
+  </data>
+  <data name="Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller. If the account has 2FA enabled, use an API key instead — password login cannot complete a 2FA challenge." xml:space="preserve">
+    <value>Interroge votre passerelle UniFi via son API locale (HTTPS). Nécessite un compte administrateur local sur le contrôleur UniFi. Si la 2FA est activée sur ce compte, utilisez plutôt une clé API — la connexion par mot de passe ne peut pas répondre à une demande 2FA.</value>
+  </data>
+  <data name="Version {0}" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="NetFluss {0} is available!" xml:space="preserve">
+    <value>NetFluss {0} est disponible !</value>
+  </data>
+  <data name="Rename &quot;{0}&quot;" xml:space="preserve">
+    <value>Renommer « {0} »</value>
+  </data>
+  <data name="Custom name" xml:space="preserve">
+    <value>Nom personnalisé</value>
+  </data>
+  <data name="Cafe X, back room, hotel Wi-Fi, coworking desk 4…" xml:space="preserve">
+    <value>Café X, arrière-salle, Wi-Fi de l'hôtel, poste de coworking 4…</value>
+  </data>
+  <data name="VPN indicator" xml:space="preserve">
+    <value>Indicateur VPN</value>
+  </data>
+  <data name="Off" xml:space="preserve">
+    <value>Désactivé</value>
+  </data>
+  <data name="Dot" xml:space="preserve">
+    <value>Point</value>
+  </data>
+  <data name="Shield" xml:space="preserve">
+    <value>Bouclier</value>
+  </data>
+  <data name="Globe" xml:space="preserve">
+    <value>Globe</value>
+  </data>
+  <data name="Bars" xml:space="preserve">
+    <value>Barres</value>
+  </data>
+  <data name="VPN indicator color" xml:space="preserve">
+    <value>Couleur de l'indicateur VPN</value>
+  </data>
+  <data name="Show when VPN is off" xml:space="preserve">
+    <value>Afficher quand le VPN est désactivé</value>
+  </data>
+  <data name="Show flag only while a VPN is active" xml:space="preserve">
+    <value>N'afficher le drapeau que lorsqu'un VPN est actif</value>
+  </data>
+  <data name="Country flag" xml:space="preserve">
+    <value>Drapeau du pays</value>
+  </data>
+  <data name="Shown to the right of the rates. The VPN indicator also detects VPNs started by other apps. The country flag shows where your public IP is located (looked up via ipify.org and ipwho.is)." xml:space="preserve">
+    <value>Affiché à droite des débits. L'indicateur VPN détecte aussi les VPN lancés par d'autres apps. Le drapeau indique le pays de votre IP publique (recherché via ipify.org et ipwho.is).</value>
+  </data>
+  <data name="Traffic Timer" xml:space="preserve">
+    <value>Chronomètre de trafic</value>
+  </data>
+  <data name="Reset" xml:space="preserve">
+    <value>Réinitialiser</value>
+  </data>
+  <data name="Running" xml:space="preserve">
+    <value>En cours</value>
+  </data>
+  <data name="Paused" xml:space="preserve">
+    <value>En pause</value>
+  </data>
+  <data name="Starting time" xml:space="preserve">
+    <value>Heure de début</value>
+  </data>
+  <data name="Paused at" xml:space="preserve">
+    <value>En pause depuis</value>
+  </data>
+  <data name="Check for Updates…" xml:space="preserve">
+    <value>Rechercher les mises à jour…</value>
+  </data>
+  <data name="Check for updates automatically" xml:space="preserve">
+    <value>Rechercher automatiquement les mises à jour</value>
+  </data>
+  <data name="Once a day, NetFluss looks for a new version on GitHub and asks whether to download and install it. You can also check any time from the menu bar icon&apos;s right-click menu or in About." xml:space="preserve">
+    <value>Une fois par jour, NetFluss recherche une nouvelle version sur GitHub et vous demande s'il faut la télécharger et l'installer. Vous pouvez aussi vérifier à tout moment depuis le menu contextuel (clic droit) de l'icône dans la barre des menus, ou dans « À propos ».</value>
+  </data>
+  <data name="Last checked: {0}" xml:space="preserve">
+    <value>Dernière vérification : {0}</value>
+  </data>
+  <data name="Trust Current Certificate" xml:space="preserve">
+    <value>Faire confiance au certificat actuel</value>
+  </data>
+  <data name="API Key~2" xml:space="preserve">
+    <value>Clé API</value>
+  </data>
+  <data name="API Secret" xml:space="preserve">
+    <value>Secret API</value>
+  </data>
+  <data name="UniFi API Key" xml:space="preserve">
+    <value>Clé API UniFi</value>
+  </data>
+  <data name="Create a key in the UniFi Network app under Settings → Control Plane → Integrations." xml:space="preserve">
+    <value>Créez une clé dans l'app UniFi Network sous Settings → Control Plane → Integrations.</value>
+  </data>
+  <data name="for {0}" xml:space="preserve">
+    <value>pour {0}</value>
+  </data>
+  <data name="Hide {0}" xml:space="preserve">
+    <value>Masquer {0}</value>
+  </data>
+  <data name="Show {0}" xml:space="preserve">
+    <value>Afficher {0}</value>
+  </data>
+  <data name="Name (e.g. My DNS)" xml:space="preserve">
+    <value>Nom (p. ex. Mon DNS)</value>
+  </data>
+  <data name="Primary DNS (e.g. 1.1.1.1)" xml:space="preserve">
+    <value>DNS principal (p. ex. 1.1.1.1)</value>
+  </data>
+  <data name="Secondary DNS (optional)" xml:space="preserve">
+    <value>DNS secondaire (facultatif)</value>
+  </data>
+  <data name="Tertiary DNS (optional)" xml:space="preserve">
+    <value>DNS tertiaire (facultatif)</value>
+  </data>
+  <data name="Quaternary DNS (optional)" xml:space="preserve">
+    <value>DNS quaternaire (facultatif)</value>
+  </data>
+  <data name="Router IP (auto-detect)" xml:space="preserve">
+    <value>IP du routeur (détection auto)</value>
+  </data>
+  <data name="Router IP or URL (auto uses gateway)" xml:space="preserve">
+    <value>IP ou URL du routeur (auto : passerelle)</value>
+  </data>
+  <data name="UniFi Address" xml:space="preserve">
+    <value>Adresse UniFi</value>
+  </data>
+  <data name="UniFi Credentials" xml:space="preserve">
+    <value>Identifiants UniFi</value>
+  </data>
+  <data name="OpenWRT Address" xml:space="preserve">
+    <value>Adresse OpenWRT</value>
+  </data>
+  <data name="OpenWRT Credentials" xml:space="preserve">
+    <value>Identifiants OpenWRT</value>
+  </data>
+  <data name="OPNsense Address" xml:space="preserve">
+    <value>Adresse OPNsense</value>
+  </data>
+  <data name="Test Connection" xml:space="preserve">
+    <value>Tester la connexion</value>
+  </data>
+  <data name="Testing…" xml:space="preserve">
+    <value>Test…</value>
+  </data>
+  <data name="Add Custom DNS" xml:space="preserve">
+    <value>Ajouter un DNS personnalisé</value>
+  </data>
+  <data name="Edit Custom DNS" xml:space="preserve">
+    <value>Modifier le DNS personnalisé</value>
+  </data>
+  <data name="Internal" xml:space="preserve">
+    <value>Interne</value>
+  </data>
+  <data name="External" xml:space="preserve">
+    <value>Externe</value>
+  </data>
+  <data name="{0} VPNs" xml:space="preserve">
+    <value>{0} VPN</value>
+  </data>
+  <data name="Tunnel {0}" xml:space="preserve">
+    <value>Tunnel {0}</value>
+  </data>
+  <data name="Noise" xml:space="preserve">
+    <value>Bruit</value>
+  </data>
+  <data name="SNR" xml:space="preserve">
+    <value>SNR</value>
+  </data>
+  <data name="Tx Rate" xml:space="preserve">
+    <value>Débit d'émission</value>
+  </data>
+  <data name="No API key configured" xml:space="preserve">
+    <value>Aucune clé API configurée</value>
+  </data>
+  <data name="No credentials configured" xml:space="preserve">
+    <value>Aucun identifiant configuré</value>
+  </data>
+  <data name="Invalid DNS server address." xml:space="preserve">
+    <value>Adresse de serveur DNS non valide.</value>
+  </data>
+  <data name="No active network service found." xml:space="preserve">
+    <value>Aucun service réseau actif trouvé.</value>
+  </data>
+  <data name="No Fritz!Box gateway detected. Set the router address manually." xml:space="preserve">
+    <value>Aucune passerelle Fritz!Box détectée. Indiquez l'adresse du routeur manuellement.</value>
+  </data>
+  <data name="Enter a valid Fritz!Box address." xml:space="preserve">
+    <value>Saisissez une adresse Fritz!Box valide.</value>
+  </data>
+  <data name="Fritz!Box TR-064 request failed (HTTP {0})." xml:space="preserve">
+    <value>La requête TR-064 à la Fritz!Box a échoué (HTTP {0}).</value>
+  </data>
+  <data name="Fritz!Box TR-064 request failed." xml:space="preserve">
+    <value>La requête TR-064 à la Fritz!Box a échoué.</value>
+  </data>
+  <data name="Cannot reach Fritz!Box at {0}. Set the router address manually if auto detection picked the wrong gateway." xml:space="preserve">
+    <value>Impossible de joindre la Fritz!Box à l'adresse {0}. Indiquez l'adresse du routeur manuellement si la détection automatique a choisi la mauvaise passerelle.</value>
+  </data>
+  <data name="Cannot reach Fritz!Box at {0}." xml:space="preserve">
+    <value>Impossible de joindre la Fritz!Box à l'adresse {0}.</value>
+  </data>
+  <data name="Fritz!Box returned an unexpected TR-064 response." xml:space="preserve">
+    <value>La Fritz!Box a renvoyé une réponse TR-064 inattendue.</value>
+  </data>
+  <data name="Fritz!Box did not respond in time." xml:space="preserve">
+    <value>La Fritz!Box n'a pas répondu à temps.</value>
+  </data>
+  <data name="Cannot reach Fritz!Box." xml:space="preserve">
+    <value>Impossible de joindre la Fritz!Box.</value>
+  </data>
+  <data name="Set the controller address manually if auto detection picked the wrong gateway." xml:space="preserve">
+    <value>Indiquez l'adresse du contrôleur manuellement si la détection automatique a choisi la mauvaise passerelle.</value>
+  </data>
+  <data name="Enter a valid UniFi controller address." xml:space="preserve">
+    <value>Saisissez une adresse de contrôleur UniFi valide.</value>
+  </data>
+  <data name="UniFi login failed. Check the username and password — the local API needs a local admin account, not a UI.com cloud login." xml:space="preserve">
+    <value>Échec de la connexion à UniFi. Vérifiez le nom d'utilisateur et le mot de passe — l'API locale nécessite un compte administrateur local, pas un identifiant cloud UI.com.</value>
+  </data>
+  <data name="UniFi login failed because two-factor authentication is enabled on this account. Create a local admin account without 2FA for Netfluss to use." xml:space="preserve">
+    <value>Échec de la connexion à UniFi, car l'authentification à deux facteurs est activée sur ce compte. Créez pour Netfluss un compte administrateur local sans 2FA.</value>
+  </data>
+  <data name="Connected to UniFi, but no gateway device was found in the controller response." xml:space="preserve">
+    <value>Connecté à UniFi, mais aucune passerelle n'a été trouvée dans la réponse du contrôleur.</value>
+  </data>
+  <data name="UniFi returned an unexpected response." xml:space="preserve">
+    <value>UniFi a renvoyé une réponse inattendue.</value>
+  </data>
+  <data name="Cannot reach UniFi gateway." xml:space="preserve">
+    <value>Impossible de joindre la passerelle UniFi.</value>
+  </data>
+  <data name="Auto uses the current default gateway. Set the OpenWRT address manually if that is a different router." xml:space="preserve">
+    <value>« Auto » utilise la passerelle par défaut actuelle. Indiquez l'adresse OpenWRT manuellement s'il s'agit d'un autre routeur.</value>
+  </data>
+  <data name="No OpenWRT gateway address is available." xml:space="preserve">
+    <value>Aucune adresse de passerelle OpenWRT n'est disponible.</value>
+  </data>
+  <data name="Enter a valid OpenWRT address or URL." xml:space="preserve">
+    <value>Saisissez une adresse ou une URL OpenWRT valide.</value>
+  </data>
+  <data name="OpenWRT login failed. Check the router credentials." xml:space="preserve">
+    <value>Échec de la connexion à OpenWRT. Vérifiez les identifiants du routeur.</value>
+  </data>
+  <data name="OpenWRT ubus is not available at {0}." xml:space="preserve">
+    <value>ubus OpenWRT n'est pas disponible à l'adresse {0}.</value>
+  </data>
+  <data name="Install the uhttpd-mod-ubus package if needed." xml:space="preserve">
+    <value>Installez le paquet uhttpd-mod-ubus si nécessaire.</value>
+  </data>
+  <data name="Install the uhttpd-mod-ubus package and check the router address." xml:space="preserve">
+    <value>Installez le paquet uhttpd-mod-ubus et vérifiez l'adresse du routeur.</value>
+  </data>
+  <data name="OpenWRT ubus was not found at {0}." xml:space="preserve">
+    <value>ubus OpenWRT est introuvable à l'adresse {0}.</value>
+  </data>
+  <data name="OpenWRT request failed (HTTP {0})." xml:space="preserve">
+    <value>La requête OpenWRT a échoué (HTTP {0}).</value>
+  </data>
+  <data name="OpenWRT network status is not available on {0}." xml:space="preserve">
+    <value>L'état du réseau OpenWRT n'est pas disponible sur {0}.</value>
+  </data>
+  <data name="OpenWRT network status is not available on this router." xml:space="preserve">
+    <value>L'état du réseau OpenWRT n'est pas disponible sur ce routeur.</value>
+  </data>
+  <data name="OpenWRT returned an error: {0}." xml:space="preserve">
+    <value>OpenWRT a renvoyé une erreur : {0}.</value>
+  </data>
+  <data name="OpenWRT responded, but no WAN interface could be identified." xml:space="preserve">
+    <value>OpenWRT a répondu, mais aucune interface WAN n'a pu être identifiée.</value>
+  </data>
+  <data name="OpenWRT returned an unexpected ubus response." xml:space="preserve">
+    <value>OpenWRT a renvoyé une réponse ubus inattendue.</value>
+  </data>
+  <data name="Cannot reach OpenWRT." xml:space="preserve">
+    <value>Impossible de joindre OpenWRT.</value>
+  </data>
+  <data name="Auto uses the current default gateway. Set the OPNsense address manually if that is a different router." xml:space="preserve">
+    <value>« Auto » utilise la passerelle par défaut actuelle. Indiquez l'adresse OPNsense manuellement s'il s'agit d'un autre routeur.</value>
+  </data>
+  <data name="No OPNsense gateway address is available." xml:space="preserve">
+    <value>Aucune adresse de passerelle OPNsense n'est disponible.</value>
+  </data>
+  <data name="Enter a valid OPNsense address or URL." xml:space="preserve">
+    <value>Saisissez une adresse ou une URL OPNsense valide.</value>
+  </data>
+  <data name="OPNsense login failed. Check the API credentials." xml:space="preserve">
+    <value>Échec de la connexion à OPNsense. Vérifiez les identifiants API.</value>
+  </data>
+  <data name="OPNsense authentication failed. Check the API key and secret." xml:space="preserve">
+    <value>Échec de l'authentification OPNsense. Vérifiez la clé et le secret d'API.</value>
+  </data>
+  <data name="OPNsense request failed (HTTP {0})." xml:space="preserve">
+    <value>La requête OPNsense a échoué (HTTP {0}).</value>
+  </data>
+  <data name="OPNsense responded, but no WAN interface could be identified." xml:space="preserve">
+    <value>OPNsense a répondu, mais aucune interface WAN n'a pu être identifiée.</value>
+  </data>
+  <data name="OPNsense returned an unexpected response." xml:space="preserve">
+    <value>OPNsense a renvoyé une réponse inattendue.</value>
+  </data>
+  <data name="Cannot reach OPNsense." xml:space="preserve">
+    <value>Impossible de joindre OPNsense.</value>
+  </data>
+  <data name="To re-trust it, re-enter the router address in Preferences." xml:space="preserve">
+    <value>Pour lui faire de nouveau confiance, saisissez à nouveau l'adresse du routeur dans les Préférences.</value>
+  </data>
+  <data name="{0}&apos;s TLS certificate changed since NetFluss first trusted it." xml:space="preserve">
+    <value>Le certificat TLS de {0} a changé depuis que NetFluss lui a accordé sa confiance.</value>
+  </data>
+  <data name="If you didn&apos;t change the router, this could be an interception attempt." xml:space="preserve">
+    <value>Si vous n'avez pas changé de routeur, il pourrait s'agir d'une tentative d'interception.</value>
+  </data>
+  <data name="Cannot reach {0} at {1}." xml:space="preserve">
+    <value>Impossible de joindre {0} à l'adresse {1}.</value>
+  </data>
+  <data name="{0} at {1} refused the connection. Check the address and port." xml:space="preserve">
+    <value>{0} à l'adresse {1} a refusé la connexion. Vérifiez l'adresse et le port.</value>
+  </data>
+  <data name="{0} at {1} refused the HTTPS connection on port {2}." xml:space="preserve">
+    <value>{0} à l'adresse {1} a refusé la connexion HTTPS sur le port {2}.</value>
+  </data>
+  <data name="If its web interface uses plain HTTP, enter the address as {0}." xml:space="preserve">
+    <value>Si son interface web utilise HTTP simple, saisissez l'adresse sous la forme {0}.</value>
+  </data>
+  <data name="If HTTPS runs on another port, enter {0}." xml:space="preserve">
+    <value>Si HTTPS utilise un autre port, saisissez {0}.</value>
+  </data>
+  <data name="&lt;port&gt;" xml:space="preserve">
+    <value>&lt;port&gt;</value>
+  </data>
+  <data name="{0} at {1} did not respond in time." xml:space="preserve">
+    <value>{0} à l'adresse {1} n'a pas répondu à temps.</value>
+  </data>
+  <data name="Cannot resolve {0}. Check the router address." xml:space="preserve">
+    <value>Impossible de résoudre {0}. Vérifiez l'adresse du routeur.</value>
+  </data>
+  <data name="Lost the network connection to {0} at {1}." xml:space="preserve">
+    <value>Connexion réseau perdue avec {0} à l'adresse {1}.</value>
+  </data>
+  <data name="The HTTPS (TLS) connection to {0} at {1} failed." xml:space="preserve">
+    <value>La connexion HTTPS (TLS) à {0} à l'adresse {1} a échoué.</value>
+  </data>
+  <data name="macOS blocks unencrypted HTTP to {0}. Use the router&apos;s IP address or HTTPS." xml:space="preserve">
+    <value>Windows bloque le HTTP non chiffré vers {0}. Utilisez l'adresse IP du routeur ou HTTPS.</value>
+  </data>
+  <data name="Cannot reach {0} at {1} ({2})." xml:space="preserve">
+    <value>Impossible de joindre {0} à l'adresse {1} ({2}).</value>
+  </data>
+  <data name="API key or secret is incorrect (HTTP 401/403)" xml:space="preserve">
+    <value>Clé ou secret d'API incorrect (HTTP 401/403)</value>
+  </data>
+  <data name="Invalid router address or URL format" xml:space="preserve">
+    <value>Format d'adresse ou d'URL de routeur non valide</value>
+  </data>
+  <data name="HTTP error {0} — check the router address and verify the API is enabled" xml:space="preserve">
+    <value>Erreur HTTP {0} — vérifiez l'adresse du routeur et que l'API est activée</value>
+  </data>
+  <data name="Router returned unexpected format — verify the API endpoint or check the OPNsense logs (console output has details)" xml:space="preserve">
+    <value>Format de réponse inattendu du routeur — vérifiez le point de terminaison de l'API ou consultez les journaux OPNsense (la sortie console donne les détails)</value>
+  </data>
+  <data name="Router responded but WAN interface not found" xml:space="preserve">
+    <value>Le routeur a répondu, mais l'interface WAN est introuvable</value>
+  </data>
+  <data name="Error: {0}" xml:space="preserve">
+    <value>Erreur : {0}</value>
+  </data>
+  <data name="If you expected this (for example after replacing the router&apos;s certificate), click “Trust Current Certificate”." xml:space="preserve">
+    <value>Si c'était prévu (par exemple après avoir remplacé le certificat du routeur), cliquez sur « Faire confiance au certificat actuel ».</value>
+  </data>
+  <data name="Could not start the VPN helper." xml:space="preserve">
+    <value>Impossible de démarrer l'assistant VPN.</value>
+  </data>
+  <data name="This VPN needs a username and password. Add them in the profile&apos;s settings and reconnect." xml:space="preserve">
+    <value>Ce VPN nécessite un nom d'utilisateur et un mot de passe. Ajoutez-les dans les réglages du profil, puis reconnectez-vous.</value>
+  </data>
+  <data name="The VPN connection stopped." xml:space="preserve">
+    <value>La connexion VPN s'est arrêtée.</value>
+  </data>
+  <data name="NetFluss couldn&apos;t stop the VPN tunnel, so it may still be up. Try Disconnect again." xml:space="preserve">
+    <value>NetFluss n'a pas pu arrêter le tunnel VPN ; il est peut-être encore actif. Cliquez à nouveau sur « Se déconnecter ».</value>
+  </data>
+  <data name="This IKEv2 profile is missing its server settings." xml:space="preserve">
+    <value>Il manque les réglages du serveur dans ce profil IKEv2.</value>
+  </data>
+  <data name="The VPN password isn&apos;t stored — remove the profile and add it again." xml:space="preserve">
+    <value>Le mot de passe VPN n'est pas enregistré — supprimez le profil, puis ajoutez-le à nouveau.</value>
+  </data>
+  <data name="No system VPN service is associated with this profile." xml:space="preserve">
+    <value>Aucun service VPN système n'est associé à ce profil.</value>
+  </data>
+  <data name="Could not start the system VPN." xml:space="preserve">
+    <value>Impossible de démarrer le VPN système.</value>
+  </data>
+  <data name="The system VPN did not connect ({0})." xml:space="preserve">
+    <value>Le VPN système ne s'est pas connecté ({0}).</value>
+  </data>
+  <data name="The VPN password isn&apos;t stored in the Keychain — remove the profile and add it again." xml:space="preserve">
+    <value>Le mot de passe VPN n'est pas enregistré dans le trousseau — supprimez le profil, puis ajoutez-le à nouveau.</value>
+  </data>
+  <data name="IKEv2 {0} failed: {1} [{2} {3}]" xml:space="preserve">
+    <value>IKEv2 : échec de {0} : {1} [{2} {3}]</value>
+  </data>
+  <data name="No .{0} configuration files were found." xml:space="preserve">
+    <value>Aucun fichier de configuration .{0} trouvé.</value>
+  </data>
+  <data name="Could not read the configuration: {0}." xml:space="preserve">
+    <value>Impossible de lire la configuration : {0}.</value>
+  </data>
+  <data name="The local Speed Test server could not determine its listening port." xml:space="preserve">
+    <value>Le serveur local du test de débit n'a pas pu déterminer son port d'écoute.</value>
+  </data>
+  <data name="The local Speed Test server did not become ready in time." xml:space="preserve">
+    <value>Le serveur local du test de débit n'a pas été prêt à temps.</value>
+  </data>
+  <data name="Unpin window" xml:space="preserve">
+    <value>Détacher la fenêtre</value>
+  </data>
+  <data name="Pin as window" xml:space="preserve">
+    <value>Épingler en fenêtre</value>
+  </data>
+  <data name="My VPN" xml:space="preserve">
+    <value>Mon VPN</value>
+  </data>
+  <data name="Network" xml:space="preserve">
+    <value>Réseau</value>
+  </data>
+  <data name="Arrows" xml:space="preserve">
+    <value>Flèches</value>
+  </data>
+  <data name="Antenna" xml:space="preserve">
+    <value>Antenne</value>
+  </data>
+  <data name="Ch {0}" xml:space="preserve">
+    <value>Canal {0}</value>
+  </data>
+  <data name="Ch {0} ({1})" xml:space="preserve">
+    <value>Canal {0} ({1})</value>
+  </data>
+  <data name="{0} speed test complete." xml:space="preserve">
+    <value>Test de débit {0} terminé.</value>
+  </data>
+  <data name="This config uses the {0} option, which is part of a third-party patched OpenVPN (used by some providers for obfuscation). The bundled OpenVPN doesn&apos;t support it, so this profile won&apos;t connect. Ask your provider for a standard OpenVPN or WireGuard config." xml:space="preserve">
+    <value>Cette configuration utilise l'option {0}, propre à une version d'OpenVPN modifiée par un tiers (utilisée par certains fournisseurs pour l'obfuscation). L'OpenVPN intégré ne la prend pas en charge ; ce profil ne pourra donc pas se connecter. Demandez à votre fournisseur une configuration OpenVPN ou WireGuard standard.</value>
+  </data>
+  <data name="This config uses the {0} options, which are part of a third-party patched OpenVPN (used by some providers for obfuscation). The bundled OpenVPN doesn&apos;t support them, so this profile won&apos;t connect. Ask your provider for a standard OpenVPN or WireGuard config." xml:space="preserve">
+    <value>Cette configuration utilise les options {0}, propres à une version d'OpenVPN modifiée par un tiers (utilisée par certains fournisseurs pour l'obfuscation). L'OpenVPN intégré ne les prend pas en charge ; ce profil ne pourra donc pas se connecter. Demandez à votre fournisseur une configuration OpenVPN ou WireGuard standard.</value>
+  </data>
+  <data name="The bundled M-Lab runtime is unavailable." xml:space="preserve">
+    <value>L'environnement d'exécution M-Lab intégré n'est pas disponible.</value>
+  </data>
+  <data name="Finalizing results..." xml:space="preserve">
+    <value>Finalisation des résultats...</value>
+  </data>
+  <data name="Measuring latency..." xml:space="preserve">
+    <value>Mesure de la latence...</value>
+  </data>
+  <data name="Testing download speed..." xml:space="preserve">
+    <value>Test du débit de téléchargement...</value>
+  </data>
+  <data name="Testing upload speed..." xml:space="preserve">
+    <value>Test du débit d'envoi...</value>
+  </data>
+  <data name="The Cloudflare speed test did not return a usable result." xml:space="preserve">
+    <value>Le test de débit Cloudflare n'a pas renvoyé de résultat exploitable.</value>
+  </data>
+  <data name="The bundled Cloudflare runtime is unavailable." xml:space="preserve">
+    <value>L'environnement d'exécution Cloudflare intégré n'est pas disponible.</value>
+  </data>
+  <data name="Could not prepare the speed test runtime." xml:space="preserve">
+    <value>Impossible de préparer l'environnement d'exécution du test de débit.</value>
+  </data>
+  <data name="The speed test failed." xml:space="preserve">
+    <value>Le test de débit a échoué.</value>
+  </data>
+  <data name="Could not start the {0} speed test: {1}" xml:space="preserve">
+    <value>Impossible de lancer le test de débit {0} : {1}</value>
+  </data>
+  <data name="Could not load the speed test page: {0}" xml:space="preserve">
+    <value>Impossible de charger la page du test de débit : {0}</value>
+  </data>
+  <data name="Turn app statistics on in Preferences to populate this list." xml:space="preserve">
+    <value>Activez les statistiques des apps dans les Préférences pour remplir cette liste.</value>
+  </data>
+  <data name="An unexpected M-Lab error occurred." xml:space="preserve">
+    <value>Une erreur M-Lab inattendue s'est produite.</value>
+  </data>
+  <data name="Connected to a nearby M-Lab server." xml:space="preserve">
+    <value>Connecté à un serveur M-Lab proche.</value>
+  </data>
+  <data name="Finding the nearest M-Lab server..." xml:space="preserve">
+    <value>Recherche du serveur M-Lab le plus proche...</value>
+  </data>
+  <data name="The M-Lab download phase did not produce a measurement." xml:space="preserve">
+    <value>La phase de téléchargement M-Lab n'a produit aucune mesure.</value>
+  </data>
+  <data name="The M-Lab download phase failed." xml:space="preserve">
+    <value>La phase de téléchargement M-Lab a échoué.</value>
+  </data>
+  <data name="The M-Lab download phase timed out." xml:space="preserve">
+    <value>La phase de téléchargement M-Lab a expiré.</value>
+  </data>
+  <data name="The M-Lab download server URL is missing." xml:space="preserve">
+    <value>L'URL du serveur de téléchargement M-Lab est manquante.</value>
+  </data>
+  <data name="The M-Lab download socket closed unexpectedly." xml:space="preserve">
+    <value>Le socket de téléchargement M-Lab s'est fermé de façon inattendue.</value>
+  </data>
+  <data name="The M-Lab upload phase did not produce a measurement." xml:space="preserve">
+    <value>La phase d'envoi M-Lab n'a produit aucune mesure.</value>
+  </data>
+  <data name="The M-Lab upload phase failed." xml:space="preserve">
+    <value>La phase d'envoi M-Lab a échoué.</value>
+  </data>
+  <data name="The M-Lab upload phase timed out." xml:space="preserve">
+    <value>La phase d'envoi M-Lab a expiré.</value>
+  </data>
+  <data name="The M-Lab upload server URL is missing." xml:space="preserve">
+    <value>L'URL du serveur d'envoi M-Lab est manquante.</value>
+  </data>
+  <data name="The M-Lab upload socket closed unexpectedly." xml:space="preserve">
+    <value>Le socket d'envoi M-Lab s'est fermé de façon inattendue.</value>
+  </data>
+  <data name="Auto-selected nearby edge" xml:space="preserve">
+    <value>Site périphérique proche choisi automatiquement</value>
+  </data>
+  <data name="Proxy nodes" xml:space="preserve">
+    <value>Nœuds proxy</value>
+  </data>
+  <data name="Traffic per outbound node for the selected range, read from the proxy controller." xml:space="preserve">
+    <value>Trafic par nœud sortant sur la période choisie, lu depuis le contrôleur du proxy.</value>
+  </data>
+  <data name="No node traffic recorded yet." xml:space="preserve">
+    <value>Aucun trafic de nœud enregistré pour l'instant.</value>
+  </data>
+  <data name="Unattributed" xml:space="preserve">
+    <value>Non attribué</value>
+  </data>
+  <data name="Unknown node" xml:space="preserve">
+    <value>Nœud inconnu</value>
+  </data>
+  <data name="Unattributed covers traffic the controller counted but could not pin to a node — mostly connections that opened and closed between two reads, plus DNS." xml:space="preserve">
+    <value>« Non attribué » couvre le trafic que le contrôleur a compté sans pouvoir le rattacher à un nœud — surtout des connexions ouvertes et fermées entre deux lectures, ainsi que le DNS.</value>
+  </data>
+  <data name="Collect proxy node statistics" xml:space="preserve">
+    <value>Collecter les statistiques des nœuds proxy</value>
+  </data>
+  <data name="Records how much traffic each outbound node carried, for clients that expose the Clash API — sing-box, mihomo, Clash Verge and others. Useful with a metered subscription." xml:space="preserve">
+    <value>Enregistre la quantité de trafic transportée par chaque nœud sortant, pour les clients qui exposent l'API Clash — sing-box, mihomo, Clash Verge et d'autres. Utile avec un abonnement limité en volume.</value>
+  </data>
+  <data name="Controller address" xml:space="preserve">
+    <value>Adresse du contrôleur</value>
+  </data>
+  <data name="Controller secret" xml:space="preserve">
+    <value>Secret du contrôleur</value>
+  </data>
+  <data name="(default)" xml:space="preserve">
+    <value>(par défaut)</value>
+  </data>
+  <data name="Proxy Controller Address" xml:space="preserve">
+    <value>Adresse du contrôleur proxy</value>
+  </data>
+  <data name="Host:port of the Clash API (default 127.0.0.1:9090)" xml:space="preserve">
+    <value>Hôte:port de l'API Clash (par défaut 127.0.0.1:9090)</value>
+  </data>
+  <data name="Proxy Controller Secret" xml:space="preserve">
+    <value>Secret du contrôleur proxy</value>
+  </data>
+  <data name="The secret from your client&apos;s Clash API settings. Leave empty if none is configured." xml:space="preserve">
+    <value>Le secret défini dans les réglages de l'API Clash de votre client. Laissez vide si aucun n'est configuré.</value>
+  </data>
+  <data name="Secret" xml:space="preserve">
+    <value>Secret</value>
+  </data>
+  <data name="Test connection~2" xml:space="preserve">
+    <value>Tester la connexion</value>
+  </data>
+  <data name="Connected — {0} open connections." xml:space="preserve">
+    <value>Connecté — {0} connexions ouvertes.</value>
+  </data>
+  <data name="The Clash API is off unless your client sets external-controller. In sing-box that is experimental.clash_api.external_controller in the config; most GUI clients enable it on 127.0.0.1:9090 already." xml:space="preserve">
+    <value>L'API Clash est désactivée sauf si votre client définit external-controller. Dans sing-box, il s'agit de experimental.clash_api.external_controller dans la configuration ; la plupart des clients graphiques l'activent déjà sur 127.0.0.1:9090.</value>
+  </data>
+  <data name="Could not read the proxy controller." xml:space="preserve">
+    <value>Impossible de lire le contrôleur proxy.</value>
+  </data>
+  <data name="The controller address is not valid." xml:space="preserve">
+    <value>L'adresse du contrôleur n'est pas valide.</value>
+  </data>
+  <data name="The controller rejected the secret." xml:space="preserve">
+    <value>Le contrôleur a refusé le secret.</value>
+  </data>
+  <data name="The controller answered with HTTP {0}." xml:space="preserve">
+    <value>Le contrôleur a répondu avec HTTP {0}.</value>
+  </data>
+  <data name="No proxy controller is listening at that address." xml:space="preserve">
+    <value>Aucun contrôleur proxy n'écoute à cette adresse.</value>
+  </data>
+  <data name="The controller did not answer in time." xml:space="preserve">
+    <value>Le contrôleur n'a pas répondu à temps.</value>
+  </data>
+  <data name="Could not reach the proxy controller." xml:space="preserve">
+    <value>Impossible de joindre le contrôleur proxy.</value>
+  </data>
+  <data name="The controller&apos;s answer was not in the expected format." xml:space="preserve">
+    <value>La réponse du contrôleur n'était pas au format attendu.</value>
+  </data>
+  <data name="Link indicator" xml:space="preserve">
+    <value>Indicateur de liaison</value>
+  </data>
+  <data name="A Wi-Fi or cable symbol right of the rates, in the colour of the connection&apos;s state: connected, connected without internet, or not connected. The symbol follows whichever interface carries the traffic." xml:space="preserve">
+    <value>Un symbole Wi-Fi ou câble à droite des débits, dans la couleur de l'état de la connexion : connecté, connecté sans Internet ou non connecté. Le symbole suit l'interface qui transporte le trafic.</value>
+  </data>
+  <data name="Indicator size" xml:space="preserve">
+    <value>Taille de l'indicateur</value>
+  </data>
+  <data name="No internet" xml:space="preserve">
+    <value>Pas d'Internet</value>
+  </data>
+  <data name="Check internet access" xml:space="preserve">
+    <value>Vérifier l'accès à Internet</value>
+  </data>
+  <data name="Without this check the symbol only reports whether the interface is up. With it, NetFluss asks Apple&apos;s captive-portal address — the one macOS itself uses — often enough to notice a hotel login page or a dead upstream, and rarely enough to cost nothing." xml:space="preserve">
+    <value>Sans cette vérification, le symbole indique seulement si l'interface est active. Avec elle, NetFluss interroge l'adresse de portail captif d'Apple — celle qu'utilise Windows lui-même — assez souvent pour remarquer une page de connexion d'hôtel ou une liaison montante coupée, et assez rarement pour ne rien coûter.</value>
+  </data>
+  <data name="Check address" xml:space="preserve">
+    <value>Adresse de vérification</value>
+  </data>
+  <data name="Internet Check Address" xml:space="preserve">
+    <value>Adresse de vérification Internet</value>
+  </data>
+  <data name="URL to check (empty uses Apple&apos;s)" xml:space="preserve">
+    <value>URL à vérifier (vide : celle d'Apple)</value>
+  </data>
+  <data name="Switch DNS automatically by network" xml:space="preserve">
+    <value>Changer de DNS automatiquement selon le réseau</value>
+  </data>
+  <data name="Picks a resolver from the Wi-Fi network you join — one for home, another for public networks. Needs the privileged helper, otherwise every switch would ask for your password." xml:space="preserve">
+    <value>Choisit un résolveur selon le réseau Wi-Fi que vous rejoignez — un pour la maison, un autre pour les réseaux publics. Nécessite l'assistant NetFluss (Général → Accès système), sinon chaque changement demanderait l'approbation d'un administrateur.</value>
+  </data>
+  <data name="Automatic DNS" xml:space="preserve">
+    <value>DNS automatique</value>
+  </data>
+  <data name="Only this access point" xml:space="preserve">
+    <value>Uniquement ce point d'accès</value>
+  </data>
+  <data name="Add current network" xml:space="preserve">
+    <value>Ajouter le réseau actuel</value>
+  </data>
+  <data name="Any other network" xml:space="preserve">
+    <value>Tout autre réseau</value>
+  </data>
+  <data name="Leave unchanged" xml:space="preserve">
+    <value>Ne pas modifier</value>
+  </data>
+  <data name="Applied on networks without a rule of their own, including wired ones. This is what stops a public resolver following you home." xml:space="preserve">
+    <value>S'applique aux réseaux sans règle propre, y compris les réseaux filaires. C'est ce qui évite qu'un résolveur public vous suive jusqu'à la maison.</value>
+  </data>
+  <data name="Show active resolver in menu bar" xml:space="preserve">
+    <value>Afficher le résolveur actif dans la barre des menus</value>
+  </data>
+  <data name="Appears only while the resolver is not the system default, so the menu bar stays quiet on a network you have not overridden." xml:space="preserve">
+    <value>N'apparaît que lorsque le résolveur n'est pas celui par défaut du système, pour que la barre des menus reste discrète sur un réseau que vous n'avez pas modifié.</value>
+  </data>
+  <data name="No rule applies to the current network." xml:space="preserve">
+    <value>Aucune règle ne s'applique au réseau actuel.</value>
+  </data>
+  <data name="Install the privileged helper to let NetFluss change DNS without asking each time." xml:space="preserve">
+    <value>Installez l'assistant NetFluss (Général → Accès système) pour que NetFluss puisse modifier le DNS sans demander à chaque fois.</value>
+  </data>
+  <data name="Paused: a VPN profile is controlling DNS right now." xml:space="preserve">
+    <value>En pause : un profil VPN contrôle actuellement le DNS.</value>
+  </data>
+  <data name="Waiting for {0} to let you online before changing DNS." xml:space="preserve">
+    <value>En attente que {0} vous laisse accéder à Internet avant de modifier le DNS.</value>
+  </data>
+  <data name="Waiting for a connection to {0} before changing DNS." xml:space="preserve">
+    <value>En attente d'une connexion à {0} avant de modifier le DNS.</value>
+  </data>
+  <data name="Using {0} on this network." xml:space="preserve">
+    <value>{0} utilisé sur ce réseau.</value>
+  </data>
+  <data name="Using {0} on {1}." xml:space="preserve">
+    <value>{0} utilisé sur {1}.</value>
+  </data>
+  <data name="No Wi-Fi network name is available. Join a Wi-Fi network, or allow Location access below — macOS withholds the network name without it." xml:space="preserve">
+    <value>Aucun nom de réseau Wi-Fi disponible. Rejoignez un réseau Wi-Fi ou autorisez l'accès à la localisation sous Général → Accès système — sans cela, Windows ne communique pas le nom du réseau.</value>
+  </data>
+  <data name="Resolver name colour" xml:space="preserve">
+    <value>Couleur du nom du résolveur</value>
+  </data>
+  <data name="Rename DNS Profile" xml:space="preserve">
+    <value>Renommer le profil DNS</value>
+  </data>
+  <data name="Only the name changes — the servers stay as they are." xml:space="preserve">
+    <value>Seul le nom change — les serveurs restent les mêmes.</value>
+  </data>
+  <data name="Uses the servers from DHCP" xml:space="preserve">
+    <value>Utilise les serveurs fournis par DHCP</value>
+  </data>
+  <data name="macOS is waiting for you to allow NetFluss under System Settings → General → Login Items &amp; Extensions." xml:space="preserve">
+    <value>Windows attend que vous autorisiez NetFluss dans Réglages Système → Général → Éléments de connexion et extensions.</value>
+  </data>
+  <data name="Open Login Items…" xml:space="preserve">
+    <value>Ouvrir les éléments de connexion…</value>
+  </data>
+  <data name="macOS only opens NetFluss at login when it runs from the Applications folder. Move it there and open it again." xml:space="preserve">
+    <value>Windows n'ouvre NetFluss à la connexion que s'il est lancé depuis le dossier Applications. Déplacez-le dans ce dossier et ouvrez-le à nouveau.</value>
+  </data>
+  <data name="Rate alignment" xml:space="preserve">
+    <value>Alignement des débits</value>
+  </data>
+  <data name="Centered" xml:space="preserve">
+    <value>Centré</value>
+  </data>
+  <data name="Left" xml:space="preserve">
+    <value>Gauche</value>
+  </data>
+  <data name="Right" xml:space="preserve">
+    <value>Droite</value>
+  </data>
+  <data name="Left and Right keep the arrows in place while the numbers change. Right also lines the numbers up like a column." xml:space="preserve">
+    <value>« Gauche » et « Droite » gardent les flèches en place pendant que les chiffres changent. « Droite » aligne aussi les chiffres comme dans une colonne.</value>
+  </data>
+  <data name="Administrator authentication is not available right now." xml:space="preserve">
+    <value>L'authentification administrateur n'est pas disponible pour le moment.</value>
+  </data>
+  <data name="Administrator permission was denied." xml:space="preserve">
+    <value>L'autorisation administrateur a été refusée.</value>
+  </data>
+  <data name="Administrator permission was not granted." xml:space="preserve">
+    <value>L'autorisation administrateur n'a pas été accordée.</value>
+  </data>
+  <data name="Administrator approval was denied." xml:space="preserve">
+    <value>L'approbation administrateur a été refusée.</value>
+  </data>
+  <data name="Approve the Netfluss helper in System Settings, then try again." xml:space="preserve">
+    <value>Approuvez l'assistant Netfluss dans Réglages Système, puis réessayez.</value>
+  </data>
+  <data name="Approve the Netfluss helper in System Settings → General → Login Items." xml:space="preserve">
+    <value>Approuvez l'assistant Netfluss dans Réglages Système → Général → Éléments de connexion.</value>
+  </data>
+  <data name="DNS change failed." xml:space="preserve">
+    <value>La modification du DNS a échoué.</value>
+  </data>
+  <data name="DNS change was canceled." xml:space="preserve">
+    <value>La modification du DNS a été annulée.</value>
+  </data>
+  <data name="The active network service could not be identified." xml:space="preserve">
+    <value>Impossible d'identifier le service réseau actif.</value>
+  </data>
+  <data name="The privileged helper could not be started." xml:space="preserve">
+    <value>Impossible de démarrer l'assistant privilégié.</value>
+  </data>
+  <data name="The privileged helper could not be reached." xml:space="preserve">
+    <value>Impossible de joindre l'assistant privilégié.</value>
+  </data>
+  <data name="The privileged helper could not be registered." xml:space="preserve">
+    <value>Impossible d'enregistrer l'assistant privilégié.</value>
+  </data>
+  <data name="The privileged helper bundle is incomplete." xml:space="preserve">
+    <value>Le paquet de l'assistant privilégié est incomplet.</value>
+  </data>
+  <data name="The privileged helper connection could not be created." xml:space="preserve">
+    <value>Impossible de créer la connexion à l'assistant privilégié.</value>
+  </data>
+  <data name="The privileged helper connection was invalidated." xml:space="preserve">
+    <value>La connexion à l'assistant privilégié a été invalidée.</value>
+  </data>
+  <data name="The privileged helper did not respond. Approve it in System Settings → General → Login Items, or remove and re-add the Netfluss entry." xml:space="preserve">
+    <value>L'assistant privilégié n'a pas répondu. Approuvez-le dans Réglages Système → Général → Éléments de connexion, ou supprimez puis rajoutez l'entrée Netfluss.</value>
+  </data>
+  <data name="The privileged helper is not signed correctly." xml:space="preserve">
+    <value>L'assistant privilégié n'est pas correctement signé.</value>
+  </data>
+  <data name="The privileged helper returned an unknown status." xml:space="preserve">
+    <value>L'assistant privilégié a renvoyé un état inconnu.</value>
+  </data>
+  <data name="The privileged helper was interrupted." xml:space="preserve">
+    <value>L'assistant privilégié a été interrompu.</value>
+  </data>
+  <data name="The bundled helper executable is missing." xml:space="preserve">
+    <value>L'exécutable de l'assistant intégré est manquant.</value>
+  </data>
+  <data name="Registration completed but the helper is still not registered." xml:space="preserve">
+    <value>L'enregistrement est terminé, mais l'assistant n'est toujours pas enregistré.</value>
+  </data>
+  <data name="macOS could not reach Service Management." xml:space="preserve">
+    <value>Windows n'a pas pu joindre Service Management.</value>
+  </data>
+  <data name="Online" xml:space="preserve">
+    <value>En ligne</value>
+  </data>
+  <data name="Offline" xml:space="preserve">
+    <value>Hors ligne</value>
+  </data>
+  <data name="Limited connection" xml:space="preserve">
+    <value>Connexion limitée</value>
+  </data>
+  <data name="Copy" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="NetFluss menu" xml:space="preserve">
+    <value>Menu NetFluss</value>
+  </data>
+  <data name="Privacy" xml:space="preserve">
+    <value>Confidentialité</value>
+  </data>
+  <data name="Look up public IP addresses and countries" xml:space="preserve">
+    <value>Rechercher les adresses IP publiques et les pays</value>
+  </data>
+  <data name="Asks ipify and ipwho.is for your public IP address and its country, and api.country.is for the countries in Network Slice. With this off, NetFluss shows no external IP, country or flag." xml:space="preserve">
+    <value>Interroge ipify et ipwho.is pour obtenir votre adresse IP publique et son pays, et api.country.is pour les pays dans Network Slice. Si cette option est désactivée, NetFluss n'affiche ni IP externe, ni pays, ni drapeau.</value>
+  </data>
+  <data name="Search settings" xml:space="preserve">
+    <value>Rechercher dans les réglages</value>
+  </data>
+  <data name="No matching settings" xml:space="preserve">
+    <value>Aucun réglage correspondant</value>
+  </data>
+  <data name="Welcome to NetFluss" xml:space="preserve">
+    <value>Bienvenue dans NetFluss</value>
+  </data>
+  <data name="Your live network speed is now in the menu bar. Click it for the details. The gear button there opens Preferences, Statistics, Speed Test and more." xml:space="preserve">
+    <value>Votre débit réseau en direct s'affiche maintenant dans la barre des menus. Cliquez dessus pour les détails. Le bouton en forme d'engrenage ouvre les Préférences, les Statistiques, le Test de débit et plus encore.</value>
+  </data>
+  <data name="DNS switching and VPN use a small helper. NetFluss asks for it the first time you need it." xml:space="preserve">
+    <value>Le changement de DNS et le VPN utilisent un petit assistant. NetFluss le demande la première fois que vous en avez besoin.</value>
+  </data>
+  <data name="OpenVPN and WireGuard need macOS 14 or later. IKEv2 and system VPNs still work." xml:space="preserve">
+    <value>OpenVPN et WireGuard nécessitent Windows 14 ou ultérieur. IKEv2 et les VPN système fonctionnent quand même.</value>
+  </data>
+  <data name="Encrypted DNS needs the signed NetFluss app from the Releases page." xml:space="preserve">
+    <value>Le DNS chiffré nécessite l'app NetFluss signée, disponible sur la page Releases.</value>
+  </data>
+  <data name="NetFluss isn&apos;t allowed to change DNS settings. Allow it in {0}." xml:space="preserve">
+    <value>NetFluss n'est pas autorisé à modifier les réglages DNS. Autorisez-le dans {0}.</value>
+  </data>
+  <data name="Encrypted DNS couldn&apos;t be set: {0}" xml:space="preserve">
+    <value>Impossible de configurer le DNS chiffré : {0}</value>
+  </data>
+  <data name="Encrypted DNS" xml:space="preserve">
+    <value>DNS chiffré</value>
+  </data>
+  <data name="{0} needs encrypted DNS, which this build of NetFluss can&apos;t set up." xml:space="preserve">
+    <value>{0} nécessite un DNS chiffré, qui n'est pas disponible sur ce PC.</value>
+  </data>
+  <data name="{0} needs encrypted DNS, but macOS wasn&apos;t allowed to add NetFluss&apos;s DNS settings. Choose the preset once by hand to be asked again." xml:space="preserve">
+    <value>{0} nécessite un DNS chiffré, mais Windows n'a pas été autorisé à ajouter les réglages DNS de NetFluss. Choisissez une fois ce préréglage manuellement pour que la demande s'affiche à nouveau.</value>
+  </data>
+  <data name="{0} is set up. Switch on NetFluss in {1} to use it." xml:space="preserve">
+    <value>{0} est configuré. Activez NetFluss dans {1} pour l'utiliser.</value>
+  </data>
+  <data name="DoH and DoT presets use the encrypted DNS built into macOS — no helper and no background service. The first time, macOS asks whether to allow NetFluss&apos;s DNS settings; then switch NetFluss on in {0}. The encrypted presets start hidden in the popover; switch them on in the DNS switcher list." xml:space="preserve">
+    <value>Les préréglages DoH et DoT utilisent le DNS chiffré intégré à Windows — sans assistant ni service en arrière-plan. La première fois, Windows demande s'il faut autoriser les réglages DNS de NetFluss ; activez ensuite NetFluss dans {0}. Les préréglages chiffrés sont d'abord masqués dans la fenêtre contextuelle ; activez-les dans la liste du sélecteur DNS.</value>
+  </data>
+  <data name="Open System Settings" xml:space="preserve">
+    <value>Ouvrir Réglages Système</value>
+  </data>
+  <data name="Remove DNS Configuration" xml:space="preserve">
+    <value>Supprimer la configuration DNS</value>
+  </data>
+  <data name="Checking…" xml:space="preserve">
+    <value>Vérification…</value>
+  </data>
+  <data name="Not available in this build. Encrypted DNS needs the signed NetFluss app from the Releases page." xml:space="preserve">
+    <value>Non disponible dans cette version. Le DNS chiffré nécessite l'app NetFluss signée, disponible sur la page Releases.</value>
+  </data>
+  <data name="Not set up yet. Choose a DoH or DoT preset to set it up." xml:space="preserve">
+    <value>Pas encore configuré. Choisissez un préréglage DoH ou DoT pour le configurer.</value>
+  </data>
+  <data name="Off: a plain DNS preset is in use." xml:space="preserve">
+    <value>Désactivé : un préréglage DNS non chiffré est utilisé.</value>
+  </data>
+  <data name="On: {0}" xml:space="preserve">
+    <value>Activé : {0}</value>
+  </data>
+  <data name="Switch on NetFluss in {0} to use encrypted DNS." xml:space="preserve">
+    <value>Activez NetFluss dans {0} pour utiliser le DNS chiffré.</value>
+  </data>
+  <data name="Switch on in System Settings" xml:space="preserve">
+    <value>Activer dans Réglages Système</value>
+  </data>
+  <data name="Needs the signed app" xml:space="preserve">
+    <value>Nécessite l'app signée</value>
+  </data>
+  <data name="Server addresses must be IP addresses, such as 1.1.1.1 or 2606:4700:4700::1111." xml:space="preserve">
+    <value>Les adresses de serveur doivent être des adresses IP, comme 1.1.1.1 ou 2606:4700:4700::1111.</value>
+  </data>
+  <data name="Enter an https:// address, such as https://dns.example.com/dns-query." xml:space="preserve">
+    <value>Saisissez une adresse https://, comme https://dns.example.com/dns-query.</value>
+  </data>
+  <data name="Enter the server&apos;s host name, such as dns.example.com." xml:space="preserve">
+    <value>Saisissez le nom d'hôte du serveur, comme dns.example.com.</value>
+  </data>
+  <data name="Plain DNS" xml:space="preserve">
+    <value>DNS non chiffré</value>
+  </data>
+  <data name="URL (e.g. https://dns.example.com/dns-query)" xml:space="preserve">
+    <value>URL (p. ex. https://dns.example.com/dns-query)</value>
+  </data>
+  <data name="Server IP (optional)" xml:space="preserve">
+    <value>IP du serveur (facultatif)</value>
+  </data>
+  <data name="Second server IP (optional)" xml:space="preserve">
+    <value>IP du second serveur (facultatif)</value>
+  </data>
+  <data name="The IPs let macOS reach the server without looking up its name first." xml:space="preserve">
+    <value>Les IP permettent à Windows de joindre le serveur sans devoir d'abord résoudre son nom.</value>
+  </data>
+  <data name="Server name (e.g. dns.example.com)" xml:space="preserve">
+    <value>Nom du serveur (p. ex. dns.example.com)</value>
+  </data>
+  <data name="Server IP (e.g. 1.1.1.1)" xml:space="preserve">
+    <value>IP du serveur (p. ex. 1.1.1.1)</value>
+  </data>
+  <data name="macOS connects to the IP and checks the server name against its certificate." xml:space="preserve">
+    <value>Windows se connecte à l'IP et vérifie le nom du serveur par rapport à son certificat.</value>
+  </data>
+  <data name="System Settings › Network › VPN &amp; Filters" xml:space="preserve">
+    <value>Réglages Système › Réseau › VPN et filtres</value>
+  </data>
+  <data name="Chosen by hand on this network. The rules apply again on the next network you join." xml:space="preserve">
+    <value>Choisi manuellement sur ce réseau. Les règles s'appliqueront de nouveau au prochain réseau que vous rejoindrez.</value>
+  </data>
+  <data name="Chosen by hand on {0}. The rules apply again on the next network you join." xml:space="preserve">
+    <value>Choisi manuellement sur {0}. Les règles s'appliqueront de nouveau au prochain réseau que vous rejoindrez.</value>
+  </data>
+  <data name="Credentials stored" xml:space="preserve">
+    <value>Identifiants enregistrés</value>
+  </data>
+  <data name="Credentials required" xml:space="preserve">
+    <value>Identifiants requis</value>
+  </data>
+  <data name="{0} · {1} server(s)" xml:space="preserve">
+    <value>{0} · {1} serveur(s)</value>
+  </data>
+  <data name="System VPN · {0}" xml:space="preserve">
+    <value>VPN système · {0}</value>
+  </data>
+  <data name="&apos;{0}&apos; already exists." xml:space="preserve">
+    <value>« {0} » existe déjà.</value>
+  </data>
+  <data name="&apos;{0}&apos; is listed twice." xml:space="preserve">
+    <value>« {0} » figure deux fois.</value>
+  </data>
+  <data name="&apos;{0}&apos; is not IPv4 or IPv6." xml:space="preserve">
+    <value>« {0} » n'est ni IPv4 ni IPv6.</value>
+  </data>
+  <data name="&apos;{0}&apos; is not an IP address." xml:space="preserve">
+    <value>« {0} » n'est pas une adresse IP.</value>
+  </data>
+  <data name="A 16–32 px icon, depending on your display scaling. Cramped, and it never breaks." xml:space="preserve">
+    <value>Une icône de 16 à 32 px selon la mise à l'échelle de l'affichage. À l'étroit, mais elle fonctionne toujours.</value>
+  </data>
+  <data name="A WEP key is 5 or 13 characters, or 10 or 26 hex digits." xml:space="preserve">
+    <value>Une clé WEP comporte 5 ou 13 caractères, ou 10 ou 26 chiffres hexadécimaux.</value>
+  </data>
+  <data name="A single line gets the full icon height, which is sharper at 100% scaling." xml:space="preserve">
+    <value>Une seule ligne utilise toute la hauteur de l'icône, ce qui est plus net à une mise à l'échelle de 100 %.</value>
+  </data>
+  <data name="Adapter" xml:space="preserve">
+    <value>Adaptateur</value>
+  </data>
+  <data name="Adapter statistics are collected continuously while NetFluss runs. App statistics come from Windows&apos; own data usage records." xml:space="preserve">
+    <value>Les statistiques des adaptateurs sont collectées en continu tant que NetFluss est ouvert. Les statistiques des apps proviennent des relevés d'utilisation des données de Windows.</value>
+  </data>
+  <data name="Added “{0}”." xml:space="preserve">
+    <value>« {0} » ajouté.</value>
+  </data>
+  <data name="Adds NetFluss to your sign-in apps, where Task Manager can also turn it off." xml:space="preserve">
+    <value>Ajoute NetFluss à vos applications de démarrage, où le Gestionnaire des tâches peut aussi le désactiver.</value>
+  </data>
+  <data name="Adds a VPN connection set up in Windows Settings, so NetFluss can connect it from the popover." xml:space="preserve">
+    <value>Ajoute une connexion VPN configurée dans les Paramètres Windows, pour que NetFluss puisse la connecter depuis la fenêtre contextuelle.</value>
+  </data>
+  <data name="Add…" xml:space="preserve">
+    <value>Ajouter…</value>
+  </data>
+  <data name="An always-on-top panel you can drag anywhere. Works alongside the other placements, and depends on nothing that a Windows update can move." xml:space="preserve">
+    <value>Un panneau toujours au premier plan, que vous pouvez placer n'importe où. Fonctionne en plus des autres emplacements et ne dépend de rien qu'une mise à jour Windows puisse déplacer.</value>
+  </data>
+  <data name="An app stays listed for a few seconds after it goes quiet, so the list does not reshuffle between bursts." xml:space="preserve">
+    <value>Une app reste dans la liste quelques secondes après être devenue inactive, pour que la liste ne se réorganise pas entre deux pics d'activité.</value>
+  </data>
+  <data name="An optional background service that shows which apps use the network (Top Apps, Network Slice) and changes DNS without asking each time. Installing it needs administrator approval once." xml:space="preserve">
+    <value>Un service d'arrière-plan facultatif qui montre quelles apps utilisent le réseau (Top apps, Network Slice) et modifie le DNS sans demander à chaque fois. Son installation nécessite une seule fois l'approbation d'un administrateur.</value>
+  </data>
+  <data name="Appears when a router is configured." xml:space="preserve">
+    <value>Apparaît lorsqu'un routeur est configuré.</value>
+  </data>
+  <data name="Applies to the taskbar meter and the floating widget." xml:space="preserve">
+    <value>S'applique au compteur de la barre des tâches et au widget flottant.</value>
+  </data>
+  <data name="Applying {0}…" xml:space="preserve">
+    <value>Application de {0}…</value>
+  </data>
+  <data name="Applying {0}… confirm the administrator prompt." xml:space="preserve">
+    <value>Application de {0}… confirmez la demande d'administrateur.</value>
+  </data>
+  <data name="At most {0} servers." xml:space="preserve">
+    <value>{0} serveurs au maximum.</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Automatique</value>
+  </data>
+  <data name="Beside the clock, with room for full units. Windows offers no supported way to do this, so it is best effort — NetFluss falls back to the notification area if the taskbar moves out from under it." xml:space="preserve">
+    <value>À côté de l'horloge, avec de la place pour les unités complètes. Windows ne propose aucun moyen officiel de le faire ; cela fonctionne donc au mieux — NetFluss se replie sur la zone de notification si la barre des tâches change sous lui.</value>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>Noir</value>
+  </data>
+  <data name="Blank server address." xml:space="preserve">
+    <value>Adresse de serveur vide.</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="Buy me a coffee" xml:space="preserve">
+    <value>Buy me a coffee</value>
+  </data>
+  <data name="Bytes per second, or bits as ISPs quote them." xml:space="preserve">
+    <value>Octets par seconde, ou bits, comme les indiquent les fournisseurs d'accès.</value>
+  </data>
+  <data name="Cancelled." xml:space="preserve">
+    <value>Annulé.</value>
+  </data>
+  <data name="Cancelled. DNS was not changed." xml:space="preserve">
+    <value>Annulé. Le DNS n'a pas été modifié.</value>
+  </data>
+  <data name="Changing DNS needs administrator rights: each change asks for approval, unless the optional NetFluss helper is installed (General → System access)." xml:space="preserve">
+    <value>La modification du DNS nécessite des droits d'administrateur : chaque modification demande une approbation, sauf si l'assistant NetFluss facultatif est installé (Général → Accès système).</value>
+  </data>
+  <data name="Click to copy {0}" xml:space="preserve">
+    <value>Cliquer pour copier {0}</value>
+  </data>
+  <data name="Colours" xml:space="preserve">
+    <value>Couleurs</value>
+  </data>
+  <data name="Combined total" xml:space="preserve">
+    <value>Total combiné</value>
+  </data>
+  <data name="Costs width the digits need below 24 px. The row colour already shows direction." xml:space="preserve">
+    <value>Prend de la largeur dont les chiffres ont besoin en dessous de 24 px. La couleur de la ligne indique déjà le sens.</value>
+  </data>
+  <data name="Could not add that preset." xml:space="preserve">
+    <value>Impossible d'ajouter ce préréglage.</value>
+  </data>
+  <data name="Could not check for updates: {0}" xml:space="preserve">
+    <value>Impossible de rechercher les mises à jour : {0}</value>
+  </data>
+  <data name="Could not join “{0}”." xml:space="preserve">
+    <value>Impossible de rejoindre « {0} ».</value>
+  </data>
+  <data name="Could not reach the OpenVPN management interface." xml:space="preserve">
+    <value>Impossible de joindre l'interface de gestion OpenVPN.</value>
+  </data>
+  <data name="Could not start the elevated helper." xml:space="preserve">
+    <value>Impossible de démarrer l'assistant avec élévation de privilèges.</value>
+  </data>
+  <data name="Creates an IKEv2 connection in Windows (username and password, EAP-MSCHAPv2) that NetFluss connects directly. The password is stored in Windows Credential Manager. If the server uses a private CA, import its certificate into the Trusted Root store first." xml:space="preserve">
+    <value>Crée dans Windows une connexion IKEv2 (nom d'utilisateur et mot de passe, EAP-MSCHAPv2) à laquelle NetFluss se connecte directement. Le mot de passe est stocké dans le Gestionnaire d'identification Windows. Si le serveur utilise une autorité de certification privée, importez d'abord son certificat dans le magasin « Autorités de certification racines de confiance ».</value>
+  </data>
+  <data name="Creating the Windows VPN connection…" xml:space="preserve">
+    <value>Création de la connexion VPN Windows…</value>
+  </data>
+  <data name="DNS preset" xml:space="preserve">
+    <value>Préréglage DNS</value>
+  </data>
+  <data name="Darkens or brightens the rate colours so both rows read equally on your taskbar." xml:space="preserve">
+    <value>Assombrit ou éclaircit les couleurs des débits pour que les deux lignes soient aussi lisibles l'une que l'autre sur votre barre des tâches.</value>
+  </data>
+  <data name="Dashboard Basic" xml:space="preserve">
+    <value>Tableau de bord simple</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="Delete history" xml:space="preserve">
+    <value>Supprimer l'historique</value>
+  </data>
+  <data name="Denied — open Settings to allow NetFluss under “Let desktop apps access your location”." xml:space="preserve">
+    <value>Refusé — ouvrez les Paramètres pour autoriser NetFluss sous « Autoriser les applications de bureau à accéder à votre emplacement ».</value>
+  </data>
+  <data name="Details" xml:space="preserve">
+    <value>Détails</value>
+  </data>
+  <data name="Disconnected" xml:space="preserve">
+    <value>Déconnecté</value>
+  </data>
+  <data name="Dismiss" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Download and upload" xml:space="preserve">
+    <value>Téléchargement et envoi</value>
+  </data>
+  <data name="Download and upload history by adapter and by app, from the last hour to the last year." xml:space="preserve">
+    <value>Historique de téléchargement et d'envoi par adaptateur et par app, de la dernière heure à la dernière année.</value>
+  </data>
+  <data name="Download only" xml:space="preserve">
+    <value>Téléchargement seul</value>
+  </data>
+  <data name="Download…" xml:space="preserve">
+    <value>Télécharger…</value>
+  </data>
+  <data name="Drag to reorder" xml:space="preserve">
+    <value>Faites glisser pour réordonner</value>
+  </data>
+  <data name="Drag to reorder sections in the popover. Toggling a row mirrors the corresponding setting on the DNS, Wi-Fi, Top Apps and Statistics pages." xml:space="preserve">
+    <value>Faites glisser pour réordonner les sections de la fenêtre contextuelle. Activer ou désactiver une ligne modifie aussi le réglage correspondant dans les pages DNS, Wi-Fi, Top apps et Statistiques.</value>
+  </data>
+  <data name="Enterprise networks need to be joined from Windows Settings." xml:space="preserve">
+    <value>Les réseaux d'entreprise doivent être rejoints depuis les Paramètres Windows.</value>
+  </data>
+  <data name="Ethernet" xml:space="preserve">
+    <value>Ethernet</value>
+  </data>
+  <data name="Fill in both fields." xml:space="preserve">
+    <value>Remplissez les deux champs.</value>
+  </data>
+  <data name="Fill in the name, server and username." xml:space="preserve">
+    <value>Indiquez le nom, le serveur et le nom d'utilisateur.</value>
+  </data>
+  <data name="Floating widget" xml:space="preserve">
+    <value>Widget flottant</value>
+  </data>
+  <data name="Flow draws the path from this PC through the router (and a VPN) to the internet; list shows each address with a copy button." xml:space="preserve">
+    <value>« Flux » dessine le chemin de ce PC jusqu'à Internet via le routeur (et un VPN) ; « Liste » affiche chaque adresse avec un bouton de copie.</value>
+  </data>
+  <data name="Give the preset a name." xml:space="preserve">
+    <value>Donnez un nom au préréglage.</value>
+  </data>
+  <data name="Give the preset at least one server." xml:space="preserve">
+    <value>Indiquez au moins un serveur pour le préréglage.</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="Hidden apps stay out of Top Apps and the statistics lists. Pick one that used the network in the last minute, or type its name." xml:space="preserve">
+    <value>Les apps masquées n'apparaissent ni dans les Top apps ni dans les listes de statistiques. Choisissez-en une qui a utilisé le réseau au cours de la dernière minute, ou saisissez son nom.</value>
+  </data>
+  <data name="Hide" xml:space="preserve">
+    <value>Masquer</value>
+  </data>
+  <data name="Hide from Top Apps" xml:space="preserve">
+    <value>Masquer des Top apps</value>
+  </data>
+  <data name="Hide the notification area icon" xml:space="preserve">
+    <value>Masquer l'icône de la zone de notification</value>
+  </data>
+  <data name="Icon only" xml:space="preserve">
+    <value>Icône seule</value>
+  </data>
+  <data name="If a VPN connection fails, copy this log and send it — it records the installed tools, Windows&apos; VPN connections, and the connection tool&apos;s full output." xml:space="preserve">
+    <value>Si une connexion VPN échoue, copiez ce journal et envoyez-le — il indique les outils installés, les connexions VPN de Windows et la sortie complète de l'outil de connexion.</value>
+  </data>
+  <data name="Import a folder of profiles…" xml:space="preserve">
+    <value>Importer un dossier de profils…</value>
+  </data>
+  <data name="Install helper…" xml:space="preserve">
+    <value>Installer l'assistant…</value>
+  </data>
+  <data name="Installed and running, version {0}." xml:space="preserve">
+    <value>Installé et en cours d'exécution, version {0}.</value>
+  </data>
+  <data name="Installed, version {0} — an update adds the VPN client&apos;s OpenVPN and WireGuard support." xml:space="preserve">
+    <value>Installé, version {0} — une mise à jour ajoute la prise en charge d'OpenVPN et de WireGuard par le client VPN.</value>
+  </data>
+  <data name="Installed, version {0} — out of date." xml:space="preserve">
+    <value>Installé, version {0} — obsolète.</value>
+  </data>
+  <data name="Interfaces that are neither Wi-Fi nor Ethernet: VPN tunnels, Hyper-V and WSL switches, Bluetooth networking." xml:space="preserve">
+    <value>Interfaces qui ne sont ni Wi-Fi ni Ethernet : tunnels VPN, commutateurs Hyper-V et WSL, réseau Bluetooth.</value>
+  </data>
+  <data name="Invalid servers." xml:space="preserve">
+    <value>Serveurs non valides.</value>
+  </data>
+  <data name="Keep colours readable" xml:space="preserve">
+    <value>Garder les couleurs lisibles</value>
+  </data>
+  <data name="Keeps minute, hourly and daily totals per adapter on this PC, for the Statistics window and the Data Usage section. Off by default; collecting costs one subtraction per adapter per tick." xml:space="preserve">
+    <value>Conserve les totaux par minute, par heure et par jour de chaque adaptateur sur ce PC, pour la fenêtre Statistiques et la section Consommation de données. Désactivé par défaut ; la collecte coûte une soustraction par adaptateur à chaque actualisation.</value>
+  </data>
+  <data name="Keeps the indicator visible, dimmed, while no VPN is connected." xml:space="preserve">
+    <value>Garde l'indicateur visible, atténué, tant qu'aucun VPN n'est connecté.</value>
+  </data>
+  <data name="Large" xml:space="preserve">
+    <value>Grande</value>
+  </data>
+  <data name="Largest" xml:space="preserve">
+    <value>Très grande</value>
+  </data>
+  <data name="Lists nearby Wi-Fi networks. Click a row to join — saved networks reconnect immediately, new secured networks ask for the password, and Windows remembers it for its own Wi-Fi menu too." xml:space="preserve">
+    <value>Liste les réseaux Wi-Fi à proximité. Cliquez sur une ligne pour vous connecter — les réseaux enregistrés se reconnectent immédiatement, les nouveaux réseaux sécurisés demandent le mot de passe, et Windows le mémorise aussi pour son propre menu Wi-Fi.</value>
+  </data>
+  <data name="Location access" xml:space="preserve">
+    <value>Accès à la localisation</value>
+  </data>
+  <data name="Location access is required to list nearby Wi-Fi networks. Windows uses the same restriction in Settings → Privacy &amp; security → Location." xml:space="preserve">
+    <value>L'accès à la localisation est nécessaire pour lister les réseaux Wi-Fi à proximité. Windows applique la même restriction dans Paramètres → Confidentialité et sécurité → Emplacement.</value>
+  </data>
+  <data name="Longer intervals use less battery on an idle machine." xml:space="preserve">
+    <value>Des intervalles plus longs consomment moins de batterie sur une machine inactive.</value>
+  </data>
+  <data name="Meter location" xml:space="preserve">
+    <value>Emplacement du compteur</value>
+  </data>
+  <data name="Meter style" xml:space="preserve">
+    <value>Style du compteur</value>
+  </data>
+  <data name="More" xml:space="preserve">
+    <value>Plus</value>
+  </data>
+  <data name="Most machines carry a dozen idle virtual and tunnel interfaces, so this is off by default." xml:space="preserve">
+    <value>La plupart des machines ont une douzaine d'interfaces virtuelles et tunnel inactives ; cette option est donc désactivée par défaut.</value>
+  </data>
+  <data name="Needs the NetFluss helper" xml:space="preserve">
+    <value>Nécessite l'assistant NetFluss</value>
+  </data>
+  <data name="NetFluss Preferences" xml:space="preserve">
+    <value>Préférences de NetFluss</value>
+  </data>
+  <data name="NetFluss could not find room on the taskbar, so the meter fell back to the notification area. It will move back on its own if the taskbar becomes available." xml:space="preserve">
+    <value>NetFluss n'a pas trouvé de place sur la barre des tâches ; le compteur s'est donc replié dans la zone de notification. Il y retournera de lui-même dès que la barre des tâches sera disponible.</value>
+  </data>
+  <data name="NetFluss helper" xml:space="preserve">
+    <value>Assistant NetFluss</value>
+  </data>
+  <data name="No VPN connected" xml:space="preserve">
+    <value>Aucun VPN connecté</value>
+  </data>
+  <data name="No Windows VPN connections found. Set one up in Windows Settings → Network &amp; internet → VPN, or add an IKEv2 VPN here." xml:space="preserve">
+    <value>Aucune connexion VPN Windows trouvée. Configurez-en une dans Paramètres Windows → Réseau et Internet → VPN, ou ajoutez ici un VPN IKEv2.</value>
+  </data>
+  <data name="No adapter named &apos;{0}&apos;." xml:space="preserve">
+    <value>Aucun adaptateur nommé « {0} ».</value>
+  </data>
+  <data name="No adapter with an internet connection was found." xml:space="preserve">
+    <value>Aucun adaptateur disposant d'une connexion Internet n'a été trouvé.</value>
+  </data>
+  <data name="No adapters reported yet." xml:space="preserve">
+    <value>Aucun adaptateur signalé pour l'instant.</value>
+  </data>
+  <data name="No apps are hidden." xml:space="preserve">
+    <value>Aucune app n'est masquée.</value>
+  </data>
+  <data name="No networks are pinned." xml:space="preserve">
+    <value>Aucun réseau n'est épinglé.</value>
+  </data>
+  <data name="Not installed. DNS changes and Ethernet resets ask for administrator approval each time, and Top Apps is unavailable." xml:space="preserve">
+    <value>Non installé. Les modifications DNS et les réinitialisations Ethernet demandent chaque fois l'approbation d'un administrateur, et les Top apps ne sont pas disponibles.</value>
+  </data>
+  <data name="Notification area" xml:space="preserve">
+    <value>Zone de notification</value>
+  </data>
+  <data name="On the taskbar" xml:space="preserve">
+    <value>Sur la barre des tâches</value>
+  </data>
+  <data name="One line" xml:space="preserve">
+    <value>Une ligne</value>
+  </data>
+  <data name="One line has room for full units; stacked matches the notification area." xml:space="preserve">
+    <value>Une ligne laisse la place aux unités complètes ; deux lignes reprennent l'aspect de la zone de notification.</value>
+  </data>
+  <data name="Only available when the meter is on the taskbar — otherwise this is where the meter lives." xml:space="preserve">
+    <value>Disponible uniquement lorsque le compteur est sur la barre des tâches — sinon, c'est ici que se trouve le compteur.</value>
+  </data>
+  <data name="Open VPN log folder" xml:space="preserve">
+    <value>Ouvrir le dossier des journaux VPN</value>
+  </data>
+  <data name="OpenVPN and WireGuard connections run through the NetFluss helper (General → System access)." xml:space="preserve">
+    <value>Les connexions OpenVPN et WireGuard passent par l'assistant NetFluss (Général → Accès système).</value>
+  </data>
+  <data name="OpenVPN and WireGuard connections run through the NetFluss helper. Install it under Preferences → General → System access, then connect again." xml:space="preserve">
+    <value>Les connexions OpenVPN et WireGuard passent par l'assistant NetFluss. Installez-le sous Préférences → Général → Accès système, puis reconnectez-vous.</value>
+  </data>
+  <data name="OpenVPN is not installed. Install OpenVPN Community from openvpn.net, then connect again." xml:space="preserve">
+    <value>OpenVPN n'est pas installé. Installez OpenVPN Community depuis openvpn.net, puis reconnectez-vous.</value>
+  </data>
+  <data name="Open…" xml:space="preserve">
+    <value>Ouvrir…</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Password for “{0}”" xml:space="preserve">
+    <value>Mot de passe pour « {0} »</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="Pinned networks stay at the top of the list, and stay listed as “Not available” while out of range. Pin one with the pin button in the popover." xml:space="preserve">
+    <value>Les réseaux épinglés restent en haut de la liste et y figurent comme « Non disponible » lorsqu'ils sont hors de portée. Épinglez-en un avec le bouton d'épingle de la fenêtre contextuelle.</value>
+  </data>
+  <data name="Preset added." xml:space="preserve">
+    <value>Préréglage ajouté.</value>
+  </data>
+  <data name="Presets" xml:space="preserve">
+    <value>Préréglages</value>
+  </data>
+  <data name="Preview" xml:space="preserve">
+    <value>Aperçu</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="Recent results saved on this PC. Add notes to remember the exact place." xml:space="preserve">
+    <value>Résultats récents enregistrés sur ce PC. Ajoutez des notes pour vous rappeler le lieu exact.</value>
+  </data>
+  <data name="Recording…" xml:space="preserve">
+    <value>Enregistrement…</value>
+  </data>
+  <data name="Reinstall helper…" xml:space="preserve">
+    <value>Réinstaller l'assistant…</value>
+  </data>
+  <data name="Reinstall…" xml:space="preserve">
+    <value>Réinstaller…</value>
+  </data>
+  <data name="Release Notes" xml:space="preserve">
+    <value>Notes de version</value>
+  </data>
+  <data name="Release Page" xml:space="preserve">
+    <value>Page de la version</value>
+  </data>
+  <data name="Remove" xml:space="preserve">
+    <value>Retirer</value>
+  </data>
+  <data name="Rename. Clear the field to restore the Windows name." xml:space="preserve">
+    <value>Renommer. Videz le champ pour rétablir le nom Windows.</value>
+  </data>
+  <data name="Required to list nearby Wi-Fi networks. Windows uses the same gate for its own Wi-Fi menu." xml:space="preserve">
+    <value>Nécessaire pour lister les réseaux Wi-Fi à proximité. Windows applique la même règle à son propre menu Wi-Fi.</value>
+  </data>
+  <data name="Reset Statistics" xml:space="preserve">
+    <value>Réinitialiser les statistiques</value>
+  </data>
+  <data name="Reset Statistics…" xml:space="preserve">
+    <value>Réinitialiser les statistiques…</value>
+  </data>
+  <data name="Reset order" xml:space="preserve">
+    <value>Réinitialiser l'ordre</value>
+  </data>
+  <data name="Router traffic in {0}" xml:space="preserve">
+    <value>Trafic du routeur en {0}</value>
+  </data>
+  <data name="Rx Rate" xml:space="preserve">
+    <value>Débit de réception</value>
+  </data>
+  <data name="Saved in Windows Credential Manager for {0}." xml:space="preserve">
+    <value>Enregistré dans le Gestionnaire d'identification Windows pour {0}.</value>
+  </data>
+  <data name="Saved network" xml:space="preserve">
+    <value>Réseau enregistré</value>
+  </data>
+  <data name="Server (host or IP)" xml:space="preserve">
+    <value>Serveur (hôte ou IP)</value>
+  </data>
+  <data name="Server {0}" xml:space="preserve">
+    <value>Serveur {0}</value>
+  </data>
+  <data name="Sets the popover, the widget and the rate colours. A colour below set to anything but Automatic keeps that colour." xml:space="preserve">
+    <value>Définit les couleurs de la fenêtre contextuelle, du widget et des débits. Une couleur ci-dessous réglée sur autre chose qu'« Automatique » conserve sa valeur.</value>
+  </data>
+  <data name="Settings are stored in {0}" xml:space="preserve">
+    <value>Les réglages sont stockés dans {0}</value>
+  </data>
+  <data name="Show again" xml:space="preserve">
+    <value>Afficher à nouveau</value>
+  </data>
+  <data name="Show direction arrows" xml:space="preserve">
+    <value>Afficher les flèches de direction</value>
+  </data>
+  <data name="Show in the popover" xml:space="preserve">
+    <value>Afficher dans la fenêtre contextuelle</value>
+  </data>
+  <data name="Showing in the notification area instead" xml:space="preserve">
+    <value>Affiché dans la zone de notification à la place</value>
+  </data>
+  <data name="Shown to the right of the rates on the taskbar meter and the widget. Detects VPNs started by any app, not only NetFluss." xml:space="preserve">
+    <value>Affiché à droite des débits sur le compteur de la barre des tâches et le widget. Détecte les VPN lancés par n'importe quelle app, pas seulement NetFluss.</value>
+  </data>
+  <data name="Shows an adapter only while it carries traffic, and for a few seconds after — useful for a VPN that comes and goes." xml:space="preserve">
+    <value>N'affiche un adaptateur que lorsqu'il transporte du trafic, et quelques secondes après — pratique pour un VPN qui va et vient.</value>
+  </data>
+  <data name="Shows the country your public IP is in, looked up via ipify.org and ipwho.is. Windows has no flag glyphs, so it appears as the country code." xml:space="preserve">
+    <value>Affiche le pays de votre IP publique, recherché via ipify.org et ipwho.is. Windows ne dispose pas de glyphes de drapeau ; il apparaît donc sous forme de code pays.</value>
+  </data>
+  <data name="Signal" xml:space="preserve">
+    <value>Signal</value>
+  </data>
+  <data name="Small" xml:space="preserve">
+    <value>Petite</value>
+  </data>
+  <data name="Start with Windows" xml:space="preserve">
+    <value>Démarrer avec Windows</value>
+  </data>
+  <data name="Starts the adapter history over from now." xml:space="preserve">
+    <value>Recommence l'historique des adaptateurs à partir de maintenant.</value>
+  </data>
+  <data name="Statistics were reset." xml:space="preserve">
+    <value>Les statistiques ont été réinitialisées.</value>
+  </data>
+  <data name="Switch a preset off to keep it out of the popover. A green check marks the one in use." xml:space="preserve">
+    <value>Désactivez un préréglage pour le retirer de la fenêtre contextuelle. Une coche verte indique celui en cours d'utilisation.</value>
+  </data>
+  <data name="System Default follows the language selected in Windows." xml:space="preserve">
+    <value>« Langue du système » suit la langue choisie dans Windows.</value>
+  </data>
+  <data name="Taskbar and widget layout" xml:space="preserve">
+    <value>Disposition de la barre des tâches et du widget</value>
+  </data>
+  <data name="Teal" xml:space="preserve">
+    <value>Bleu canard</value>
+  </data>
+  <data name="Text size" xml:space="preserve">
+    <value>Taille du texte</value>
+  </data>
+  <data name="That adapter&apos;s name cannot be used from a script." xml:space="preserve">
+    <value>Le nom de cet adaptateur ne peut pas être utilisé dans un script.</value>
+  </data>
+  <data name="That network name cannot be used." xml:space="preserve">
+    <value>Ce nom de réseau ne peut pas être utilisé.</value>
+  </data>
+  <data name="The NetFluss helper is installed — OpenVPN and WireGuard connections can start." xml:space="preserve">
+    <value>L'assistant NetFluss est installé — les connexions OpenVPN et WireGuard peuvent démarrer.</value>
+  </data>
+  <data name="The NetFluss helper is installed, so DNS changes apply without asking." xml:space="preserve">
+    <value>L'assistant NetFluss est installé ; les modifications DNS s'appliquent donc sans demande.</value>
+  </data>
+  <data name="The NetFluss helper is out of date. Update it to see which apps are using the network." xml:space="preserve">
+    <value>L'assistant NetFluss est obsolète. Mettez-le à jour pour voir quelles apps utilisent le réseau.</value>
+  </data>
+  <data name="The NetFluss helper is out of date. Update it to see who this PC is talking to." xml:space="preserve">
+    <value>L'assistant NetFluss est obsolète. Mettez-le à jour pour voir avec qui ce PC communique.</value>
+  </data>
+  <data name="The NetFluss helper is out of date. Update it under Preferences → General → System access, then connect again." xml:space="preserve">
+    <value>L'assistant NetFluss est obsolète. Mettez-le à jour sous Préférences → Général → Accès système, puis reconnectez-vous.</value>
+  </data>
+  <data name="The NetFluss helper is running, but Windows refused it access to network activity. Reinstalling the helper usually fixes this." xml:space="preserve">
+    <value>L'assistant NetFluss est en cours d'exécution, mais Windows lui a refusé l'accès à l'activité réseau. Réinstaller l'assistant corrige généralement le problème.</value>
+  </data>
+  <data name="The clipboard is busy. Try again in a moment." xml:space="preserve">
+    <value>Le presse-papiers est occupé. Réessayez dans un instant.</value>
+  </data>
+  <data name="The helper could not be installed (error {0})." xml:space="preserve">
+    <value>Impossible d'installer l'assistant (erreur {0}).</value>
+  </data>
+  <data name="The helper could not change DNS." xml:space="preserve">
+    <value>L'assistant n'a pas pu modifier le DNS.</value>
+  </data>
+  <data name="The helper is missing from this copy of NetFluss." xml:space="preserve">
+    <value>L'assistant est absent de cette copie de NetFluss.</value>
+  </data>
+  <data name="The icon stays as a plain glyph so the rates are not shown twice. Hiding it leaves right-clicking the taskbar meter as the only way to reach Preferences or quit." xml:space="preserve">
+    <value>L'icône reste un simple glyphe pour que les débits ne s'affichent pas deux fois. Si vous la masquez, seul un clic droit sur le compteur de la barre des tâches permet d'accéder aux Préférences ou de quitter.</value>
+  </data>
+  <data name="The installed NetFluss helper predates the VPN client. Update it under General → System access to connect OpenVPN and WireGuard profiles." xml:space="preserve">
+    <value>L'assistant NetFluss installé est antérieur au client VPN. Mettez-le à jour sous Général → Accès système pour connecter les profils OpenVPN et WireGuard.</value>
+  </data>
+  <data name="The speed test engine could not start: {0}" xml:space="preserve">
+    <value>Le moteur du test de débit n'a pas pu démarrer : {0}</value>
+  </data>
+  <data name="The speed test needs Microsoft Edge WebView2, which is not installed. Everything else in NetFluss works without it." xml:space="preserve">
+    <value>Le test de débit nécessite Microsoft Edge WebView2, qui n'est pas installé. Tout le reste de NetFluss fonctionne sans.</value>
+  </data>
+  <data name="Theme" xml:space="preserve">
+    <value>Thème</value>
+  </data>
+  <data name="This deletes all recorded adapter history. Windows&apos; own app records are not affected." xml:space="preserve">
+    <value>Cette action supprime tout l'historique enregistré des adaptateurs. Les relevés d'apps de Windows ne sont pas affectés.</value>
+  </data>
+  <data name="Top download and upload apps come from Windows&apos; own data usage records — the numbers behind Settings → Network &amp; internet → Data usage. It costs nothing to keep on, goes back to before NetFluss was installed, and is updated by Windows about once an hour." xml:space="preserve">
+    <value>Les apps qui téléchargent et envoient le plus proviennent des relevés d'utilisation des données de Windows — les chiffres affichés dans Paramètres → Réseau et Internet → Utilisation des données. Cela ne coûte rien, remonte à avant l'installation de NetFluss, et Windows met ces chiffres à jour environ une fois par heure.</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>Totaux</value>
+  </data>
+  <data name="Turn on statistics" xml:space="preserve">
+    <value>Activer les statistiques</value>
+  </data>
+  <data name="Turns on statistics collection." xml:space="preserve">
+    <value>Active la collecte des statistiques.</value>
+  </data>
+  <data name="Two lines" xml:space="preserve">
+    <value>Deux lignes</value>
+  </data>
+  <data name="Up to four IPv4 or IPv6 servers. A preset with only IPv4 also puts IPv6 back on automatic, so a leftover IPv6 resolver cannot keep answering." xml:space="preserve">
+    <value>Jusqu'à quatre serveurs IPv4 ou IPv6. Un préréglage uniquement IPv4 remet aussi l'IPv6 en automatique, pour qu'un ancien résolveur IPv6 ne continue pas à répondre.</value>
+  </data>
+  <data name="Update helper…" xml:space="preserve">
+    <value>Mettre à jour l'assistant…</value>
+  </data>
+  <data name="Upload only" xml:space="preserve">
+    <value>Envoi seul</value>
+  </data>
+  <data name="Used when the meter style is set to Icon only. Drawn to fit whatever size your display asks for." xml:space="preserve">
+    <value>Utilisée lorsque le style du compteur est « Icône seule ». Dessinée à la taille demandée par votre écran.</value>
+  </data>
+  <data name="Uses the credentials saved in Windows" xml:space="preserve">
+    <value>Utilise les identifiants enregistrés dans Windows</value>
+  </data>
+  <data name="VPN connected" xml:space="preserve">
+    <value>VPN connecté</value>
+  </data>
+  <data name="Waiting for the NetFluss helper." xml:space="preserve">
+    <value>En attente de l'assistant NetFluss.</value>
+  </data>
+  <data name="When enabled, VPN and tunnel adapters (WireGuard, OpenVPN, built-in VPN connections) are excluded from totals. Loopback and the Windows filter interfaces are always excluded, since they only mirror other adapters. All adapters remain visible in the adapter list." xml:space="preserve">
+    <value>Si cette option est activée, les adaptateurs VPN et tunnel (WireGuard, OpenVPN, connexions VPN intégrées) sont exclus des totaux. Le bouclage et les interfaces de filtrage Windows sont toujours exclus, car ils ne font que refléter d'autres adaptateurs. Tous les adaptateurs restent visibles dans la liste des adaptateurs.</value>
+  </data>
+  <data name="When enabled, the Download/Upload summary and the meter use only adapters that are visible here." xml:space="preserve">
+    <value>Si cette option est activée, le résumé Téléchargement/Envoi et le compteur n'utilisent que les adaptateurs visibles ici.</value>
+  </data>
+  <data name="Where to show it" xml:space="preserve">
+    <value>Où l'afficher</value>
+  </data>
+  <data name="Which adapter the switcher changes. Automatic follows the one carrying the internet connection." xml:space="preserve">
+    <value>L'adaptateur que modifie le sélecteur. « Automatique » suit celui qui porte la connexion Internet.</value>
+  </data>
+  <data name="Which adapters to show" xml:space="preserve">
+    <value>Adaptateurs à afficher</value>
+  </data>
+  <data name="Which public address to show. Looked up via ipify.org." xml:space="preserve">
+    <value>L'adresse publique à afficher. Recherchée via ipify.org.</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>Blanc</value>
+  </data>
+  <data name="Who your PC is talking to right now." xml:space="preserve">
+    <value>Avec qui votre PC communique en ce moment.</value>
+  </data>
+  <data name="Wi-Fi passwords are 8 to 63 characters long." xml:space="preserve">
+    <value>Les mots de passe Wi-Fi comportent de 8 à 63 caractères.</value>
+  </data>
+  <data name="Windows only lets administrators watch connections by app and host. The optional NetFluss helper does it for you; installing it asks for approval once." xml:space="preserve">
+    <value>Windows ne permet qu'aux administrateurs de surveiller les connexions par app et par hôte. L'assistant NetFluss facultatif s'en charge pour vous ; son installation demande une approbation une seule fois.</value>
+  </data>
+  <data name="Windows only lets administrators watch per-app network traffic, so Top Apps uses the optional helper service. Install it under General → System access." xml:space="preserve">
+    <value>Windows ne permet qu'aux administrateurs de surveiller le trafic réseau par app ; les Top apps utilisent donc le service d'assistance facultatif. Installez-le sous Général → Accès système.</value>
+  </data>
+  <data name="Windows only lets administrators watch per-app network traffic. The optional NetFluss helper does it for you; installing it asks for approval once." xml:space="preserve">
+    <value>Windows ne permet qu'aux administrateurs de surveiller le trafic réseau par app. L'assistant NetFluss facultatif s'en charge pour vous ; son installation demande une approbation une seule fois.</value>
+  </data>
+  <data name="Windows refused the network settings (error {0})." xml:space="preserve">
+    <value>Windows a refusé les paramètres réseau (erreur {0}).</value>
+  </data>
+  <data name="WireGuard is not installed. Install WireGuard for Windows from wireguard.com, then connect again." xml:space="preserve">
+    <value>WireGuard n'est pas installé. Installez WireGuard pour Windows depuis wireguard.com, puis reconnectez-vous.</value>
+  </data>
+  <data name="Write &apos;{0}&apos; as &apos;{1}&apos;." xml:space="preserve">
+    <value>Écrivez « {0} » sous la forme « {1} ».</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Jaune</value>
+  </data>
+  <data name="Your taskbar is dark. Shown at each display scaling." xml:space="preserve">
+    <value>Votre barre des tâches est sombre. Aperçu à chaque mise à l'échelle de l'affichage.</value>
+  </data>
+  <data name="Your taskbar is light, where saturated greens lose contrast against the blues." xml:space="preserve">
+    <value>Votre barre des tâches est claire ; les verts saturés y perdent en contraste face aux bleus.</value>
+  </data>
+  <data name="Your taskbar is light. Shown at each display scaling." xml:space="preserve">
+    <value>Votre barre des tâches est claire. Aperçu à chaque mise à l'échelle de l'affichage.</value>
+  </data>
+  <data name="netsh exited with code {0}." xml:space="preserve">
+    <value>netsh s'est terminé avec le code {0}.</value>
+  </data>
+  <data name="{0} adapters, {1} hidden." xml:space="preserve">
+    <value>{0} adaptateurs, {1} masqués.</value>
+  </data>
+  <data name="{0} adapters. Switch one off to keep it out of the popover." xml:space="preserve">
+    <value>{0} adaptateurs. Désactivez-en un pour le retirer de la fenêtre contextuelle.</value>
+  </data>
+  <data name="{0} is back on automatic DNS." xml:space="preserve">
+    <value>{0} est revenu au DNS automatique.</value>
+  </data>
+  <data name="{0} is installed." xml:space="preserve">
+    <value>{0} est installé.</value>
+  </data>
+  <data name="{0} is not installed; it is needed for those profiles." xml:space="preserve">
+    <value>{0} n'est pas installé ; il est nécessaire pour ces profils.</value>
+  </data>
+  <data name="{0} is on automatic DNS." xml:space="preserve">
+    <value>{0} utilise le DNS automatique.</value>
+  </data>
+  <data name="{0} now uses {1}." xml:space="preserve">
+    <value>{0} utilise désormais {1}.</value>
+  </data>
+  <data name="{0} seconds left. Start a large download now." xml:space="preserve">
+    <value>Encore {0} secondes. Lancez maintenant un gros téléchargement.</value>
+  </data>
+  <data name="{0} snapshots were captured. Paste them into a GitHub issue so the developer can see what each adapter reported." xml:space="preserve">
+    <value>{0} instantanés ont été capturés. Collez-les dans un ticket GitHub pour que le développeur puisse voir ce que chaque adaptateur a signalé.</value>
+  </data>
+  <data name="{0} uses {1}." xml:space="preserve">
+    <value>{0} utilise {1}.</value>
+  </data>
+  <data name="Taskbar" xml:space="preserve">
+    <value>Barre des tâches</value>
+  </data>
+  <data name="Downloading…" xml:space="preserve">
+    <value>Téléchargement…</value>
+  </data>
+  <data name="Downloading… {0}" xml:space="preserve">
+    <value>Téléchargement… {0}</value>
+  </data>
+  <data name="Install and Relaunch" xml:space="preserve">
+    <value>Installer et relancer</value>
+  </data>
+  <data name="The update could not be installed: {0}" xml:space="preserve">
+    <value>Impossible d'installer la mise à jour : {0}</value>
+  </data>
+  <data name="The update could not be verified, so it was not installed." xml:space="preserve">
+    <value>La mise à jour n'a pas pu être vérifiée ; elle n'a donc pas été installée.</value>
+  </data>
+  <data name="This release has no installer for this PC." xml:space="preserve">
+    <value>Cette version ne contient pas de programme d'installation pour ce PC.</value>
+  </data>
+  <data name="This config uses “{0}”, which NetFluss does not run with administrator rights, so connecting will be refused. Ask your provider for a standard client config." xml:space="preserve">
+    <value>Cette configuration utilise « {0} », que NetFluss n'exécute pas avec des droits d'administrateur ; la connexion sera donc refusée. Demandez à votre fournisseur une configuration client standard.</value>
+  </data>
+  <data name="Taskbar settings…" xml:space="preserve">
+    <value>Paramètres de la barre des tâches…</value>
+  </data>
+  <data name="Shows on the taskbar meter and the widget whether a VPN is connected." xml:space="preserve">
+    <value>Indique sur le compteur de la barre des tâches et le widget si un VPN est connecté.</value>
+  </data>
+  <data name="NetFluss is running" xml:space="preserve">
+    <value>NetFluss est en cours d'exécution</value>
+  </data>
+  <data name="Your rates are on the taskbar, next to the clock. Click them for details, right-click them for Preferences." xml:space="preserve">
+    <value>Vos débits sont sur la barre des tâches, à côté de l'horloge. Cliquez dessus pour les détails, ou faites un clic droit pour les Préférences.</value>
+  </data>
+  <data name="NetFluss is in the notification area. If you don&apos;t see its icon, click ^ next to the clock — you can drag the icon onto the taskbar to keep it in view." xml:space="preserve">
+    <value>NetFluss se trouve dans la zone de notification. Si vous ne voyez pas son icône, cliquez sur ^ à côté de l'horloge — vous pouvez faire glisser l'icône sur la barre des tâches pour la garder visible.</value>
+  </data>
+  <data name="NetFluss quit unexpectedly last time. Click to see what Windows recorded, and please include it in a report." xml:space="preserve">
+    <value>NetFluss s'est fermé de façon inattendue la dernière fois. Cliquez pour voir ce que Windows a enregistré, et joignez-le à votre signalement.</value>
+  </data>
+  <data name="This NetFluss is older than its helper. Update NetFluss, or reinstall the helper from this version, to see which apps are using the network." xml:space="preserve">
+    <value>Cette version de NetFluss est plus ancienne que son assistant. Mettez à jour NetFluss, ou réinstallez l'assistant depuis cette version, pour voir quelles apps utilisent le réseau.</value>
+  </data>
+  <data name="This NetFluss is older than its helper. Update NetFluss, or reinstall the helper from this version, to see who this PC is talking to." xml:space="preserve">
+    <value>Cette version de NetFluss est plus ancienne que son assistant. Mettez à jour NetFluss, ou réinstallez l'assistant depuis cette version, pour voir avec qui ce PC communique.</value>
+  </data>
+  <data name="Installed, version {0} — newer than this NetFluss ({1}). Update NetFluss, or reinstall the helper from this version." xml:space="preserve">
+    <value>Installé, version {0} — plus récente que ce NetFluss ({1}). Mettez à jour NetFluss, ou réinstallez l'assistant depuis cette version.</value>
+  </data>
+  <data name="Privacy Policy" xml:space="preserve">
+    <value>Politique de confidentialité</value>
+  </data>
+  <data name="Shows your public address and its country (api.ipify.org, ipwho.is) and the countries of the servers in Network Slice (api.country.is). These services see the addresses asked about. When off, they stay empty." xml:space="preserve">
+    <value>Affiche votre adresse publique et son pays (api.ipify.org, ipwho.is) ainsi que les pays des serveurs dans Network Slice (api.country.is). Ces services voient les adresses demandées. Si cette option est désactivée, ces informations restent vides.</value>
+  </data>
+  <data name="A Wi-Fi or cable symbol right of the rates, in the colour of the connection&apos;s state: connected, connected without internet, or not connected. It follows whichever connection carries your traffic." xml:space="preserve">
+    <value>Un symbole Wi-Fi ou câble à droite des débits, dans la couleur de l'état de la connexion : connecté, connecté sans Internet ou non connecté. Il suit la connexion qui transporte votre trafic.</value>
+  </data>
+  <data name="Appears only while the resolver is not the system default, so the taskbar stays quiet on a network you have not overridden." xml:space="preserve">
+    <value>N'apparaît que lorsque le résolveur n'est pas celui par défaut du système, pour que la barre des tâches reste discrète sur un réseau que vous n'avez pas modifié.</value>
+  </data>
+  <data name="Leave empty to use Windows&apos; own check. An address of your own is asked directly; a redirect counts as a login page." xml:space="preserve">
+    <value>Laissez vide pour utiliser la vérification de Windows. Une adresse personnalisée est interrogée directement ; une redirection compte comme une page de connexion.</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Rouge</value>
+  </data>
+  <data name="Show active resolver on the taskbar" xml:space="preserve">
+    <value>Afficher le résolveur actif sur la barre des tâches</value>
+  </data>
+  <data name="URL to check (empty uses Windows&apos; own check)" xml:space="preserve">
+    <value>URL à vérifier (vide : vérification de Windows)</value>
+  </data>
+  <data name="Without this check the symbol only reports whether the connection is up. With it, NetFluss reads Windows&apos; own internet check — the one behind the taskbar&apos;s network icon — so it notices a hotel login page or a dead upstream without making a request of its own." xml:space="preserve">
+    <value>Sans cette vérification, le symbole indique seulement si la connexion est active. Avec elle, NetFluss lit la vérification Internet de Windows — celle derrière l'icône réseau de la barre des tâches — et remarque ainsi une page de connexion d'hôtel ou une liaison montante coupée sans envoyer de requête lui-même.</value>
+  </data>
+  <data name="Leave empty to restore the original name." xml:space="preserve">
+    <value>Laissez vide pour rétablir le nom d'origine.</value>
+  </data>
+  <data name="The command did not finish in time." xml:space="preserve">
+    <value>La commande ne s'est pas terminée à temps.</value>
+  </data>
+  <data name="This WireGuard config was refused because it contains a NUL byte. Fix it and re-import." xml:space="preserve">
+    <value>Cette configuration WireGuard a été refusée, car elle contient un octet NUL. Corrigez-la et importez-la à nouveau.</value>
+  </data>
+  <data name="This WireGuard config was refused because line {0} (“{1}”) is not a setting NetFluss runs with administrator rights. Remove that line and re-import." xml:space="preserve">
+    <value>Cette configuration WireGuard a été refusée, car la ligne {0} (« {1} ») n'est pas un réglage que NetFluss exécute avec des droits d'administrateur. Supprimez cette ligne et importez à nouveau la configuration.</value>
+  </data>
+  <data name="DNS switching and OpenVPN or WireGuard use the optional NetFluss helper (Preferences → General → System access). Without it, each DNS change asks for administrator approval." xml:space="preserve">
+    <value>Le changement de DNS, OpenVPN et WireGuard utilisent l'assistant NetFluss facultatif (Préférences → Général → Accès système). Sans lui, chaque modification DNS demande l'approbation d'un administrateur.</value>
+  </data>
+  <data name="Open Startup apps…" xml:space="preserve">
+    <value>Ouvrir les applications de démarrage…</value>
+  </data>
+  <data name="This copy of NetFluss is not running from its own program file, so Windows cannot start it at sign-in." xml:space="preserve">
+    <value>Cette copie de NetFluss ne s'exécute pas depuis son propre fichier programme ; Windows ne peut donc pas la lancer à l'ouverture de session.</value>
+  </data>
+  <data name="Windows has switched NetFluss off in Startup apps, so it will not start at sign-in. Turn it back on there." xml:space="preserve">
+    <value>Windows a désactivé NetFluss dans les applications de démarrage ; il ne démarrera donc pas à l'ouverture de session. Réactivez-le à cet endroit.</value>
+  </data>
+  <data name="Your live network speed is now in the notification area. Click it for the details; the More button there opens Preferences, Statistics, Speed Test and more." xml:space="preserve">
+    <value>Votre débit réseau en direct s'affiche maintenant dans la zone de notification. Cliquez dessus pour les détails ; le bouton « Plus » ouvre les Préférences, les Statistiques, le Test de débit et plus encore.</value>
+  </data>
+  <data name="Your live network speed is now on the taskbar, next to the clock. Click it for the details; the More button there opens Preferences, Statistics, Speed Test and more." xml:space="preserve">
+    <value>Votre débit réseau en direct s'affiche maintenant sur la barre des tâches, à côté de l'horloge. Cliquez dessus pour les détails ; le bouton « Plus » ouvre les Préférences, les Statistiques, le Test de débit et plus encore.</value>
+  </data>
+  <data name="Once a day, NetFluss looks for a new Windows release on GitHub and asks whether to install it. You can also check any time in About." xml:space="preserve">
+    <value>Une fois par jour, NetFluss recherche une nouvelle version Windows sur GitHub et vous demande s'il faut l'installer. Vous pouvez aussi vérifier à tout moment dans « À propos ».</value>
+  </data>
+  <data name="Automatically download and install updates" xml:space="preserve">
+    <value>Télécharger et installer automatiquement les mises à jour</value>
+  </data>
+  <data name="Installs a verified update without asking, while no NetFluss window is open and no NetFluss VPN is connected, then restarts NetFluss." xml:space="preserve">
+    <value>Installe une mise à jour vérifiée sans demander, lorsqu'aucune fenêtre NetFluss n'est ouverte et qu'aucun VPN NetFluss n'est connecté, puis redémarre NetFluss.</value>
+  </data>
+  <data name="Software Update" xml:space="preserve">
+    <value>Mise à jour logicielle</value>
+  </data>
+  <data name="A new version of NetFluss is available!" xml:space="preserve">
+    <value>Une nouvelle version de NetFluss est disponible !</value>
+  </data>
+  <data name="NetFluss {0} is now available — you have {1}. Would you like to install it now?" xml:space="preserve">
+    <value>NetFluss {0} est disponible — vous avez la version {1}. Voulez-vous l'installer maintenant ?</value>
+  </data>
+  <data name="NetFluss {0} is now available — you have {1}. Would you like to download it now?" xml:space="preserve">
+    <value>NetFluss {0} est disponible — vous avez la version {1}. Voulez-vous la télécharger maintenant ?</value>
+  </data>
+  <data name="Release Notes:" xml:space="preserve">
+    <value>Notes de version :</value>
+  </data>
+  <data name="No release notes." xml:space="preserve">
+    <value>Aucune note de version.</value>
+  </data>
+  <data name="Automatically download and install updates in the future" xml:space="preserve">
+    <value>Télécharger et installer automatiquement les mises à jour à l'avenir</value>
+  </data>
+  <data name="Skip This Version" xml:space="preserve">
+    <value>Ignorer cette version</value>
+  </data>
+  <data name="Remind Me Later" xml:space="preserve">
+    <value>Me le rappeler plus tard</value>
+  </data>
+  <data name="Install Update" xml:space="preserve">
+    <value>Installer la mise à jour</value>
+  </data>
+  <data name="The update could not be installed." xml:space="preserve">
+    <value>Impossible d'installer la mise à jour.</value>
+  </data>
+  <data name="NetFluss has been updated to {0}. Click for what&apos;s new." xml:space="preserve">
+    <value>NetFluss a été mis à jour vers la version {0}. Cliquez pour voir les nouveautés.</value>
+  </data>
+  <data name="Encrypted DNS needs the NetFluss helper. Installing it asks for approval once." xml:space="preserve">
+    <value>Le DNS chiffré nécessite l'assistant NetFluss. Son installation demande une approbation une seule fois.</value>
+  </data>
+  <data name="The NetFluss helper is out of date. Update it to use encrypted DNS." xml:space="preserve">
+    <value>L'assistant NetFluss est obsolète. Mettez-le à jour pour utiliser le DNS chiffré.</value>
+  </data>
+  <data name="Needs Windows 11" xml:space="preserve">
+    <value>Nécessite Windows 11</value>
+  </data>
+  <data name="Needs Windows 11 24H2" xml:space="preserve">
+    <value>Nécessite Windows 11 24H2</value>
+  </data>
+  <data name="Turned off by your administrator" xml:space="preserve">
+    <value>Désactivé par votre administrateur</value>
+  </data>
+  <data name="Not available on this PC" xml:space="preserve">
+    <value>Non disponible sur ce PC</value>
+  </data>
+  <data name="DoH and DoT presets use the encrypted DNS built into Windows 11 and are set through the NetFluss helper, which also takes them back. DoT needs Windows 11 24H2 or later. The encrypted presets start hidden in the popover; switch them on in the list above." xml:space="preserve">
+    <value>Les préréglages DoH et DoT utilisent le DNS chiffré intégré à Windows 11 et sont appliqués par l'assistant NetFluss, qui les retire aussi. DoT nécessite Windows 11 24H2 ou ultérieur. Les préréglages chiffrés sont d'abord masqués dans la fenêtre contextuelle ; activez-les dans la liste ci-dessus.</value>
+  </data>
+  <data name="URL" xml:space="preserve">
+    <value>URL</value>
+  </data>
+  <data name="Server name" xml:space="preserve">
+    <value>Nom du serveur</value>
+  </data>
+  <data name="At least one server address is needed. Without an IPv6 address, IPv6 keeps the network&apos;s own resolver." xml:space="preserve">
+    <value>Au moins une adresse de serveur est nécessaire. Sans adresse IPv6, l'IPv6 conserve le résolveur du réseau.</value>
+  </data>
+  <data name="With an IP address in the URL, use that address as the only server." xml:space="preserve">
+    <value>Si l'URL contient une adresse IP, indiquez cette adresse comme unique serveur.</value>
+  </data>
+</root>

@@ -330,6 +330,8 @@ public class DnsSystemDefaultNameTests : IDisposable
     [InlineData(AppLanguage.German, "Systemstandard")]
     [InlineData(AppLanguage.SimplifiedChinese, "系统默认")]
     [InlineData(AppLanguage.TraditionalChinese, "系統預設")]
+    [InlineData(AppLanguage.French, "Par défaut du système")]
+    [InlineData(AppLanguage.Spanish, "Predeterminado del sistema")]
     public void Profile_UsesTheDnsTranslation(AppLanguage language, string expected)
     {
         Localization.Use(language);

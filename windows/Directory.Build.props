@@ -17,7 +17,7 @@
     <InvariantGlobalization>false</InvariantGlobalization>
     <!-- Only the languages NetFluss itself ships; the framework's other satellite folders
          would add a dozen directories of strings no one sees. -->
-    <SatelliteResourceLanguages>en;de;zh-Hans;zh-Hant</SatelliteResourceLanguages>
+    <SatelliteResourceLanguages>en;de;zh-Hans;zh-Hant;fr;es</SatelliteResourceLanguages>
     <Company>Rana GmbH</Company>
     <Product>NetFluss</Product>
     <Copyright>Copyright © 2026 Rana GmbH</Copyright>

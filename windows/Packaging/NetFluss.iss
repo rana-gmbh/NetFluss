@@ -74,26 +74,46 @@ MinVersion=10.0.19041
 ; own; the tasks page then lets the user switch them off.
 Name: "english"; MessagesFile: "compiler:Default.isl"; InfoBeforeFile: "privacy.txt"
 Name: "german"; MessagesFile: "compiler:Languages\German.isl"; InfoBeforeFile: "privacy.de.txt"
+Name: "french"; MessagesFile: "compiler:Languages\French.isl"; InfoBeforeFile: "privacy.fr.txt"
+Name: "spanish"; MessagesFile: "compiler:Languages\Spanish.isl"; InfoBeforeFile: "privacy.es.txt"
 
 [CustomMessages]
 english.AutoStart=Start NetFluss when I sign in
 german.AutoStart=NetFluss bei der Anmeldung starten
+french.AutoStart=Démarrer NetFluss à l'ouverture de session
+spanish.AutoStart=Iniciar NetFluss al iniciar sesión
 english.LaunchNow=Launch NetFluss
 german.LaunchNow=NetFluss starten
+french.LaunchNow=Lancer NetFluss
+spanish.LaunchNow=Abrir NetFluss
 english.Privacy=Privacy:
 german.Privacy=Datenschutz:
+french.Privacy=Confidentialité :
+spanish.Privacy=Privacidad:
 english.UpdateCheck=Check for updates once a day (GitHub)
 german.UpdateCheck=Einmal täglich nach Updates suchen (GitHub)
+french.UpdateCheck=Rechercher les mises à jour une fois par jour (GitHub)
+spanish.UpdateCheck=Buscar actualizaciones una vez al día (GitHub)
 english.IpLookups=Look up public IP addresses and countries (ipify, ipwho.is, country.is)
 german.IpLookups=Öffentliche IP-Adressen und Länder abfragen (ipify, ipwho.is, country.is)
+french.IpLookups=Rechercher les adresses IP publiques et les pays (ipify, ipwho.is, country.is)
+spanish.IpLookups=Consultar las direcciones IP públicas y los países (ipify, ipwho.is, country.is)
 english.NeedsAdmin=NetFluss is installed in %1, which only administrators can change, so updating it needs administrator approval.
 german.NeedsAdmin=NetFluss ist in %1 installiert, das nur Administratoren ändern können. Zum Aktualisieren ist daher die Zustimmung eines Administrators nötig.
+french.NeedsAdmin=NetFluss est installé dans %1, que seuls les administrateurs peuvent modifier. Sa mise à jour nécessite donc l'approbation d'un administrateur.
+spanish.NeedsAdmin=NetFluss está instalado en %1, que solo los administradores pueden modificar, así que actualizarlo requiere la aprobación de un administrador.
 english.FolderNeedsAdmin=Only administrators can install into %1. Restart Setup with administrator approval?%n%nChoose No to pick another folder.
 german.FolderNeedsAdmin=In %1 können nur Administratoren installieren. Setup mit Zustimmung eines Administrators neu starten?%n%nWählen Sie „Nein“, um einen anderen Ordner auszuwählen.
+french.FolderNeedsAdmin=Seuls les administrateurs peuvent installer dans %1. Redémarrer l'installation avec l'approbation d'un administrateur ?%n%nChoisissez « Non » pour sélectionner un autre dossier.
+spanish.FolderNeedsAdmin=Solo los administradores pueden instalar en %1. ¿Reiniciar la instalación con la aprobación de un administrador?%n%nElige “No” para seleccionar otra carpeta.
 english.HelperNotMoved=NetFluss was updated, but its helper could not be moved to its new folder (error %1). Install the helper again in NetFluss's settings.
 german.HelperNotMoved=NetFluss wurde aktualisiert, aber der Helfer konnte nicht in seinen neuen Ordner verschoben werden (Fehler %1). Installieren Sie den Helfer in den Einstellungen von NetFluss erneut.
+french.HelperNotMoved=NetFluss a été mis à jour, mais son assistant n'a pas pu être déplacé vers son nouveau dossier (erreur %1). Réinstallez l'assistant dans les préférences de NetFluss.
+spanish.HelperNotMoved=NetFluss se ha actualizado, pero su asistente no se ha podido mover a su nueva carpeta (error %1). Vuelve a instalar el asistente en las preferencias de NetFluss.
 english.HelperFolder=This folder belongs to the NetFluss helper. Choose another folder for NetFluss.
 german.HelperFolder=Dieser Ordner gehört zum NetFluss-Helfer. Wählen Sie einen anderen Ordner für NetFluss.
+french.HelperFolder=Ce dossier appartient à l'assistant NetFluss. Choisissez un autre dossier pour NetFluss.
+spanish.HelperFolder=Esta carpeta pertenece al asistente de NetFluss. Elige otra carpeta para NetFluss.
 
 [Tasks]
 Name: "autostart"; Description: "{cm:AutoStart}"

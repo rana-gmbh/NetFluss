@@ -46,6 +46,8 @@ internal static class Program
         ("de", ".de"),
         ("zh-Hans", ".zh-Hans"),
         ("zh-Hant", ".zh-Hant"),
+        ("fr", ".fr"),
+        ("es", ".es"),
     ];
 
     private static readonly Regex EntryPattern = new(

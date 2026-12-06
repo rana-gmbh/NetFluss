@@ -15,7 +15,7 @@ Design and rationale live in [../docs/WINDOWS-PORT-PLAN.md](../docs/WINDOWS-PORT
 | Routers | Fritz!Box (TR-064), UniFi (local admin or API key), OpenWRT (ubus), OPNsense (REST) — credentials in Credential Manager, TOFU certificate pinning |
 | VPN client | OpenVPN and WireGuard profiles (file, folder or zip; one server per config) and Windows' own IKEv2 / L2TP connections; auto-reconnect, connect at launch, DNS preset while connected, diagnostics log |
 | Helper | Optional LocalSystem service: per-app traffic (Top Apps, Network Slice), DNS changes without a UAC prompt each time, VPN tunnels |
-| Languages | English, German, Simplified and Traditional Chinese |
+| Languages | English, German, French, Spanish, Simplified and Traditional Chinese |
 | Updates | Installed copies update in place from GitHub releases: signed checksum list (ECDSA, like Sparkle's EdDSA), betas on their own channel |
 
 ## Install
@@ -541,7 +541,7 @@ Two pieces of state are deliberately **not** in that file:
 The macOS `Localizable.strings` catalogues are the **single source of truth for every
 string the two apps share**. Strings that only exist on Windows ("Start with Windows", the
 taskbar placements) live in `windows/Localization/<lang>.lproj/Windows.strings`, in the same
-format and the same four languages. Do not hand-edit the `.resx` files:
+format and the same six languages. Do not hand-edit the `.resx` files:
 
 ```
 dotnet run --project windows/tools/StringsToResx

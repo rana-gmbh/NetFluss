@@ -38,6 +38,8 @@ internal static class GeneralPage
                 new Choice(AppLanguage.German, "Deutsch"),
                 new Choice(AppLanguage.SimplifiedChinese, "简体中文"),
                 new Choice(AppLanguage.TraditionalChinese, "繁體中文"),
+                new Choice(AppLanguage.French, "Français"),
+                new Choice(AppLanguage.Spanish, "Español"),
             ])));
 
         page.Children.Add(Kit.Header(Kit.L("Units")));

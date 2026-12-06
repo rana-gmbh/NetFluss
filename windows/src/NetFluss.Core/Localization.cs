@@ -13,6 +13,8 @@ public enum AppLanguage
     German,
     SimplifiedChinese,
     TraditionalChinese,
+    French,
+    Spanish,
 }
 
 /// <summary>
@@ -111,6 +113,8 @@ public static class Localization
         AppLanguage.German => CultureInfo.GetCultureInfo("de"),
         AppLanguage.SimplifiedChinese => CultureInfo.GetCultureInfo("zh-Hans"),
         AppLanguage.TraditionalChinese => CultureInfo.GetCultureInfo("zh-Hant"),
+        AppLanguage.French => CultureInfo.GetCultureInfo("fr"),
+        AppLanguage.Spanish => CultureInfo.GetCultureInfo("es"),
         _ => null,
     };
 
@@ -121,6 +125,8 @@ public static class Localization
         AppLanguage.German => "Deutsch",
         AppLanguage.SimplifiedChinese => "简体中文",
         AppLanguage.TraditionalChinese => "繁體中文",
+        AppLanguage.French => "Français",
+        AppLanguage.Spanish => "Español",
         _ => "English",
     };
 }

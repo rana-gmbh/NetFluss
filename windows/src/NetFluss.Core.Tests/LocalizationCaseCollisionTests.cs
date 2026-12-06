@@ -26,7 +26,7 @@ namespace NetFluss.Core.Tests;
 [Collection(LocalizationCollection.Name)]
 public class LocalizationCaseCollisionTests : IDisposable
 {
-    private static readonly string[] Cultures = ["en", "de", "zh-Hans", "zh-Hant"];
+    private static readonly string[] Cultures = ["en", "de", "zh-Hans", "zh-Hant", "fr", "es"];
 
     public void Dispose() => Localization.Use(AppLanguage.System);
 
@@ -105,6 +105,8 @@ public class LocalizationCaseCollisionTests : IDisposable
     [InlineData("de")]
     [InlineData("zh-Hans")]
     [InlineData("zh-Hant")]
+    [InlineData("fr")]
+    [InlineData("es")]
     public void ResourceNames_DoNotFoldTogether(string culture)
     {
         var seen = new Dictionary<string, string>(StringComparer.Ordinal);

@@ -206,6 +206,8 @@ public class LocalizationTests
 {
     [Theory]
     [InlineData(AppLanguage.German, "Preferences", "Einstellungen")]
+    [InlineData(AppLanguage.French, "Preferences", "Préférences")]
+    [InlineData(AppLanguage.Spanish, "Preferences", "Preferencias")]
     [InlineData(AppLanguage.English, "Preferences", "Preferences")]
     public void ResolvesTranslations(AppLanguage language, string key, string expected)
     {
@@ -244,12 +246,13 @@ public class LocalizationTests
     }
 
     [Fact]
-    public void AllFourCataloguesAreEmbedded()
+    public void AllCataloguesAreEmbedded()
     {
         foreach (var language in new[]
                  {
                      AppLanguage.English, AppLanguage.German,
                      AppLanguage.SimplifiedChinese, AppLanguage.TraditionalChinese,
+                     AppLanguage.French, AppLanguage.Spanish,
                  })
         {
             Localization.Use(language);

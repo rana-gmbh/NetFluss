@@ -11,7 +11,8 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANGUAGES = [("en", ""), ("de", ".de"), ("zh-Hans", ".zh-Hans"), ("zh-Hant", ".zh-Hant")]
+LANGUAGES = [("en", ""), ("de", ".de"), ("zh-Hans", ".zh-Hans"), ("zh-Hant", ".zh-Hant"),
+             ("fr", ".fr"), ("es", ".es")]
 ENTRY = re.compile(r'^\s*"((?:[^"\\]|\\.)*)"\s*=\s*"((?:[^"\\]|\\.)*)"\s*;\s*$')
 SPECIFIER = r"%(?:\d+\$)?(?:[-+ #0]*\d*(?:\.\d+)?)?(?:@|ll[du]|l[du]|[dfsu@])"
 LITERAL_OR_SPECIFIER = re.compile("%%|" + SPECIFIER)
@@ -174,8 +175,10 @@ def main():
 
     stale = []
     for path, content in generated:
-        with open(path, encoding="utf-8") as handle:
-            current = handle.read().replace("\r\n", "\n")
+        current = None
+        if os.path.exists(path):
+            with open(path, encoding="utf-8") as handle:
+                current = handle.read().replace("\r\n", "\n")
         if current == content:
             continue
         stale.append(os.path.relpath(path, ROOT))

@@ -455,9 +455,9 @@ struct VPNProfileRow: View {
 
     private var subtitle: String {
         if profile.kind == .ikev2 {
-            return "System VPN · \(profile.nativeServiceName ?? profile.kind.displayName)"
+            return L10n.format("System VPN · %@", profile.nativeServiceName ?? profile.kind.displayName)
         }
-        return "\(profile.kind.displayName) · \(profile.servers.count) server(s)"
+        return L10n.format("%@ · %@ server(s)", profile.kind.displayName, String(profile.servers.count))
     }
 
     /// Auto-reconnect is offered only where NetFluss can detect a drop: OpenVPN

@@ -2158,6 +2158,18 @@ No network traffic is sent — only local counters from your machine are recorde
   <data name="Chosen by hand on {0}. The rules apply again on the next network you join." xml:space="preserve">
     <value>Chosen by hand on {0}. The rules apply again on the next network you join.</value>
   </data>
+  <data name="Credentials stored" xml:space="preserve">
+    <value>Credentials stored</value>
+  </data>
+  <data name="Credentials required" xml:space="preserve">
+    <value>Credentials required</value>
+  </data>
+  <data name="{0} · {1} server(s)" xml:space="preserve">
+    <value>{0} · {1} server(s)</value>
+  </data>
+  <data name="System VPN · {0}" xml:space="preserve">
+    <value>System VPN · {0}</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>'{0}' already exists.</value>
   </data>
@@ -2283,12 +2295,6 @@ No network traffic is sent — only local counters from your machine are recorde
   </data>
   <data name="Creating the Windows VPN connection…" xml:space="preserve">
     <value>Creating the Windows VPN connection…</value>
-  </data>
-  <data name="Credentials required" xml:space="preserve">
-    <value>Credentials required</value>
-  </data>
-  <data name="Credentials stored" xml:space="preserve">
-    <value>Credentials stored</value>
   </data>
   <data name="DNS preset" xml:space="preserve">
     <value>DNS preset</value>
@@ -2632,9 +2638,6 @@ No network traffic is sent — only local counters from your machine are recorde
   <data name="System Default follows the language selected in Windows." xml:space="preserve">
     <value>System Default follows the language selected in Windows.</value>
   </data>
-  <data name="System VPN · {0}" xml:space="preserve">
-    <value>System VPN · {0}</value>
-  </data>
   <data name="Taskbar and widget layout" xml:space="preserve">
     <value>Taskbar and widget layout</value>
   </data>
@@ -2823,9 +2826,6 @@ No network traffic is sent — only local counters from your machine are recorde
   </data>
   <data name="{0} uses {1}." xml:space="preserve">
     <value>{0} uses {1}.</value>
-  </data>
-  <data name="{0} · {1} server(s)" xml:space="preserve">
-    <value>{0} · {1} server(s)</value>
   </data>
   <data name="Taskbar" xml:space="preserve">
     <value>Taskbar</value>

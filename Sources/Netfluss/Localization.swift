@@ -24,6 +24,8 @@ enum AppLanguage: String, CaseIterable, Identifiable {
     case german = "de"
     case simplifiedChinese = "zh-Hans"
     case traditionalChinese = "zh-Hant"
+    case french = "fr"
+    case spanish = "es"
 
     var id: String { rawValue }
 
@@ -39,6 +41,10 @@ enum AppLanguage: String, CaseIterable, Identifiable {
             return "简体中文"
         case .traditionalChinese:
             return "繁體中文"
+        case .french:
+            return "Français"
+        case .spanish:
+            return "Español"
         }
     }
 
@@ -46,7 +52,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         switch self {
         case .system:
             return .autoupdatingCurrent
-        case .english, .german, .simplifiedChinese, .traditionalChinese:
+        case .english, .german, .simplifiedChinese, .traditionalChinese, .french, .spanish:
             return Locale(identifier: rawValue)
         }
     }

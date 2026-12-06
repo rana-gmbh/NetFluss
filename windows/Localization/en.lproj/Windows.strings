@@ -47,8 +47,6 @@
 "Could not start the elevated helper." = "Could not start the elevated helper.";
 "Creates an IKEv2 connection in Windows (username and password, EAP-MSCHAPv2) that NetFluss connects directly. The password is stored in Windows Credential Manager. If the server uses a private CA, import its certificate into the Trusted Root store first." = "Creates an IKEv2 connection in Windows (username and password, EAP-MSCHAPv2) that NetFluss connects directly. The password is stored in Windows Credential Manager. If the server uses a private CA, import its certificate into the Trusted Root store first.";
 "Creating the Windows VPN connection…" = "Creating the Windows VPN connection…";
-"Credentials required" = "Credentials required";
-"Credentials stored" = "Credentials stored";
 "DNS preset" = "DNS preset";
 "Darkens or brightens the rate colours so both rows read equally on your taskbar." = "Darkens or brightens the rate colours so both rows read equally on your taskbar.";
 "Dashboard Basic" = "Dashboard Basic";
@@ -163,7 +161,6 @@
 "Statistics were reset." = "Statistics were reset.";
 "Switch a preset off to keep it out of the popover. A green check marks the one in use." = "Switch a preset off to keep it out of the popover. A green check marks the one in use.";
 "System Default follows the language selected in Windows." = "System Default follows the language selected in Windows.";
-"System VPN · %@" = "System VPN · %@";
 "Taskbar and widget layout" = "Taskbar and widget layout";
 "Teal" = "Teal";
 "Text size" = "Text size";
@@ -227,7 +224,6 @@
 "%@ seconds left. Start a large download now." = "%@ seconds left. Start a large download now.";
 "%@ snapshots were captured. Paste them into a GitHub issue so the developer can see what each adapter reported." = "%@ snapshots were captured. Paste them into a GitHub issue so the developer can see what each adapter reported.";
 "%@ uses %@." = "%@ uses %@.";
-"%@ · %@ server(s)" = "%@ · %@ server(s)";
 "Taskbar" = "Taskbar";
 "Downloading…" = "Downloading…";
 "Downloading… %@" = "Downloading… %@";

@@ -735,3 +735,7 @@
 "System Settings › Network › VPN & Filters" = "Systemeinstellungen › Netzwerk › VPN & Filter";
 "Chosen by hand on this network. The rules apply again on the next network you join." = "Auf diesem Netzwerk von Hand gewählt. Die Regeln gelten wieder im nächsten Netzwerk, mit dem du dich verbindest.";
 "Chosen by hand on %@. The rules apply again on the next network you join." = "In %@ von Hand gewählt. Die Regeln gelten wieder im nächsten Netzwerk, mit dem du dich verbindest.";
+"Credentials stored" = "Zugangsdaten gespeichert";
+"Credentials required" = "Zugangsdaten erforderlich";
+"%@ · %@ server(s)" = "%@ · %@ Server";
+"System VPN · %@" = "System-VPN · %@";

@@ -2158,6 +2158,18 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Chosen by hand on {0}. The rules apply again on the next network you join." xml:space="preserve">
     <value>In {0} von Hand gewählt. Die Regeln gelten wieder im nächsten Netzwerk, mit dem du dich verbindest.</value>
   </data>
+  <data name="Credentials stored" xml:space="preserve">
+    <value>Zugangsdaten gespeichert</value>
+  </data>
+  <data name="Credentials required" xml:space="preserve">
+    <value>Zugangsdaten erforderlich</value>
+  </data>
+  <data name="{0} · {1} server(s)" xml:space="preserve">
+    <value>{0} · {1} Server</value>
+  </data>
+  <data name="System VPN · {0}" xml:space="preserve">
+    <value>System-VPN · {0}</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>„{0}“ ist bereits vorhanden.</value>
   </data>
@@ -2283,12 +2295,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   </data>
   <data name="Creating the Windows VPN connection…" xml:space="preserve">
     <value>Windows-VPN-Verbindung wird erstellt…</value>
-  </data>
-  <data name="Credentials required" xml:space="preserve">
-    <value>Zugangsdaten erforderlich</value>
-  </data>
-  <data name="Credentials stored" xml:space="preserve">
-    <value>Zugangsdaten gespeichert</value>
   </data>
   <data name="DNS preset" xml:space="preserve">
     <value>DNS-Vorlage</value>
@@ -2632,9 +2638,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="System Default follows the language selected in Windows." xml:space="preserve">
     <value>Systemstandard folgt der in Windows gewählten Sprache.</value>
   </data>
-  <data name="System VPN · {0}" xml:space="preserve">
-    <value>System-VPN · {0}</value>
-  </data>
   <data name="Taskbar and widget layout" xml:space="preserve">
     <value>Layout von Taskleiste und Widget</value>
   </data>
@@ -2823,9 +2826,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   </data>
   <data name="{0} uses {1}." xml:space="preserve">
     <value>{0} verwendet {1}.</value>
-  </data>
-  <data name="{0} · {1} server(s)" xml:space="preserve">
-    <value>{0} · {1} Server</value>
   </data>
   <data name="Taskbar" xml:space="preserve">
     <value>Taskleiste</value>
