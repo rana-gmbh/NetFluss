@@ -38,6 +38,7 @@ internal sealed class TaskbarOverlayWindow : Window
     private readonly MeterReadout _readout = new();
     private readonly DispatcherTimer _reanchor;
     private readonly NetworkMonitorService _monitor;
+    private readonly TaskbarCrowding _crowding;
 
     private uint _taskbarCreatedMessage;
     private TaskbarPlacement? _placement;
@@ -99,6 +100,10 @@ internal sealed class TaskbarOverlayWindow : Window
         _reanchor = new DispatcherTimer(DispatcherPriority.Background) { Interval = ReanchorInterval };
         _reanchor.Tick += (_, _) => Reanchor();
 
+        // A change in how far the task buttons reach re-anchors at once rather than on the
+        // next tick, so the meter leaves the moment a window opens underneath it.
+        _crowding = new TaskbarCrowding(() => Dispatcher.BeginInvoke(Reanchor, DispatcherPriority.Background));
+
         SourceInitialized += OnSourceInitialized;
     }
 
@@ -106,8 +111,9 @@ internal sealed class TaskbarOverlayWindow : Window
     internal event EventHandler? Clicked;
 
     /// <summary>
-    /// Raised when the taskbar cannot be anchored to at all, so the app can fall back to the
-    /// notification-area meter instead of leaving the user with no meter.
+    /// Raised when the taskbar cannot be anchored to at all, or its task buttons have grown
+    /// into the meter's space, so the app can fall back to the notification-area meter
+    /// instead of leaving the user with no meter — or with one drawn over a button.
     /// </summary>
     internal event EventHandler? AnchorLost;
 
@@ -220,6 +226,19 @@ internal sealed class TaskbarOverlayWindow : Window
         }
 
         var placement = TaskbarAnchor.Locate(_desiredWidth);
+
+        // Windows lays its task buttons out up to the notification area, through the space
+        // the meter occupies. Once they reach it the two would be drawn over each other, so
+        // the meter hands over to the notification area until they recede. The probe runs
+        // in the background; this reads its last answer and asks for the next.
+        _crowding.Probe();
+        if (placement is { IsHorizontal: true } candidate
+            && _crowding.ButtonsRight is { } buttonsRight
+            && buttonsRight > candidate.Left)
+        {
+            placement = null;
+        }
+
         if (placement is not { } target)
         {
             // Hidden rather than closed: an auto-hidden taskbar comes back, and so should the

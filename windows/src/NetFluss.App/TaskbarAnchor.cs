@@ -137,6 +137,9 @@ internal static partial class TaskbarAnchor
     /// </summary>
     internal static uint TaskbarCreatedMessage() => RegisterWindowMessage("TaskbarCreated");
 
+    /// <summary>The primary taskbar's window, or zero while there is none (Explorer restarting).</summary>
+    internal static nint FindTaskbar() => FindWindow("Shell_TrayWnd", null);
+
     private static TaskbarEdge EdgeOf(Rect taskbar)
     {
         // Derived from the taskbar's own rect rather than ABM_GETTASKBARPOS: that call needs
