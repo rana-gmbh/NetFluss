@@ -1015,8 +1015,7 @@ public partial class NetFlussApplication : Application
             Open(() => _speedTest, w => _speedTest = w, () =>
             {
                 var (surface, download, upload) = Palette();
-                _speedTestHistory ??= new SpeedTestHistory(SpeedTestHistory.DefaultPath(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)));
-                return new SpeedTestWindow(_store, _speedTestHistory, surface, download, upload);
+                return new SpeedTestWindow(_store, SpeedTestHistoryInstance(), surface, download, upload);
             });
         }
     }
@@ -1106,7 +1105,12 @@ public partial class NetFlussApplication : Application
         Commands = _commands!,
         Dns = _dns!,
         AutoDns = _autoDns!,
+        SpeedTests = SpeedTestHistoryInstance,
     };
+
+    /// <summary>One history for the Speed Test window and settings transfer, loaded on first use.</summary>
+    private SpeedTestHistory SpeedTestHistoryInstance()
+        => _speedTestHistory ??= new SpeedTestHistory(SpeedTestHistory.DefaultPath(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)));
 
     private void ShowPreferences(string? tab = null)
     {

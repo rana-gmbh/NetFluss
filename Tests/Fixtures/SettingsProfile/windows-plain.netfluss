@@ -1,0 +1,268 @@
+{
+  "format": "netfluss-profile",
+  "version": 1,
+  "createdAt": "2026-12-08T10:15:30Z",
+  "platform": "windows",
+  "appVersion": "0.1.0",
+  "sections": [
+    "settings",
+    "dns",
+    "history"
+  ],
+  "payload": {
+    "settings": {
+      "refreshInterval": 2,
+      "useBits": true,
+      "lookUpPublicIP": true,
+      "externalIPv6": false,
+      "automaticUpdateChecksEnabled": true,
+      "appLanguage": "de",
+      "showInactive": false,
+      "showOtherAdapters": true,
+      "totalsOnlyVisibleAdapters": false,
+      "excludeTunnelAdaptersFromTotals": false,
+      "adapterGracePeriodEnabled": false,
+      "adapterGracePeriodSeconds": 3,
+      "showTopApps": false,
+      "topAppsGracePeriodEnabled": false,
+      "topAppsGracePeriodSeconds": 3,
+      "hiddenApps": [
+        "Teams.exe"
+      ],
+      "downloadColor": "orange",
+      "downloadColorHex": "0078D4",
+      "uploadColor": "system",
+      "uploadColorHex": "2EA043",
+      "menuBarFontSize": 11,
+      "menuBarIconSymbol": "arrow.up.arrow.down",
+      "menuBarRateAlignment": "center",
+      "menuBarVPNIndicator": "off",
+      "menuBarVPNIndicatorColor": "green",
+      "menuBarVPNIndicatorColorHex": "",
+      "menuBarVPNShowWhenOff": true,
+      "menuBarVPNIndicatorSize": 14,
+      "menuBarShowCountryFlag": false,
+      "menuBarCountryFlagOnlyWithVPN": false,
+      "menuBarLinkIndicator": false,
+      "menuBarLinkCheckInternet": true,
+      "menuBarLinkProbeURL": "",
+      "menuBarLinkColorOnline": "green",
+      "menuBarLinkColorOnlineHex": "",
+      "menuBarLinkColorLimited": "orange",
+      "menuBarLinkColorLimitedHex": "",
+      "menuBarLinkColorOffline": "red",
+      "menuBarLinkColorOfflineHex": "",
+      "menuBarShowResolver": false,
+      "menuBarResolverColor": "system",
+      "menuBarResolverColorHex": "",
+      "popoverSectionOrder": [
+        "totals",
+        "adapters",
+        "connection",
+        "dns",
+        "router",
+        "wifi",
+        "vpn",
+        "topApps",
+        "usage",
+        "timer"
+      ],
+      "showTotalsHeader": true,
+      "showAdapterList": true,
+      "showUsageSummary": false,
+      "showTrafficTimer": false,
+      "connectionStatusMode": "list",
+      "lastConnectionStatusMode": "list",
+      "collectStatistics": true,
+      "collectAppStatistics": true,
+      "collectProxyNodeStatistics": false,
+      "clashAPIHost": "",
+      "speedTestProvider": "mlab",
+      "showDNSSwitcher": false,
+      "showWifiSwitcher": false,
+      "wifiLimitEnabled": false,
+      "wifiLimitCount": 10,
+      "pinnedWifiSSIDs": [],
+      "showVPN": true,
+      "fritzBoxEnabled": false,
+      "fritzBoxHost": "",
+      "unifiEnabled": true,
+      "unifiHost": "192.168.1.1",
+      "unifiUseAPIKey": false,
+      "openWRTEnabled": false,
+      "openWRTHost": "",
+      "opnsenseEnabled": false,
+      "opnsenseHost": "",
+      "networkSliceHostsLive": false,
+      "networkSliceServicesLive": false,
+      "networkSliceAppsLive": false
+    },
+    "windows": {
+      "MeterStyle": "Icon",
+      "ShowArrows": false,
+      "EnforceContrast": true,
+      "MeterSurface": "TaskbarOverlay",
+      "ReadoutStyle": "Dashboard",
+      "ShowFloatingWidget": false,
+      "HideTrayIcon": false,
+      "PopoverWidth": 340,
+      "ThemeId": "dracula",
+      "AutomaticallyInstallUpdates": false
+    },
+    "adapters": {
+      "platform": "windows",
+      "items": [
+        {
+          "id": "{ETH}",
+          "displayName": "Ethernet",
+          "customName": null,
+          "hidden": true
+        },
+        {
+          "id": "{WIFI}",
+          "displayName": "Wi-Fi",
+          "customName": "Office",
+          "hidden": false
+        }
+      ],
+      "order": [
+        "{ETH}",
+        "{WIFI}"
+      ]
+    },
+    "dns": {
+      "customPresets": [
+        {
+          "id": "custom-pihole",
+          "name": "Pi-hole",
+          "servers": [
+            "192.168.1.2"
+          ],
+          "transport": null,
+          "endpoint": null
+        },
+        {
+          "id": "custom-nextdns",
+          "name": "NextDNS",
+          "servers": [
+            "45.90.28.0",
+            "45.90.30.0"
+          ],
+          "transport": "doh",
+          "endpoint": "https://dns.nextdns.io/abc123"
+        },
+        {
+          "id": "custom-quad9tls",
+          "name": "Quad9 TLS",
+          "servers": [
+            "9.9.9.9"
+          ],
+          "transport": "dot",
+          "endpoint": "dns.quad9.net"
+        }
+      ],
+      "presetNames": {
+        "cloudflare": "Work"
+      },
+      "hiddenPresets": [
+        "opendns"
+      ],
+      "presetOrder": [
+        "custom-pihole",
+        "system",
+        "cloudflare",
+        "google",
+        "quad9",
+        "opendns",
+        "cloudflare-doh",
+        "cloudflare-dot",
+        "google-doh",
+        "google-dot",
+        "quad9-doh",
+        "quad9-dot",
+        "opendns-doh",
+        "mullvad-doh",
+        "mullvad-dot",
+        "adguard-doh",
+        "adguard-dot",
+        "custom-nextdns",
+        "custom-quad9tls"
+      ],
+      "autoSwitchEnabled": true,
+      "rules": [
+        {
+          "id": "rule-home",
+          "ssid": "Home",
+          "bssid": null,
+          "presetId": "custom-pihole",
+          "enabled": true
+        },
+        {
+          "id": "rule-cafe",
+          "ssid": "Cafe",
+          "bssid": "aa:bb:cc:dd:ee:ff",
+          "presetId": "quad9-doh",
+          "enabled": false
+        }
+      ],
+      "fallbackPresetId": "custom-pihole"
+    },
+    "history": {
+      "timeZone": "Europe/Berlin",
+      "statistics": {
+        "adapterDisplayNames": {
+          "{WIFI}": "Wi-Fi"
+        },
+        "adapterHourly": {
+          "2026-12-08-10": {
+            "{WIFI}": {
+              "downloadBytes": 123,
+              "uploadBytes": 45
+            }
+          }
+        },
+        "adapterDaily": {
+          "2026-12-08": {
+            "{WIFI}": {
+              "downloadBytes": 123,
+              "uploadBytes": 45
+            }
+          }
+        },
+        "appHourly": {
+          "2026-12-08-10": {
+            "chrome.exe": {
+              "downloadBytes": 70,
+              "uploadBytes": 7
+            }
+          }
+        },
+        "appDaily": {
+          "2026-12-08": {
+            "chrome.exe": {
+              "downloadBytes": 70,
+              "uploadBytes": 7
+            }
+          }
+        },
+        "nodeHourly": {},
+        "nodeDaily": {}
+      },
+      "speedTests": [
+        {
+          "id": "debffc50-d2ad-4eb0-9bb4-ac91e2cd7997",
+          "provider": "mlab",
+          "startedAt": "2026-12-07T09:33:20Z",
+          "finishedAt": "2026-12-07T09:33:50Z",
+          "downloadMbps": 512.3,
+          "uploadMbps": 48.1,
+          "latencyMs": 12,
+          "jitterMs": 1.2,
+          "serverName": "mlab1-fra05",
+          "serverLocation": "Frankfurt",
+          "note": "Fixture"
+        }
+      ]
+    }
+  }
+}

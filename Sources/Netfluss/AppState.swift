@@ -131,6 +131,11 @@ final class AppState {
         self.wifiManager = wifiManager
         self.vpnManager = VPNManager.shared
         VPNManager.shared.networkMonitor = monitor
+        SettingsProfileService.shared.attach(
+            monitor: monitor,
+            statisticsManager: statisticsManager,
+            speedTestManager: speedTestManager
+        )
         TrafficTimer.shared.attach(to: monitor)
         // Undo any VPN DNS override left behind by a previous session that died
         // before restoring it, before we (maybe) connect on launch (issue #48).

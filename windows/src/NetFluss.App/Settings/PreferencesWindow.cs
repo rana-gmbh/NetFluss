@@ -37,6 +37,9 @@ internal sealed class PreferencesContext
 
     internal required DnsAutoSwitcher AutoDns { get; init; }
 
+    /// <summary>The speed test history, shared with the Speed Test window once either has opened it.</summary>
+    internal required Func<SpeedTestHistory> SpeedTests { get; init; }
+
     internal AppSettings Settings => Store.Settings;
 }
 

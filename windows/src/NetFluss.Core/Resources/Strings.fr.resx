@@ -2170,6 +2170,105 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="System VPN · {0}" xml:space="preserve">
     <value>VPN système · {0}</value>
   </data>
+  <data name="Transfer Settings" xml:space="preserve">
+    <value>Transférer les réglages</value>
+  </data>
+  <data name="Export your settings to a file and import them on another computer, Mac or Windows." xml:space="preserve">
+    <value>Exportez vos réglages dans un fichier et importez-les sur un autre ordinateur, Mac ou Windows.</value>
+  </data>
+  <data name="Export Settings…" xml:space="preserve">
+    <value>Exporter les réglages…</value>
+  </data>
+  <data name="Import Settings…" xml:space="preserve">
+    <value>Importer des réglages…</value>
+  </data>
+  <data name="Export Settings" xml:space="preserve">
+    <value>Exporter les réglages</value>
+  </data>
+  <data name="Import Settings" xml:space="preserve">
+    <value>Importer des réglages</value>
+  </data>
+  <data name="Settings and appearance" xml:space="preserve">
+    <value>Réglages et apparence</value>
+  </data>
+  <data name="DNS presets and rules" xml:space="preserve">
+    <value>Préréglages et règles DNS</value>
+  </data>
+  <data name="VPN profiles and passwords" xml:space="preserve">
+    <value>Profils VPN et mots de passe</value>
+  </data>
+  <data name="Usage history and speed tests" xml:space="preserve">
+    <value>Historique d'utilisation et tests de débit</value>
+  </data>
+  <data name="VPN profiles and passwords are only exported in a password-protected file." xml:space="preserve">
+    <value>Les profils VPN et les mots de passe ne sont exportés que dans un fichier protégé par mot de passe.</value>
+  </data>
+  <data name="Confirm Password" xml:space="preserve">
+    <value>Confirmer le mot de passe</value>
+  </data>
+  <data name="The passwords don&apos;t match." xml:space="preserve">
+    <value>Les mots de passe ne correspondent pas.</value>
+  </data>
+  <data name="Use at least 8 characters." xml:space="preserve">
+    <value>Utilisez au moins 8 caractères.</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>Exporter</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>Importer</value>
+  </data>
+  <data name="Enter the password for this file." xml:space="preserve">
+    <value>Saisissez le mot de passe de ce fichier.</value>
+  </data>
+  <data name="Wrong password or damaged file." xml:space="preserve">
+    <value>Mot de passe incorrect ou fichier endommagé.</value>
+  </data>
+  <data name="This file isn&apos;t a NetFluss settings file." xml:space="preserve">
+    <value>Ce fichier n'est pas un fichier de réglages NetFluss.</value>
+  </data>
+  <data name="This file was made by a newer version of NetFluss." xml:space="preserve">
+    <value>Ce fichier a été créé par une version plus récente de NetFluss.</value>
+  </data>
+  <data name="Exported from {0} on {1}." xml:space="preserve">
+    <value>Exporté depuis {0} le {1}.</value>
+  </data>
+  <data name="Checked sections replace the current ones. VPN profiles and DNS presets are added; nothing is deleted." xml:space="preserve">
+    <value>Les sections cochées remplacent les réglages actuels. Les profils VPN et les préréglages DNS sont ajoutés ; rien n'est supprimé.</value>
+  </data>
+  <data name="Settings imported." xml:space="preserve">
+    <value>Réglages importés.</value>
+  </data>
+  <data name="Some items were skipped:" xml:space="preserve">
+    <value>Certains éléments ont été ignorés :</value>
+  </data>
+  <data name="DNS preset “{0}” is not valid." xml:space="preserve">
+    <value>Le préréglage DNS « {0} » n'est pas valide.</value>
+  </data>
+  <data name="Adapter “{0}” was not found on this computer." xml:space="preserve">
+    <value>L'adaptateur « {0} » est introuvable sur cet ordinateur.</value>
+  </data>
+  <data name="VPN profile “{0}”: {1}" xml:space="preserve">
+    <value>Profil VPN « {0} » : {1}</value>
+  </data>
+  <data name="VPN profile “{0}” uses a connection set up outside NetFluss and was not exported." xml:space="preserve">
+    <value>Le profil VPN « {0} » utilise une connexion configurée hors de NetFluss et n'a pas été exporté.</value>
+  </data>
+  <data name="The settings could not be exported: {0}" xml:space="preserve">
+    <value>Impossible d'exporter les réglages : {0}</value>
+  </data>
+  <data name="The settings could not be imported: {0}" xml:space="preserve">
+    <value>Impossible d'importer les réglages : {0}</value>
+  </data>
+  <data name="Unsupported profile type." xml:space="preserve">
+    <value>Type de profil non pris en charge.</value>
+  </data>
+  <data name="The profile&apos;s files are incomplete or unsafe." xml:space="preserve">
+    <value>Les fichiers du profil sont incomplets ou dangereux.</value>
+  </data>
+  <data name="Disconnect it first, then import again." xml:space="preserve">
+    <value>Déconnectez-le d'abord, puis importez à nouveau.</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>« {0} » existe déjà.</value>
   </data>
@@ -3012,5 +3111,11 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   </data>
   <data name="With an IP address in the URL, use that address as the only server." xml:space="preserve">
     <value>Si l'URL contient une adresse IP, indiquez cette adresse comme unique serveur.</value>
+  </data>
+  <data name="NetFluss settings" xml:space="preserve">
+    <value>Réglages NetFluss</value>
+  </data>
+  <data name="Settings exported." xml:space="preserve">
+    <value>Réglages exportés.</value>
   </data>
 </root>

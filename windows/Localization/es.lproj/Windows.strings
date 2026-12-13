@@ -300,3 +300,5 @@
 "At least one server address is needed. Without an IPv6 address, IPv6 keeps the network's own resolver." = "Se necesita al menos una dirección de servidor. Sin una dirección IPv6, IPv6 mantiene el resolutor de la propia red.";
 "With an IP address in the URL, use that address as the only server." = "Con una dirección IP en la URL, usa esa dirección como único servidor.";
 "%@ needs encrypted DNS, which this build of NetFluss can't set up." = "%@ requiere DNS cifrado, que no está disponible en este PC.";
+"NetFluss settings" = "Ajustes de NetFluss";
+"Settings exported." = "Ajustes exportados.";

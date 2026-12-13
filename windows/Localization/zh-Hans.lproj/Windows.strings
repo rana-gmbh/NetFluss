@@ -300,3 +300,5 @@
 "At least one server address is needed. Without an IPv6 address, IPv6 keeps the network's own resolver." = "至少需要一个服务器地址。如果没有 IPv6 地址，IPv6 将继续使用网络自带的解析器。";
 "With an IP address in the URL, use that address as the only server." = "如果 URL 中包含 IP 地址，请将该地址作为唯一的服务器。";
 "%@ needs encrypted DNS, which this build of NetFluss can't set up." = "%@ 需要加密 DNS，但此电脑不支持。";
+"NetFluss settings" = "NetFluss 设置";
+"Settings exported." = "设置已导出。";

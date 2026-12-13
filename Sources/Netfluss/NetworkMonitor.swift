@@ -1085,6 +1085,12 @@ final class NetworkMonitor: NSObject, ObservableObject {
         }
     }
 
+    /// Re-match the current resolver after the preset list changed underneath
+    /// (a settings import), so the popover marks the right one.
+    func refreshDNSPresetSelection() {
+        setIfChanged(\.activeDNSPresetID, to: matchPreset(servers: currentDNSServers))
+    }
+
     private func matchPreset(servers: [String]) -> String? {
         DNSPresetMatcher.activePresetID(
             servers: servers,

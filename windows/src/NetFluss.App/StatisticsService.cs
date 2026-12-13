@@ -60,6 +60,9 @@ internal sealed class StatisticsService : IDisposable
         _monitor.Ticked += (_, _) => Ingest();
     }
 
+    /// <summary>The history on disk, for settings export and import.</summary>
+    internal StatisticsStore Store => _store;
+
     /// <summary>Raised after each tick that recorded something, for the live Data Usage block.</summary>
     internal event EventHandler? Recorded;
 

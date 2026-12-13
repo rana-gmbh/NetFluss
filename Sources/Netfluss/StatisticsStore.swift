@@ -641,6 +641,64 @@ actor StatisticsStore {
         }
     }
 
+    // MARK: Settings profile transfer
+
+    /// Hourly and daily history for a settings export. Minute buckets are left
+    /// out: they expire within three hours anyway.
+    func profileStatistics() -> ProfileHistory.Statistics {
+        ensureLoaded()
+        return ProfileHistory.Statistics(
+            adapterDisplayNames: archive.adapterDisplayNames,
+            adapterHourly: archive.adapterHourly,
+            adapterDaily: archive.adapterDaily,
+            appHourly: archive.appHourly,
+            appDaily: archive.appDaily,
+            nodeHourly: archive.nodeHourly,
+            nodeDaily: archive.nodeDaily
+        )
+    }
+
+    /// Merges imported history: for every bucket and item the larger download and
+    /// the larger upload win, so importing the same file twice changes nothing.
+    /// The current file is copied aside first.
+    func importProfileStatistics(_ imported: ProfileHistory.Statistics, includeApps: Bool) {
+        ensureLoaded()
+        if let url, FileManager.default.fileExists(atPath: url.path) {
+            let stamp = Int(Date().timeIntervalSince1970)
+            let copy = url.deletingPathExtension().appendingPathExtension("pre-import-\(stamp).json")
+            try? FileManager.default.copyItem(at: url, to: copy)
+        }
+        Self.mergeMax(imported.adapterHourly, into: &archive.adapterHourly)
+        Self.mergeMax(imported.adapterDaily, into: &archive.adapterDaily)
+        Self.mergeMax(imported.nodeHourly, into: &archive.nodeHourly)
+        Self.mergeMax(imported.nodeDaily, into: &archive.nodeDaily)
+        if includeApps {
+            Self.mergeMax(imported.appHourly, into: &archive.appHourly)
+            Self.mergeMax(imported.appDaily, into: &archive.appDaily)
+        }
+        for (id, name) in imported.adapterDisplayNames where archive.adapterDisplayNames[id] == nil {
+            archive.adapterDisplayNames[id] = name
+        }
+        prune(now: Date())
+        hasPendingChanges = true
+        save()
+    }
+
+    static func mergeMax(_ imported: [String: [String: StatisticsTrafficAmounts]],
+                         into storage: inout [String: [String: StatisticsTrafficAmounts]]) {
+        for (bucketKey, items) in imported {
+            var bucket = storage[bucketKey] ?? [:]
+            for (itemKey, amounts) in items {
+                let current = bucket[itemKey] ?? StatisticsTrafficAmounts()
+                bucket[itemKey] = StatisticsTrafficAmounts(
+                    downloadBytes: max(current.downloadBytes, amounts.downloadBytes),
+                    uploadBytes: max(current.uploadBytes, amounts.uploadBytes)
+                )
+            }
+            storage[bucketKey] = bucket
+        }
+    }
+
     private func saveIfNeeded(now: Date) {
         guard hasPendingChanges else { return }
         if lastFlushAt == nil || now.timeIntervalSince(lastFlushAt ?? now) >= Constants.flushInterval {

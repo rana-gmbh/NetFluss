@@ -5,6 +5,7 @@ using System.Net.NetworkInformation;
 using System.Net.Sockets;
 using System.Windows.Threading;
 using NetFluss.Core;
+using NetFluss.Core.SettingsProfile;
 using NetFluss.Core.Vpn;
 using NetFluss.Native;
 
@@ -19,7 +20,7 @@ namespace NetFluss.App.Vpn;
 /// installed OpenVPN Community and WireGuard for Windows; IKEv2 (and any other Windows VPN
 /// connection) is dialled through Windows' own VPN stack, which needs no helper.</para>
 /// </summary>
-internal sealed class VpnManager : IDisposable
+internal sealed class VpnManager : IDisposable, IProfileVpnHost
 {
     private const string CredentialService = "vpn";
     private const int MaxReconnectAttempts = 10;
@@ -135,6 +136,47 @@ internal sealed class VpnManager : IDisposable
         Save();
         VpnDiagnosticsLog.Log($"Created IKEv2 connection \"{entry}\" to {server.Trim()}");
         return null;
+    }
+
+    // ============================== Settings profile transfer ==============================
+
+    IReadOnlyList<VpnProfile> IProfileVpnHost.Profiles => _profiles;
+
+    IReadOnlyList<VpnConfigFile> IProfileVpnHost.ReadFiles(VpnProfile profile) => _store.ReadAllFiles(profile.Id);
+
+    bool IProfileVpnHost.IsInUse(Guid profileId)
+        => Status.ProfileId == profileId && (Status.State.IsActive() || Status.State == VpnState.Disconnecting);
+
+    async Task<(string? Entry, string? Error)> IProfileVpnHost.CreateNativeEntryAsync(string name, string server)
+    {
+        var entry = UniqueEntryName(name.Trim());
+        var error = await RasVpn.CreateIkev2Async(entry, server.Trim());
+        VpnDiagnosticsLog.Log(error is null
+            ? $"Created IKEv2 connection \"{entry}\" to {server.Trim()} from a settings file"
+            : $"Creating IKEv2 connection \"{entry}\" from a settings file failed: {error}");
+        if (error is not null)
+        {
+            return (null, error);
+        }
+
+        return (entry, null);
+    }
+
+    void IProfileVpnHost.Store(VpnProfile profile, IReadOnlyList<VpnConfigFile> files)
+    {
+        _store.ReplaceFiles(profile.Id, files);
+        var index = _profiles.FindIndex(p => p.Id == profile.Id);
+        if (index >= 0)
+        {
+            _profiles[index] = profile;
+        }
+        else
+        {
+            _profiles.Add(profile);
+        }
+
+        Save();
+        VpnDiagnosticsLog.Log($"Imported {profile.Kind.DisplayName()} profile \"{profile.Name}\" from a settings file");
     }
 
     private static string UniqueEntryName(string name)

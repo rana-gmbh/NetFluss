@@ -2170,6 +2170,105 @@
   <data name="System VPN · {0}" xml:space="preserve">
     <value>系统 VPN · {0}</value>
   </data>
+  <data name="Transfer Settings" xml:space="preserve">
+    <value>迁移设置</value>
+  </data>
+  <data name="Export your settings to a file and import them on another computer, Mac or Windows." xml:space="preserve">
+    <value>将设置导出到文件，然后在另一台电脑（Mac 或 Windows）上导入。</value>
+  </data>
+  <data name="Export Settings…" xml:space="preserve">
+    <value>导出设置…</value>
+  </data>
+  <data name="Import Settings…" xml:space="preserve">
+    <value>导入设置…</value>
+  </data>
+  <data name="Export Settings" xml:space="preserve">
+    <value>导出设置</value>
+  </data>
+  <data name="Import Settings" xml:space="preserve">
+    <value>导入设置</value>
+  </data>
+  <data name="Settings and appearance" xml:space="preserve">
+    <value>设置与外观</value>
+  </data>
+  <data name="DNS presets and rules" xml:space="preserve">
+    <value>DNS 预设与规则</value>
+  </data>
+  <data name="VPN profiles and passwords" xml:space="preserve">
+    <value>VPN 配置与密码</value>
+  </data>
+  <data name="Usage history and speed tests" xml:space="preserve">
+    <value>使用记录与测速结果</value>
+  </data>
+  <data name="VPN profiles and passwords are only exported in a password-protected file." xml:space="preserve">
+    <value>VPN 配置和密码只会导出到受密码保护的文件中。</value>
+  </data>
+  <data name="Confirm Password" xml:space="preserve">
+    <value>确认密码</value>
+  </data>
+  <data name="The passwords don&apos;t match." xml:space="preserve">
+    <value>两次输入的密码不一致。</value>
+  </data>
+  <data name="Use at least 8 characters." xml:space="preserve">
+    <value>请至少使用 8 个字符。</value>
+  </data>
+  <data name="Export" xml:space="preserve">
+    <value>导出</value>
+  </data>
+  <data name="Import" xml:space="preserve">
+    <value>导入</value>
+  </data>
+  <data name="Enter the password for this file." xml:space="preserve">
+    <value>请输入此文件的密码。</value>
+  </data>
+  <data name="Wrong password or damaged file." xml:space="preserve">
+    <value>密码错误或文件已损坏。</value>
+  </data>
+  <data name="This file isn&apos;t a NetFluss settings file." xml:space="preserve">
+    <value>此文件不是 NetFluss 设置文件。</value>
+  </data>
+  <data name="This file was made by a newer version of NetFluss." xml:space="preserve">
+    <value>此文件由更新版本的 NetFluss 创建。</value>
+  </data>
+  <data name="Exported from {0} on {1}." xml:space="preserve">
+    <value>于 {0} 从 {1} 导出。</value>
+  </data>
+  <data name="Checked sections replace the current ones. VPN profiles and DNS presets are added; nothing is deleted." xml:space="preserve">
+    <value>勾选的部分会替换当前设置。VPN 配置和 DNS 预设会被添加，不会删除任何内容。</value>
+  </data>
+  <data name="Settings imported." xml:space="preserve">
+    <value>设置已导入。</value>
+  </data>
+  <data name="Some items were skipped:" xml:space="preserve">
+    <value>已跳过部分项目：</value>
+  </data>
+  <data name="DNS preset “{0}” is not valid." xml:space="preserve">
+    <value>DNS 预设“{0}”无效。</value>
+  </data>
+  <data name="Adapter “{0}” was not found on this computer." xml:space="preserve">
+    <value>在此电脑上找不到网卡“{0}”。</value>
+  </data>
+  <data name="VPN profile “{0}”: {1}" xml:space="preserve">
+    <value>VPN 配置“{0}”：{1}</value>
+  </data>
+  <data name="VPN profile “{0}” uses a connection set up outside NetFluss and was not exported." xml:space="preserve">
+    <value>VPN 配置“{0}”使用的是在 NetFluss 之外设置的连接，未导出。</value>
+  </data>
+  <data name="The settings could not be exported: {0}" xml:space="preserve">
+    <value>无法导出设置：{0}</value>
+  </data>
+  <data name="The settings could not be imported: {0}" xml:space="preserve">
+    <value>无法导入设置：{0}</value>
+  </data>
+  <data name="Unsupported profile type." xml:space="preserve">
+    <value>不支持的配置类型。</value>
+  </data>
+  <data name="The profile&apos;s files are incomplete or unsafe." xml:space="preserve">
+    <value>该配置的文件不完整或不安全。</value>
+  </data>
+  <data name="Disconnect it first, then import again." xml:space="preserve">
+    <value>请先断开连接，然后重新导入。</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>“{0}”已存在。</value>
   </data>
@@ -3012,5 +3111,11 @@
   </data>
   <data name="With an IP address in the URL, use that address as the only server." xml:space="preserve">
     <value>如果 URL 中包含 IP 地址，请将该地址作为唯一的服务器。</value>
+  </data>
+  <data name="NetFluss settings" xml:space="preserve">
+    <value>NetFluss 设置</value>
+  </data>
+  <data name="Settings exported." xml:space="preserve">
+    <value>设置已导出。</value>
   </data>
 </root>

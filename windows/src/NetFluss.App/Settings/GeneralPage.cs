@@ -83,6 +83,9 @@ internal static class GeneralPage
             Kit.L("Shows your public address and its country (api.ipify.org, ipwho.is) and the countries of the servers in Network Slice (api.country.is). These services see the addresses asked about. When off, they stay empty."),
             Kit.Row(policy, Kit.Switch(settings, nameof(AppSettings.AllowIpLookups)))));
 
+        page.Children.Add(Kit.Header(Kit.L("Transfer Settings")));
+        page.Children.Add(TransferSettingsCard.Build(context, owner));
+
         var footer = Kit.Caption(Kit.L("Settings are stored in {0}", SettingsStore.DefaultPath));
         footer.Margin = new Thickness(2, 18, 0, 0);
         page.Children.Add(footer);

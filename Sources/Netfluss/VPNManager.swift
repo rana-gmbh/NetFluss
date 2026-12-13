@@ -223,6 +223,47 @@ final class VPNManager: ObservableObject {
         try? store.save(profiles)
     }
 
+    // MARK: Settings profile transfer
+
+    func configFiles(for profile: VPNProfile) throws -> [VPNConfigImporter.ConfigFile] {
+        try store.readConfigFiles(profileID: profile.id)
+    }
+
+    func storedCredentials(for profile: VPNProfile) -> VPNCredentialStore.Credentials? {
+        credentialStore.load(account: profile.keychainAccount)
+    }
+
+    /// Adds a profile from a settings import, or replaces the one with its id
+    /// (files as a whole). A profile that is connected right now is left alone.
+    func storeImportedProfile(_ profile: VPNProfile, files: [VPNConfigImporter.ConfigFile],
+                              credentials: VPNCredentialStore.Credentials?) throws {
+        if status.profileID == profile.id, status.state.isActive || status.state.isBusy {
+            throw VPNImportError.connected
+        }
+        try store.removeProfileDirectory(profile.id)
+        if !files.isEmpty {
+            try store.writeConfigFiles(files, profileID: profile.id)
+        }
+        if let credentials {
+            credentialStore.save(account: profile.keychainAccount, username: credentials.username, password: credentials.password)
+        }
+        credentialPresence[profile.id] = nil
+        if let index = profiles.firstIndex(where: { $0.id == profile.id }) {
+            profiles[index] = profile
+        } else {
+            profiles.append(profile)
+        }
+        try store.save(profiles)
+    }
+
+    enum VPNImportError: Error, LocalizedError {
+        case connected
+
+        var errorDescription: String? {
+            L10n.text("Disconnect it first, then import again.")
+        }
+    }
+
     func update(_ profile: VPNProfile) {
         guard let idx = profiles.firstIndex(where: { $0.id == profile.id }) else { return }
         profiles[idx] = profile
@@ -1213,5 +1254,25 @@ struct VPNProfileStore {
     func removeProfileDirectory(_ id: UUID) throws {
         let dir = profileDirectory(id)
         if fileManager.fileExists(atPath: dir.path) { try fileManager.removeItem(at: dir) }
+    }
+
+    /// Every file in a profile's folder, by path relative to it, for a settings
+    /// export. Symbolic links are left out: the import never writes them.
+    func readConfigFiles(profileID: UUID) throws -> [VPNConfigImporter.ConfigFile] {
+        let dir = profileDirectory(profileID).standardizedFileURL.resolvingSymlinksInPath()
+        guard let enumerator = fileManager.enumerator(
+            at: dir,
+            includingPropertiesForKeys: [.isRegularFileKey, .isSymbolicLinkKey],
+            options: []
+        ) else { return [] }
+        var files: [VPNConfigImporter.ConfigFile] = []
+        for case let url as URL in enumerator {
+            let values = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
+            guard values.isRegularFile == true, values.isSymbolicLink != true else { continue }
+            let path = url.standardizedFileURL.resolvingSymlinksInPath().path
+            guard path.hasPrefix(dir.path + "/") else { continue }
+            files.append(.init(name: String(path.dropFirst(dir.path.count + 1)), data: try Data(contentsOf: url)))
+        }
+        return files.sorted { $0.name < $1.name }
     }
 }

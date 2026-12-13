@@ -213,6 +213,9 @@ public static class AccentPalette
         ["black"] = ThemeColor.FromHex("000000"),
     };
 
+    /// <summary>Whether <paramref name="name"/> is one of the named accents (not "system" or "custom").</summary>
+    public static bool IsNamed(string name) => Named.ContainsKey(name);
+
     /// <summary>Returns null for "system", which only the app layer can resolve.</summary>
     public static ThemeColor? Resolve(string selection, string customHex, ThemeColor fallback)
     {

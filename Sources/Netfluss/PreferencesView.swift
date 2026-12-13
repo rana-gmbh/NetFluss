@@ -460,6 +460,12 @@ struct PreferencesView: View {
             } header: {
                 LText("Privacy")
             }
+
+                    Section {
+                        SettingsTransferControls()
+                    } header: {
+                        LText("Transfer Settings")
+                    }
                 }
 
                 if selectedPane == .adapters {
@@ -1359,6 +1365,17 @@ struct PreferencesView: View {
         }
         .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
             refreshLaunchAtLogin()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .settingsProfileImported)) { _ in
+            hiddenAdapters = Set(UserDefaults.standard.stringArray(forKey: "hiddenAdapters") ?? [])
+            adapterNames = loadAdapterNames()
+            adapterOrder = UserDefaults.standard.stringArray(forKey: "adapterOrder") ?? []
+            hiddenApps = UserDefaults.standard.stringArray(forKey: "hiddenApps") ?? []
+            customDNSPresets = loadCustomDNSPresets()
+            hiddenDNSPresets = Set(UserDefaults.standard.stringArray(forKey: "hiddenDNSPresets") ?? [])
+            dnsPresetOrder = UserDefaults.standard.stringArray(forKey: "dnsPresetOrder") ?? []
+            dnsRules = DNSRule.load()
+            refreshRouterCredentialStatus()
         }
         .onReceive(NotificationCenter.default.publisher(for: NSWindow.didBecomeKeyNotification)) { _ in
             refreshLaunchAtLogin()

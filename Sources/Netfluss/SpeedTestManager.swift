@@ -352,6 +352,14 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
         persistHistory()
     }
 
+    /// Merges speed tests from a settings import by id and keeps the newest.
+    func importHistory(_ results: [SpeedTestResult]) {
+        let known = Set(history.map(\.id))
+        let merged = (history + results.filter { !known.contains($0.id) }).sorted { $0.finishedAt > $1.finishedAt }
+        history = Array(merged.prefix(maxHistoryCount))
+        persistHistory()
+    }
+
     private func persistHistory() {
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601

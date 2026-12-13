@@ -398,6 +398,51 @@ public sealed class StatisticsStore
         }
     }
 
+    /// <summary>A deep copy of the archive as it stands, for a settings export.</summary>
+    public StatisticsArchive Snapshot()
+    {
+        lock (_gate)
+        {
+            EnsureLoaded();
+            return JsonSerializer.Deserialize<StatisticsArchive>(JsonSerializer.Serialize(_archive, Json), Json) ?? new StatisticsArchive();
+        }
+    }
+
+    /// <summary>
+    /// Lets a settings import merge into the archive, then writes it at once. The archive as
+    /// it stood is saved to <c>statistics.before-import.json</c> first; if that copy cannot be
+    /// written the import is refused (the IOException propagates) rather than risk the only
+    /// copy of the history.
+    /// </summary>
+    public void Import(Func<StatisticsArchive, bool> merge, DateTime now)
+    {
+        bool changed;
+        lock (_gate)
+        {
+            EnsureLoaded();
+            if (_path is not null)
+            {
+                Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
+                File.WriteAllText(BeforeImportPath(_path), JsonSerializer.Serialize(_archive, Json));
+            }
+
+            changed = merge(_archive);
+            if (changed)
+            {
+                _dirty = true;
+            }
+        }
+
+        if (changed)
+        {
+            Flush(force: true, now);
+        }
+    }
+
+    /// <summary>"statistics.json" → "statistics.before-import.json", next to it.</summary>
+    internal static string BeforeImportPath(string path)
+        => Path.Combine(Path.GetDirectoryName(path)!, Path.GetFileNameWithoutExtension(path) + ".before-import.json");
+
     /// <summary>Forgets every recorded byte — the "Reset statistics" button.</summary>
     public void Clear()
     {

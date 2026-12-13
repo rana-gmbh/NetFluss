@@ -244,6 +244,16 @@ final class StatisticsManager: ObservableObject {
         refreshCurrentReport()
     }
 
+    func profileStatistics() async -> ProfileHistory.Statistics {
+        await store.profileStatistics()
+    }
+
+    func importProfileStatistics(_ statistics: ProfileHistory.Statistics, includeApps: Bool) async {
+        await store.importProfileStatistics(statistics, includeApps: includeApps)
+        refreshCurrentReport()
+        refreshUsageSummary()
+    }
+
     func flushSynchronously() {
         let group = DispatchGroup()
         group.enter()

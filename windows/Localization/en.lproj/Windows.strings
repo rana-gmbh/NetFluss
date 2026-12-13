@@ -304,3 +304,5 @@
 "At least one server address is needed. Without an IPv6 address, IPv6 keeps the network's own resolver." = "At least one server address is needed. Without an IPv6 address, IPv6 keeps the network's own resolver.";
 "With an IP address in the URL, use that address as the only server." = "With an IP address in the URL, use that address as the only server.";
 "%@ needs encrypted DNS, which this build of NetFluss can't set up." = "%@ needs encrypted DNS, which isn't available on this PC.";
+"NetFluss settings" = "NetFluss settings";
+"Settings exported." = "Settings exported.";

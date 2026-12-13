@@ -65,6 +65,30 @@ public sealed class VpnProfileStore(string root)
         }
     }
 
+    /// <summary>Replaces a profile's folder as a whole: the old files go, the given ones are written.</summary>
+    public void ReplaceFiles(Guid id, IEnumerable<VpnConfigFile> files)
+    {
+        RemoveFiles(id);
+        WriteFiles(id, files);
+    }
+
+    /// <summary>Every file in a profile's folder, by path relative to it with '/' separators.</summary>
+    public IReadOnlyList<VpnConfigFile> ReadAllFiles(Guid id)
+    {
+        var directory = ProfileDirectory(id);
+        if (!Directory.Exists(directory))
+        {
+            return [];
+        }
+
+        return
+        [
+            .. Directory.EnumerateFiles(directory, "*", SearchOption.AllDirectories)
+                .Order(StringComparer.Ordinal)
+                .Select(path => new VpnConfigFile(Path.GetRelativePath(directory, path).Replace(Path.DirectorySeparatorChar, '/'), File.ReadAllBytes(path))),
+        ];
+    }
+
     /// <summary>The config a server connects with: its own file, else the profile's primary one.</summary>
     public string ConfigPath(VpnProfile profile, VpnServer? server)
         => Path.Combine(ProfileDirectory(profile.Id), (server?.ConfigFileName ?? profile.ConfigFileName).Replace('/', Path.DirectorySeparatorChar));

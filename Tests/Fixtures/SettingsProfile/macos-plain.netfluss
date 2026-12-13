@@ -1,0 +1,276 @@
+{
+  "appVersion" : "2.9",
+  "createdAt" : "2025-12-08T10:15:30Z",
+  "format" : "netfluss-profile",
+  "payload" : {
+    "adapters" : {
+      "items" : [
+        {
+          "customName" : "Home Wi-Fi",
+          "displayName" : "Wi-Fi",
+          "hidden" : false,
+          "id" : "en0"
+        },
+        {
+          "displayName" : "USB 10/100/1000 LAN",
+          "hidden" : true,
+          "id" : "en7"
+        }
+      ],
+      "order" : [
+        "en0",
+        "en7"
+      ],
+      "platform" : "macos"
+    },
+    "dns" : {
+      "autoSwitchEnabled" : true,
+      "customPresets" : [
+        {
+          "id" : "5C3A1C2E-0000-4000-8000-000000000001",
+          "name" : "Pi-hole",
+          "servers" : [
+            "192.168.1.2"
+          ]
+        },
+        {
+          "endpoint" : "https://dns.nextdns.io/abc123",
+          "id" : "5C3A1C2E-0000-4000-8000-000000000002",
+          "name" : "NextDNS",
+          "servers" : [
+            "45.90.28.0",
+            "2a07:a8c0::"
+          ],
+          "transport" : "doh"
+        },
+        {
+          "endpoint" : "dns.quad9.net",
+          "id" : "5C3A1C2E-0000-4000-8000-000000000003",
+          "name" : "Quad9 TLS",
+          "servers" : [
+            "9.9.9.9"
+          ],
+          "transport" : "dot"
+        }
+      ],
+      "fallbackPresetId" : "cloudflare",
+      "hiddenPresets" : [
+        "opendns",
+        "google-dot"
+      ],
+      "presetNames" : {
+        "cloudflare" : "Work DNS"
+      },
+      "presetOrder" : [
+        "5C3A1C2E-0000-4000-8000-000000000001",
+        "cloudflare"
+      ],
+      "rules" : [
+        {
+          "enabled" : true,
+          "id" : "9E1F0000-0000-4000-8000-000000000001",
+          "presetId" : "5C3A1C2E-0000-4000-8000-000000000001",
+          "ssid" : "Home"
+        },
+        {
+          "bssid" : "aa:bb:cc:dd:ee:ff",
+          "enabled" : false,
+          "id" : "9E1F0000-0000-4000-8000-000000000002",
+          "presetId" : "quad9-doh",
+          "ssid" : "Office"
+        }
+      ]
+    },
+    "history" : {
+      "speedTests" : [
+        {
+          "downloadMbps" : 512.3,
+          "finishedAt" : "2025-12-07T09:33:50Z",
+          "id" : "5EED0000-0000-4000-8000-000000000001",
+          "jitterMs" : 1.5,
+          "latencyMs" : 12,
+          "note" : "Fixture",
+          "provider" : "mlab",
+          "serverLocation" : "Frankfurt",
+          "serverName" : "mlab1-fra05",
+          "startedAt" : "2025-12-07T09:33:20Z",
+          "uploadMbps" : 48.1
+        },
+        {
+          "downloadMbps" : 300,
+          "finishedAt" : "2025-12-06T05:47:00Z",
+          "id" : "5EED0000-0000-4000-8000-000000000002",
+          "provider" : "cloudflare",
+          "startedAt" : "2025-12-06T05:46:40Z"
+        }
+      ],
+      "statistics" : {
+        "adapterDaily" : {
+          "2026-12-06" : {
+            "en0" : {
+              "downloadBytes" : 5000000000,
+              "uploadBytes" : 400000000
+            }
+          },
+          "2026-12-07" : {
+            "en0" : {
+              "downloadBytes" : 3000000000,
+              "uploadBytes" : 100000000
+            },
+            "en7" : {
+              "downloadBytes" : 10000,
+              "uploadBytes" : 5000
+            }
+          }
+        },
+        "adapterDisplayNames" : {
+          "en0" : "Wi-Fi",
+          "en7" : "USB 10/100/1000 LAN"
+        },
+        "adapterHourly" : {
+          "2026-12-07-09" : {
+            "en0" : {
+              "downloadBytes" : 1000000,
+              "uploadBytes" : 200000
+            }
+          }
+        },
+        "appDaily" : {
+          "2026-12-07" : {
+            "Safari" : {
+              "downloadBytes" : 2000000000,
+              "uploadBytes" : 50000000
+            }
+          }
+        },
+        "appHourly" : {
+          "2026-12-07-09" : {
+            "Safari" : {
+              "downloadBytes" : 800000,
+              "uploadBytes" : 50000
+            }
+          }
+        },
+        "nodeDaily" : {
+          "2026-12-07" : {
+            "HK 01" : {
+              "downloadBytes" : 1234,
+              "uploadBytes" : 567
+            }
+          }
+        },
+        "nodeHourly" : {
+
+        }
+      },
+      "timeZone" : "Europe/Berlin"
+    },
+    "macos" : {
+      "menuBarDecimals" : 0,
+      "menuBarDownloadTextColor" : "",
+      "menuBarDownloadTextColorHex" : "",
+      "menuBarFontDesign" : "",
+      "menuBarMode" : "dashboard",
+      "menuBarPinnedUnit" : "",
+      "menuBarUploadTextColor" : "",
+      "menuBarUploadTextColorHex" : ""
+    },
+    "settings" : {
+      "adapterGracePeriodEnabled" : false,
+      "adapterGracePeriodSeconds" : 0,
+      "appLanguage" : "de",
+      "automaticUpdateChecksEnabled" : false,
+      "clashAPIHost" : "",
+      "collectAppStatistics" : false,
+      "collectProxyNodeStatistics" : false,
+      "collectStatistics" : false,
+      "connectionStatusMode" : "list",
+      "downloadColor" : "custom",
+      "downloadColorHex" : "FF8800",
+      "excludeTunnelAdaptersFromTotals" : false,
+      "externalIPv6" : false,
+      "fritzBoxEnabled" : false,
+      "fritzBoxHost" : "",
+      "hiddenApps" : [
+
+      ],
+      "lastConnectionStatusMode" : "",
+      "lookUpPublicIP" : false,
+      "menuBarCountryFlagOnlyWithVPN" : false,
+      "menuBarFontSize" : 0,
+      "menuBarIconSymbol" : "arrow.up.arrow.down",
+      "menuBarLinkCheckInternet" : false,
+      "menuBarLinkColorLimited" : "",
+      "menuBarLinkColorLimitedHex" : "",
+      "menuBarLinkColorOffline" : "",
+      "menuBarLinkColorOfflineHex" : "",
+      "menuBarLinkColorOnline" : "",
+      "menuBarLinkColorOnlineHex" : "",
+      "menuBarLinkIndicator" : false,
+      "menuBarLinkProbeURL" : "",
+      "menuBarRateAlignment" : "",
+      "menuBarResolverColor" : "",
+      "menuBarResolverColorHex" : "",
+      "menuBarShowCountryFlag" : false,
+      "menuBarShowResolver" : false,
+      "menuBarVPNIndicator" : "",
+      "menuBarVPNIndicatorColor" : "",
+      "menuBarVPNIndicatorColorHex" : "",
+      "menuBarVPNIndicatorSize" : 0,
+      "menuBarVPNShowWhenOff" : false,
+      "networkSliceAppsLive" : false,
+      "networkSliceHostsLive" : false,
+      "networkSliceServicesLive" : false,
+      "openWRTEnabled" : false,
+      "openWRTHost" : "",
+      "opnsenseEnabled" : false,
+      "opnsenseHost" : "",
+      "pinnedWifiSSIDs" : [
+        "Home",
+        "Office"
+      ],
+      "popoverSectionOrder" : [
+        "totals",
+        "dns",
+        "adapters",
+        "connection",
+        "router",
+        "wifi",
+        "vpn",
+        "topApps",
+        "usage",
+        "timer"
+      ],
+      "refreshInterval" : 2,
+      "showAdapterList" : false,
+      "showDNSSwitcher" : true,
+      "showInactive" : false,
+      "showOtherAdapters" : false,
+      "showTopApps" : false,
+      "showTotalsHeader" : false,
+      "showTrafficTimer" : false,
+      "showUsageSummary" : false,
+      "showVPN" : false,
+      "showWifiSwitcher" : false,
+      "speedTestProvider" : "",
+      "topAppsGracePeriodEnabled" : false,
+      "topAppsGracePeriodSeconds" : 0,
+      "totalsOnlyVisibleAdapters" : false,
+      "unifiEnabled" : false,
+      "unifiHost" : "",
+      "unifiUseAPIKey" : false,
+      "uploadColor" : "",
+      "uploadColorHex" : "",
+      "useBits" : true,
+      "wifiLimitCount" : 0,
+      "wifiLimitEnabled" : false
+    }
+  },
+  "platform" : "macos",
+  "sections" : [
+    "settings",
+    "dns",
+    "history"
+  ],
+  "version" : 1
+}

@@ -461,35 +461,10 @@ public sealed class AppSettings : INotifyPropertyChanged
     /// </summary>
     public DnsValidation AddDnsPreset(string name, IReadOnlyList<string> servers, DnsTransport? transport, string? endpoint)
     {
-        var trimmed = name?.Trim();
-        if (string.IsNullOrEmpty(trimmed))
-        {
-            return DnsValidation.Fail(Localization.L("Give the preset a name."));
-        }
-
-        if (servers.Count == 0)
-        {
-            return DnsValidation.Fail(Localization.L("Give the preset at least one server."));
-        }
-
-        var validation = DnsValidator.Validate(servers);
+        var validation = ValidateDnsPreset(name, servers, transport, endpoint, out var trimmed, out var normalized);
         if (!validation.IsValid)
         {
             return validation;
-        }
-
-        string? normalized = null;
-        if (transport is { } kind)
-        {
-            normalized = kind == DnsTransport.Https
-                ? EncryptedDnsValidator.NormalizeDohUrl(endpoint) ?? endpoint?.Trim()
-                : EncryptedDnsValidator.NormalizeDotHost(endpoint) ?? endpoint?.Trim();
-
-            var encrypted = EncryptedDnsValidator.Validate(kind, normalized, servers);
-            if (!encrypted.IsValid)
-            {
-                return encrypted;
-            }
         }
 
         if (AllDnsPresets().Any(preset => string.Equals(preset.Name, trimmed, StringComparison.OrdinalIgnoreCase)))
@@ -513,6 +488,61 @@ public sealed class AppSettings : INotifyPropertyChanged
         OnPropertyChanged(nameof(CustomDnsPresets));
         return DnsValidation.Ok;
     }
+
+    /// <summary>
+    /// The Add DNS panel's checks on their own, without the name-uniqueness rule: a name, at
+    /// least one server, every server a canonical address, and an encrypted preset's endpoint
+    /// normalised and held to what the helper checks again before it touches the system.
+    /// Settings-profile imports go through exactly this, since their values end up in the
+    /// same elevated apply.
+    /// </summary>
+    public static DnsValidation ValidateDnsPreset(
+        string? name,
+        IReadOnlyList<string> servers,
+        DnsTransport? transport,
+        string? endpoint,
+        out string trimmedName,
+        out string? normalizedEndpoint)
+    {
+        trimmedName = name?.Trim() ?? string.Empty;
+        normalizedEndpoint = null;
+        if (trimmedName.Length == 0)
+        {
+            return DnsValidation.Fail(Localization.L("Give the preset a name."));
+        }
+
+        if (servers.Count == 0)
+        {
+            return DnsValidation.Fail(Localization.L("Give the preset at least one server."));
+        }
+
+        var validation = DnsValidator.Validate(servers);
+        if (!validation.IsValid)
+        {
+            return validation;
+        }
+
+        if (transport is { } kind)
+        {
+            normalizedEndpoint = kind == DnsTransport.Https
+                ? EncryptedDnsValidator.NormalizeDohUrl(endpoint) ?? endpoint?.Trim()
+                : EncryptedDnsValidator.NormalizeDotHost(endpoint) ?? endpoint?.Trim();
+
+            var encrypted = EncryptedDnsValidator.Validate(kind, normalizedEndpoint, servers);
+            if (!encrypted.IsValid)
+            {
+                return encrypted;
+            }
+        }
+
+        return DnsValidation.Ok;
+    }
+
+    /// <summary>
+    /// Raises the change for a collection property that was replaced wholesale — a settings
+    /// import sets many lists at once and must still have each one saved and re-applied.
+    /// </summary>
+    internal void NotifyReplaced(string propertyName) => OnPropertyChanged(propertyName);
 
     public void RemoveDnsPreset(string id)
     {

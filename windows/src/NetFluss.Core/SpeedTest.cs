@@ -125,6 +125,23 @@ public sealed class SpeedTestHistory
         return true;
     }
 
+    /// <summary>
+    /// Adds results from a settings import: by id, so importing twice adds nothing, then the
+    /// newest <see cref="MaximumCount"/> by finish time are kept.
+    /// </summary>
+    public void Merge(IEnumerable<SpeedTestResult> imported)
+    {
+        var known = _results.Select(r => r.Id).ToHashSet();
+        var added = imported.Where(r => known.Add(r.Id)).ToList();
+        if (added.Count == 0)
+        {
+            return;
+        }
+
+        _results = [.. _results.Concat(added).OrderByDescending(r => r.FinishedAt).Take(MaximumCount)];
+        Save();
+    }
+
     public void Clear()
     {
         _results = [];
