@@ -6,18 +6,28 @@
 
 A native network monitor for **macOS and Windows**: real-time upload and download rates in the menu bar or on the taskbar, the apps using your bandwidth, router-wide traffic, historical statistics, DNS switching with encrypted DNS, a built-in VPN client and speed testing.
 
-Latest release: **NetFluss 2.8**, for Mac and Windows
+Latest release: **NetFluss 2.9**, for Mac and Windows
 
 ## NetFluss for Mac and Windows
 
 NetFluss is a native app on both platforms, with the same features and released together under the same version number.
 
-- **Mac:** download `NetFluss-2.8.zip` from the [latest release](https://github.com/rana-gmbh/NetFluss/releases/latest), or install it with [Homebrew](#install). Signed and notarized with Rana GmbH's Apple Developer ID.
-- **Windows:** download the installer from [NetFluss 2.8 for Windows](https://github.com/rana-gmbh/NetFluss/releases/tag/win-v2.8.0) (x64 or Arm). It needs no administrator rights, keeps itself up to date, and is code-signed by Rana GmbH with Microsoft's Azure Artifact Signing. While the publisher builds up a reputation, SmartScreen may still ask you to confirm the first start (**More info → Run anyway**). Building it yourself is described in [windows/README.md](windows/README.md).
+- **Mac:** download `NetFluss-2.9.zip` from the [latest release](https://github.com/rana-gmbh/NetFluss/releases/latest), or install it with [Homebrew](#install). Signed and notarized with Rana GmbH's Apple Developer ID.
+- **Windows:** download the installer from [NetFluss 2.9 for Windows](https://github.com/rana-gmbh/NetFluss/releases/tag/win-v2.9.0) (x64 or Arm). It needs no administrator rights, keeps itself up to date, and is code-signed by Rana GmbH with Microsoft's Azure Artifact Signing. While the publisher builds up a reputation, SmartScreen may still ask you to confirm the first start (**More info → Run anyway**). Building it yourself is described in [windows/README.md](windows/README.md).
 
 Every release is built from this repository by GitHub Actions ([Mac](.github/workflows/release.yml), [Windows](.github/workflows/windows-release.yml)) and signed there, from a release tag only.
 
 **Privacy:** see the privacy policy for [Windows](PRIVACY.md) or [Mac](PRIVACY-macOS.md). NetFluss sends no telemetry. The few online lookups it makes on its own — the daily update check and the public IP and country lookups — are listed there, and each can be switched off in Preferences, and on Windows in the installer too.
+
+## New in 2.9
+
+- **Export and import your settings.** Moving to a new computer, or setting up a second one? Preferences → General → Transfer Settings exports your setup to a single `.netfluss` file that you import on another Mac or a Windows PC, in either direction. Choose what goes in: settings and appearance, DNS presets and rules, VPN profiles with their passwords, and your usage history and speed tests. VPN profiles and passwords only travel in a file you protect with a password, which encrypts the whole file (AES-256-GCM). An import replaces only the sections you check, adds VPN profiles and DNS presets without deleting any, and merges usage history without counting anything twice. The file format is documented in [docs/SETTINGS-PROFILE.md](docs/SETTINGS-PROFILE.md).
+- **Now in French and Spanish.** Both apps, Preferences, the popover and the Windows installer are fully translated, alongside English, German and Simplified and Traditional Chinese.
+- **Fixes:** on the Mac, OpenVPN no longer removes the route to your local network when it disconnects ([#72](https://github.com/rana-gmbh/NetFluss/issues/72)), and the popover closes when you click in another app ([#74](https://github.com/rana-gmbh/NetFluss/issues/74)). On Windows, the taskbar meter steps aside when the task buttons reach it ([#75](https://github.com/rana-gmbh/NetFluss/issues/75)), and Setup asks for administrator approval itself when it installs in Program Files.
+
+<p align="center">
+  <img src="Screenshots/NetFluss%20Export%20Settings.png" width="560" alt="The Export Settings dialog in NetFluss Preferences, with its four sections">
+</p>
 
 ## New in 2.8
 
@@ -327,6 +337,7 @@ OpenVPN and WireGuard now need macOS 14 or later; IKEv2 and system VPNs still wo
 - Clear pane-based Preferences window with sections for General, Adapters, Statistics, Appearance, Top Apps, DNS, Wi-Fi, and Router settings
 - **Language selector** — choose English, German, French, Spanish, Simplified Chinese, Traditional Chinese, or follow the macOS system language
 - **General** — launch at login, refresh interval (0.5 – 5 seconds), display rates in bits or bytes, and automatic update checks once per day (can be switched off)
+- **Transfer Settings** — export your settings, DNS presets and rules, VPN profiles and passwords (password-protected) and your usage history to a `.netfluss` file, and import it on another Mac or a Windows PC
 - **Adapters** — show/hide inactive adapters, show/hide other adapters (VPN, virtual interfaces), adapter grace period, per-adapter visibility toggles, custom names, and drag-to-reorder
 - **Statistics** — toggle historical adapter statistics and app statistics separately
 - **Appearance** — upload/download arrow colours, upload/download number colours, menu bar style, menu bar size, font style, pinned unit, decimal places, IP address display options, and **drag-to-reorder popover sections** with per-section visibility toggles
@@ -366,7 +377,7 @@ OpenVPN and WireGuard now need macOS 14 or later; IKEv2 and system VPNs still wo
 
 ## Install
 
-**Mac:** download `NetFluss-2.8.zip` from the [latest release](https://github.com/rana-gmbh/NetFluss/releases/latest), unzip it, and move `NetFluss.app` to `/Applications`.
+**Mac:** download `NetFluss-2.9.zip` from the [latest release](https://github.com/rana-gmbh/NetFluss/releases/latest), unzip it, and move `NetFluss.app` to `/Applications`.
 
 NetFluss is notarized and signed with a Developer ID certificate, so Gatekeeper should clear it automatically on first launch.
 
@@ -380,7 +391,7 @@ brew install --cask netfluss
 
 Homebrew requires third-party taps to be trusted before it will load them, so the `brew trust` step is needed once. Without it, the install stops with `Error: Refusing to load cask rana-gmbh/netfluss/netfluss from untrusted tap`. Later updates come through `brew upgrade --cask netfluss`.
 
-**Windows:** run `NetFluss-Setup-2.8.0-x64.exe` (or `-arm64`) from [NetFluss 2.8 for Windows](https://github.com/rana-gmbh/NetFluss/releases/tag/win-v2.8.0). A portable zip is there too.
+**Windows:** run `NetFluss-Setup-2.9.0-x64.exe` (or `-arm64`) from [NetFluss 2.9 for Windows](https://github.com/rana-gmbh/NetFluss/releases/tag/win-v2.9.0). A portable zip is there too.
 
 ## Build from source
 
