@@ -3124,4 +3124,7 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Settings exported." xml:space="preserve">
     <value>Réglages exportés.</value>
   </data>
+  <data name="Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps. App statistics come from Windows&apos; own records and still include it." xml:space="preserve">
+    <value>Le trafic vers les appareils de votre réseau local (NAS, serveur domestique, imprimante) est exclu de Top apps. Les statistiques des apps proviennent des relevés de Windows et l'incluent toujours.</value>
+  </data>
 </root>

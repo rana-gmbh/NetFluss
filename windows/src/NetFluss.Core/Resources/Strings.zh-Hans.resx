@@ -3124,4 +3124,7 @@
   <data name="Settings exported." xml:space="preserve">
     <value>设置已导出。</value>
   </data>
+  <data name="Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps. App statistics come from Windows&apos; own records and still include it." xml:space="preserve">
+    <value>发往本地网络设备（NAS、家庭服务器、打印机）的流量将从热门 App 中排除。App 统计来自 Windows 自身的记录，仍包含这些流量。</value>
+  </data>
 </root>

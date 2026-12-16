@@ -129,6 +129,7 @@ public sealed class AppSettings : INotifyPropertyChanged
     private bool _showTopApps;
     private bool _topAppsGraceEnabled;
     private double _topAppsGraceSeconds = 3;
+    private bool _excludeLocalNetworkTraffic;
     private bool _adapterGraceEnabled;
     private double _adapterGraceSeconds = 3;
     private bool _collectStatistics;
@@ -812,6 +813,17 @@ public sealed class AppSettings : INotifyPropertyChanged
     {
         get => _topAppsGraceSeconds;
         set => Set(ref _topAppsGraceSeconds, Math.Clamp(value, 1, 30));
+    }
+
+    /// <summary>
+    /// Leave traffic to devices on the local network out of Top Apps. Off by default. App
+    /// statistics come from Windows' own data-usage records, which cannot tell local
+    /// traffic apart, so unlike on the Mac they are unchanged.
+    /// </summary>
+    public bool ExcludeLocalNetworkTraffic
+    {
+        get => _excludeLocalNetworkTraffic;
+        set => Set(ref _excludeLocalNetworkTraffic, value);
     }
 
     /// <summary>Process names kept out of Top Apps, matched case-insensitively.</summary>

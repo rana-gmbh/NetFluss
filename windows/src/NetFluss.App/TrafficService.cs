@@ -64,6 +64,7 @@ internal sealed class TrafficService : IDisposable
     private int _flowDemand;
     private bool _helperStreaming;
     private bool _localUnavailable;
+    private bool _excludeLocalNetwork;
 
     internal TrafficService(HelperClient helper)
     {
@@ -81,6 +82,27 @@ internal sealed class TrafficService : IDisposable
     internal event EventHandler? AvailabilityChanged;
 
     internal TrafficAvailability Availability { get; private set; } = TrafficAvailability.Idle;
+
+    /// <summary>
+    /// Takes bytes to local addresses out of each process before <see cref="Sampled"/>,
+    /// so Top Apps shows internet traffic only. Flows stay complete for the Network Slice.
+    /// Seeing where bytes went needs per-flow detail, so while this is on every share asks
+    /// the helper for it, not only the Network Slice's.
+    /// </summary>
+    internal bool ExcludeLocalNetwork
+    {
+        get => _excludeLocalNetwork;
+        set
+        {
+            if (_excludeLocalNetwork == value)
+            {
+                return;
+            }
+
+            _excludeLocalNetwork = value;
+            UpdateFlowWish();
+        }
+    }
 
     private readonly Dictionary<string, DateTime> _recentNames = new(StringComparer.OrdinalIgnoreCase);
 
@@ -125,9 +147,9 @@ internal sealed class TrafficService : IDisposable
         if (flows)
         {
             _flowDemand++;
-            _helper.SetWantsFlows(true);
         }
 
+        UpdateFlowWish();
         Reevaluate();
         return new Lease(this, flows);
     }
@@ -138,11 +160,13 @@ internal sealed class TrafficService : IDisposable
         if (flows)
         {
             _flowDemand = Math.Max(0, _flowDemand - 1);
-            _helper.SetWantsFlows(_flowDemand > 0);
         }
 
+        UpdateFlowWish();
         Reevaluate();
     }
+
+    private void UpdateFlowWish() => _helper.SetWantsFlows(_flowDemand > 0 || (_excludeLocalNetwork && _demand > 0));
 
     private void Reevaluate()
     {
@@ -240,7 +264,7 @@ internal sealed class TrafficService : IDisposable
 
         var sample = new TrafficSample(snapshot.Elapsed, processes, snapshot.ByFlow, names);
         Remember(sample);
-        Sampled?.Invoke(this, sample);
+        Sampled?.Invoke(this, WithoutLocalTraffic(sample));
     }
 
     private void OnHelperTraffic(object? sender, TrafficSample sample)
@@ -248,8 +272,24 @@ internal sealed class TrafficService : IDisposable
         if (_helperStreaming)
         {
             Remember(sample);
-            Sampled?.Invoke(this, sample);
+            Sampled?.Invoke(this, WithoutLocalTraffic(sample));
         }
+    }
+
+    /// <summary>
+    /// The sample with local traffic taken out of its processes while the setting is on.
+    /// A helper sample from before it started sending flows has none to go by and passes
+    /// through unchanged, for that one second.
+    /// </summary>
+    private TrafficSample WithoutLocalTraffic(TrafficSample sample)
+    {
+        if (!_excludeLocalNetwork || sample.Flows.Count == 0)
+        {
+            return sample;
+        }
+
+        var flows = sample.Flows.Select(f => (f.Key.ProcessId, f.Key.RemoteAddress, f.Value.Received, f.Value.Sent));
+        return sample with { Processes = LocalNetworkClassifier.Current.WithoutLocalTraffic(sample.Processes, flows) };
     }
 
     private void SetAvailability(TrafficAvailability value)

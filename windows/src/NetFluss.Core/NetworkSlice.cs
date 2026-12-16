@@ -300,34 +300,11 @@ public sealed class NetworkSlice
     private static bool IsLoopback(string? host)
         => host is not null && (host.StartsWith("127.", StringComparison.Ordinal) || host == "::1");
 
-    /// <summary>LAN, link-local, unique-local and multicast — shown with a house, never looked up.</summary>
-    public static bool IsPrivateHost(string host)
-    {
-        if (host.Contains(':', StringComparison.Ordinal))
-        {
-            var lower = host.ToLowerInvariant();
-            return lower.StartsWith("fe80", StringComparison.Ordinal) || lower.StartsWith("fd", StringComparison.Ordinal) ||
-                   lower.StartsWith("fc", StringComparison.Ordinal) || lower.StartsWith("ff", StringComparison.Ordinal);
-        }
-
-        if (host.StartsWith("10.", StringComparison.Ordinal) || host.StartsWith("192.168.", StringComparison.Ordinal) ||
-            host.StartsWith("169.254.", StringComparison.Ordinal))
-        {
-            return true;
-        }
-
-        if (host.StartsWith("172.", StringComparison.Ordinal))
-        {
-            var second = host[4..].Split('.')[0];
-            if (int.TryParse(second, NumberStyles.None, CultureInfo.InvariantCulture, out var value) && value is >= 16 and <= 31)
-            {
-                return true;
-            }
-        }
-
-        return host.StartsWith("224.", StringComparison.Ordinal) || host.StartsWith("239.", StringComparison.Ordinal) ||
-               host.EndsWith(".255", StringComparison.Ordinal);
-    }
+    /// <summary>
+    /// On the local network — shown with a house, never looked up. The same classifier the
+    /// "Exclude local network traffic" setting uses, so the two never disagree.
+    /// </summary>
+    public static bool IsPrivateHost(string host) => LocalNetworkClassifier.Current.IsLocal(host);
 
     /// <summary>"ber01s21-in-f14.1e100.net" → "1e100.net"; ".local" names are kept whole.</summary>
     public static string SimplifiedDomain(string hostname)

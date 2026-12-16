@@ -46,6 +46,7 @@ struct ProfileSettingKey: Sendable {
         .init("showTopApps", .bool),
         .init("topAppsGracePeriodEnabled", .bool),
         .init("topAppsGracePeriodSeconds", .double(1...30)),
+        .init("excludeLocalNetworkTraffic", .bool),
         .init("hiddenApps", .stringArray),
         .init("downloadColor", .string(colors)),
         .init("downloadColorHex", .hexColor),

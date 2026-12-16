@@ -31,6 +31,7 @@ public partial class NetFlussApplication : Application
     private NetworkMonitorService? _monitor;
     private HelperClient? _helper;
     private TrafficService? _traffic;
+    private LocalSubnetWatcher? _localSubnets;
     private WifiService? _wifi;
     private DnsSwitcher? _dns;
     private LinkHealthService? _link;
@@ -134,6 +135,7 @@ public partial class NetFlussApplication : Application
         _monitor = new NetworkMonitorService(TimeSpan.FromSeconds(_store.Settings.RefreshIntervalSeconds));
         _helper = new HelperClient(Dispatcher);
         _traffic = new TrafficService(_helper);
+        _localSubnets = new LocalSubnetWatcher();
         _wifi = new WifiService(_store);
         _privileged = new PrivilegedActions(_helper);
         _dns = new DnsSwitcher(_store, _monitor, _privileged);
@@ -813,6 +815,10 @@ public partial class NetFlussApplication : Application
         _monitor.WatchLink = settings.LinkIndicator || settings.DnsAutoSwitchEnabled;
         _monitor.MeterShowsCountry = settings.ShowCountryFlag;
         _monitor.AllowIpLookups = settings.AllowIpLookups;
+        if (_traffic is not null)
+        {
+            _traffic.ExcludeLocalNetwork = settings.ExcludeLocalNetworkTraffic;
+        }
 
         // Switching IPv4/IPv6 must show the other address now, not after the five-minute
         // cache runs out — on macOS the setting change triggers the same refetch.
@@ -1280,6 +1286,7 @@ public partial class NetFlussApplication : Application
         _tray?.Dispose();
         _link?.Dispose();
         _traffic?.Dispose();
+        _localSubnets?.Dispose();
         _statistics?.Dispose();
         _routers?.Dispose();
         _vpn?.Dispose();

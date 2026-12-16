@@ -62,6 +62,7 @@ public static class ProfileSettings
         Bool("showTopApps", s => s.ShowTopApps, (s, v) => s.ShowTopApps = v),
         Bool("topAppsGracePeriodEnabled", s => s.TopAppsGraceEnabled, (s, v) => s.TopAppsGraceEnabled = v),
         Number("topAppsGracePeriodSeconds", 1, 30, s => s.TopAppsGraceSeconds, (s, v) => s.TopAppsGraceSeconds = v),
+        Bool("excludeLocalNetworkTraffic", s => s.ExcludeLocalNetworkTraffic, (s, v) => s.ExcludeLocalNetworkTraffic = v),
         List("hiddenApps", s => s.HiddenApps, (s, v) => s.HiddenApps = v, nameof(AppSettings.HiddenApps)),
         Color("downloadColor", s => s.DownloadAccent, (s, v) => s.DownloadAccent = v),
         Hex("downloadColorHex", s => s.DownloadCustomHex, (s, v) => s.DownloadCustomHex = v),

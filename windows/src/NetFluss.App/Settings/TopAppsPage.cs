@@ -42,6 +42,11 @@ internal static class TopAppsPage
             Kit.L("An app stays listed for a few seconds after it goes quiet, so the list does not reshuffle between bursts."),
             Kit.Row(Kit.Text(Kit.L("Visible for"), 13, "SecondaryTextBrush"), new Border { Width = 8 }, grace, Kit.Switch(settings, nameof(AppSettings.TopAppsGraceEnabled)))));
 
+        page.Children.Add(Kit.Card(
+            Kit.L("Exclude local network traffic"),
+            Kit.L("Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps. App statistics come from Windows' own records and still include it."),
+            Kit.Switch(settings, nameof(AppSettings.ExcludeLocalNetworkTraffic))));
+
         page.Children.Add(Kit.Header(Kit.L("Hide Apps")));
 
         var hiddenList = new StackPanel();

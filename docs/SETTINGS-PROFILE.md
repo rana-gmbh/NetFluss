@@ -87,6 +87,7 @@ value doesn't fit (wrong type, out of range, unknown enum value).
 | `showTopApps` | bool | `ShowTopApps` | |
 | `topAppsGracePeriodEnabled` | bool | `TopAppsGraceEnabled` | |
 | `topAppsGracePeriodSeconds` | number | `TopAppsGraceSeconds` | |
+| `excludeLocalNetworkTraffic` | bool | `ExcludeLocalNetworkTraffic` | On Windows it applies to Top Apps only |
 | `hiddenApps` | [string] | `HiddenApps` | |
 | `downloadColor` / `downloadColorHex` | string / `RRGGBB` | `DownloadAccent` / `DownloadCustomHex` | |
 | `uploadColor` / `uploadColorHex` | string / `RRGGBB` | `UploadAccent` / `UploadCustomHex` | |

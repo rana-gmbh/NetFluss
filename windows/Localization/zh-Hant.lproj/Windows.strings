@@ -302,3 +302,4 @@
 "%@ needs encrypted DNS, which this build of NetFluss can't set up." = "%@ 需要加密 DNS，但此電腦不支援。";
 "NetFluss settings" = "NetFluss 設定";
 "Settings exported." = "設定已匯出。";
+"Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps. App statistics come from Windows' own records and still include it." = "傳送至區域網路裝置（NAS、家庭伺服器、印表機）的流量將從熱門 App 中排除。App 統計來自 Windows 本身的記錄，仍包含這些流量。";

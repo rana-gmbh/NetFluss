@@ -3124,4 +3124,7 @@ No network traffic is sent — only local counters from your machine are recorde
   <data name="Settings exported." xml:space="preserve">
     <value>Settings exported.</value>
   </data>
+  <data name="Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps. App statistics come from Windows&apos; own records and still include it." xml:space="preserve">
+    <value>Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps. App statistics come from Windows' own records and still include it.</value>
+  </data>
 </root>

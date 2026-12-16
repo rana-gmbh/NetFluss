@@ -302,3 +302,4 @@
 "%@ needs encrypted DNS, which this build of NetFluss can't set up." = "%@ nécessite un DNS chiffré, qui n'est pas disponible sur ce PC.";
 "NetFluss settings" = "Réglages NetFluss";
 "Settings exported." = "Réglages exportés.";
+"Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps. App statistics come from Windows' own records and still include it." = "Le trafic vers les appareils de votre réseau local (NAS, serveur domestique, imprimante) est exclu de Top apps. Les statistiques des apps proviennent des relevés de Windows et l'incluent toujours.";
