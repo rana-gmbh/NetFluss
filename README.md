@@ -417,6 +417,7 @@ Or open `Package.swift` in Xcode and run the executable scheme.
 Thanks to everyone who has improved NetFluss with their code:
 
 - [ninelives233](https://github.com/ninelives233): NetFluss no longer falls back to a CPU-heavy `nettop` when macOS reports harmless network-statistics errors ([#66](https://github.com/rana-gmbh/NetFluss/pull/66), in 2.8).
+- [nisamd](https://github.com/nisamd): an option to exclude traffic to devices on your local network, such as a NAS or a home server, from Top Apps and app statistics ([#76](https://github.com/rana-gmbh/NetFluss/pull/76)).
 
 ## Buy me a coffee
 
