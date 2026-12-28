@@ -278,6 +278,151 @@ final class WindowSnapshotTests: XCTestCase {
         }
     }
 
+    // MARK: - Statistics
+
+    func testStatistics() throws {
+        let on: [String: Any] = ["collectStatistics": true, "collectAppStatistics": true]
+        let nodes = on.merging(["collectProxyNodeStatistics": true]) { $1 }
+        try renderStatistics("statistics-24h", settings: on)
+        try renderStatistics("statistics-1h-few", settings: on, range: .lastHour, appearances: [.aqua]) { archive in
+            archive.keep(adapters: ["en0", "utun3"], apps: ["Zoom", "Safari", "Slack", "Figma"])
+        }
+        try renderStatistics("statistics-1y-nodes", settings: nodes, range: .lastYear) { $0.addNodes(); $0.addManyApps() }
+        try renderStatistics("statistics-1y-nodes-narrow", settings: nodes, range: .lastYear, width: 860, appearances: [.darkAqua]) { $0.addNodes(); $0.addManyApps() }
+        try renderStatistics("statistics-30d-low-screen", settings: on, range: .last30Days, screenHeight: 560, appearances: [.aqua])
+        try renderStatistics("statistics-30d-chosen-height", settings: on, range: .last30Days, chosenHeight: 860, width: 1200, appearances: [.darkAqua]) { $0.addManyApps() }
+        try renderStatistics("statistics-7d-no-apps", settings: ["collectStatistics": true], range: .last7Days, appearances: [.aqua]) { $0.keep(apps: []) }
+        try renderStatistics("statistics-off", settings: [:], appearances: [.aqua]) { $0 = .empty }
+        try renderStatistics("statistics-quiet-colours", settings: on.merging([MainWindowStyle.defaultsKey: "quiet"]) { $1 })
+        for language in ["de", "fr", "es", "zh-Hans", "zh-Hant"] {
+            try renderStatistics("statistics-\(language)", settings: nodes.merging(["appLanguage": language]) { $1 }, appearances: [.aqua]) { $0.addNodes(); $0.addManyApps() }
+        }
+    }
+
+    private func renderStatistics(
+        _ name: String,
+        settings: [String: Any],
+        range: StatisticsRange = .last24Hours,
+        screenHeight: CGFloat = 1000,
+        chosenHeight: CGFloat? = nil,
+        width: CGFloat = 960,
+        appearances: [NSAppearance.Name] = [.darkAqua, .aqua],
+        change: (inout StatisticsArchive) -> Void = { _ in }
+    ) throws {
+        apply(settings)
+        let manager = try statistics(change)
+        let height = StatisticsWindowHeight()
+        height.limit = screenHeight
+        height.isChosen = chosenHeight != nil
+        var fitted: CGFloat = 0
+        height.fit = { fitted = $0 }
+        let view = StatisticsView(height: height, range: range).environmentObject(manager)
+        // The first picture is only taken for the height the content asks for.
+        let size = { CGSize(width: width, height: chosenHeight ?? (fitted > 0 ? min(fitted, screenHeight) : 640)) }
+        for appearance in [appearances[0], appearances[0]] + appearances {
+            try render(view, name: "\(name)-\(appearance == .aqua ? "light" : "dark")", appearance: appearance, size: size())
+        }
+        XCTAssertGreaterThan(fitted, 0, name)
+    }
+
+    /// The window follows the data until somebody sets its height.
+    func testStatisticsWindowFollowsItsContent() throws {
+        apply(["collectStatistics": true, "collectAppStatistics": true])
+        var archive = StatisticsDemoData.makeArchive(now: Date())
+        archive.adapterMinute = archive.adapterMinute.mapValues { $0.filter { $0.key == "en0" } }
+        archive.appMinute = archive.appMinute.mapValues { $0.filter { $0.key == "Safari" } }
+        let manager = try statistics { $0 = archive }
+        let controller = StatisticsWindowController()
+        let window = controller.makeWindow(manager: manager)
+        window.setFrameOrigin(NSPoint(x: -9000, y: 200))
+        NSApplication.shared.setActivationPolicy(.accessory)
+        window.orderFrontRegardless()
+        defer { window.close() }
+        func wait() { RunLoop.main.run(until: Date().addingTimeInterval(0.7)) }
+        wait()
+        let day = window.frame
+        XCTAssertGreaterThan(day.height, 560)
+        XCTAssertLessThan(day.height, 720)
+
+        window.click(x: window.frame.width - 415, y: 26)   // 1H
+        wait()
+        XCTAssertLessThan(window.frame.height, day.height - 80, "one app needs less room than ten")
+        XCTAssertEqual(window.frame.maxY, day.maxY, accuracy: 1, "the top edge stays")
+
+        window.setContentSize(NSSize(width: 960, height: 800))
+        wait()
+        manager.loadReport(for: .last24Hours)
+        wait()
+        XCTAssertEqual(window.frame.height, 800, accuracy: 1, "a chosen height stays")
+    }
+
+    /// The numbers of one bar, as they show while the pointer rests on it.
+    func testStatisticsChartUnderThePointer() throws {
+        apply([:])
+        let hour = try XCTUnwrap(Calendar.current.dateInterval(of: .hour, for: Date())?.start)
+        let points = (0..<24).map { (index: Int) -> StatisticsTimelinePoint in
+            let amount: UInt64 = index == 9 ? 0 : UInt64(index) * 1_000_000
+            return StatisticsTimelinePoint(
+                id: "\(index)", date: hour.addingTimeInterval(Double(index - 23) * 3600),
+                downloadBytes: amount * 31, uploadBytes: amount * 9, isRecorded: index != 9
+            )
+        }
+        func chart(_ hovered: Int?) -> some View {
+            StatisticsChart(
+                title: "Last 24 Hours · Hourly Traffic", points: points, dates: StatisticsDates(granularity: .hour),
+                downloadColor: .teal, uploadColor: .orange, hovered: hovered
+            )
+            .padding(20)
+            .background(Palette.background)
+        }
+        try render(chart(17), name: "statistics-chart-hovered", appearance: .aqua, size: CGSize(width: 700, height: 260))
+        try render(chart(9), name: "statistics-chart-hovered-gap", appearance: .darkAqua, size: CGSize(width: 700, height: 260))
+    }
+
+    /// Sorting and a custom range, as a user does it.
+    func testStatisticsControls() throws {
+        apply(["collectStatistics": true, "collectAppStatistics": true])
+        let manager = try statistics { _ in }
+        let controller = StatisticsWindowController()
+        let window = controller.makeWindow(manager: manager)
+        window.setFrameOrigin(NSPoint(x: -9000, y: 200))
+        NSApplication.shared.setActivationPolicy(.accessory)
+        window.orderFrontRegardless()
+        defer { window.close() }
+        func wait() { RunLoop.main.run(until: Date().addingTimeInterval(0.7)) }
+        wait()
+        let content = try XCTUnwrap(window.contentView)
+
+        window.click(x: 850, y: 326)   // Apps: Up
+        wait()
+        try save(content, name: "statistics-window-sorted")
+
+        XCTAssertEqual(manager.report?.range, .last24Hours)
+        window.click(x: window.frame.width - 130, y: 26)   // Custom date range
+        wait()
+        let popover = try XCTUnwrap(NSApp.windows.first { $0.isVisible && $0 !== window && $0.className.contains("Popover") })
+        try save(try XCTUnwrap(popover.contentView), name: "statistics-window-custom-range")
+        let enter = try XCTUnwrap(NSEvent.keyEvent(
+            with: .keyDown, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+            windowNumber: popover.windowNumber, context: nil, characters: "\r", charactersIgnoringModifiers: "\r", isARepeat: false, keyCode: 36
+        ))
+        XCTAssertTrue(popover.performKeyEquivalent(with: enter))
+        wait()
+        XCTAssertEqual(manager.report?.timeline.count, 8, "from a week ago until today")
+        try save(content, name: "statistics-window-custom-range-applied")
+    }
+
+    private func statistics(_ change: (inout StatisticsArchive) -> Void) throws -> StatisticsManager {
+        var archive = StatisticsDemoData.makeArchive(now: Date())
+        change(&archive)
+        let url = temporary.appendingPathComponent("\(UUID().uuidString)/statistics.json")
+        try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        try encoder.encode(archive).write(to: url)
+        return StatisticsManager(monitor: NetworkMonitor(), archiveURL: url)
+    }
+
     // MARK: - Rendering
 
     private func apply(_ settings: [String: Any]) {
@@ -303,7 +448,13 @@ final class WindowSnapshotTests: XCTestCase {
             hosting.layoutSubtreeIfNeeded()
             RunLoop.main.run(until: Date().addingTimeInterval(0.15))
         }
-        let bounds = hosting.bounds
+        try save(hosting, name: name)
+        window.contentView = nil
+        window.close()
+    }
+
+    private func save(_ view: NSView, name: String) throws {
+        let bounds = view.bounds
         XCTAssertGreaterThan(bounds.height, 100, name)
         let bitmap = try XCTUnwrap(NSBitmapImageRep(
             bitmapDataPlanes: nil, pixelsWide: Int(bounds.width * 2), pixelsHigh: Int(bounds.height * 2),
@@ -311,12 +462,10 @@ final class WindowSnapshotTests: XCTestCase {
             colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0
         ))
         bitmap.size = bounds.size
-        hosting.cacheDisplay(in: bounds, to: bitmap)
+        view.cacheDisplay(in: bounds, to: bitmap)
         let png = try XCTUnwrap(bitmap.representation(using: .png, properties: [:]))
         try png.write(to: folder.appendingPathComponent("\(name).png"))
         print("snapshot \(name): \(Int(bounds.width)) × \(Int(bounds.height))")
-        window.contentView = nil
-        window.close()
     }
 }
 
@@ -467,6 +616,50 @@ private struct SampleData {
                 RateTotals(rxRateBps: max(0.1, down) * 1_400_000, txRateBps: max(0.05, up) * 1_000_000),
                 at: now.addingTimeInterval(t - 60)
             )
+        }
+    }
+}
+
+private extension StatisticsArchive {
+    typealias Buckets = [String: [String: StatisticsTrafficAmounts]]
+
+    mutating func keep(adapters: [String]? = nil, apps: [String]? = nil) {
+        func only(_ names: [String]?, _ buckets: inout Buckets) {
+            guard let names else { return }
+            buckets = buckets.mapValues { $0.filter { names.contains($0.key) } }
+        }
+        for path in [\StatisticsArchive.adapterMinute, \.adapterHourly, \.adapterDaily] { only(adapters, &self[keyPath: path]) }
+        for path in [\StatisticsArchive.appMinute, \.appHourly, \.appDaily] { only(apps, &self[keyPath: path]) }
+    }
+
+    mutating func addNodes() {
+        let shares = [
+            "Frankfurt 1": 0.4, "Amsterdam 2": 0.24, "Paris 1": 0.15, "New York 3": 0.08, "Tokyo 1": 0.03,
+            ClashNodeAccumulator.unattributedKey: 0.02
+        ]
+        func nodes(_ adapters: Buckets) -> Buckets {
+            adapters.mapValues { bucket in
+                let sum = bucket.values.reduce(into: StatisticsTrafficAmounts()) { $0.merge($1) }
+                return shares.mapValues { share in
+                    StatisticsTrafficAmounts(
+                        downloadBytes: UInt64(Double(sum.downloadBytes) * share), uploadBytes: UInt64(Double(sum.uploadBytes) * share)
+                    )
+                }
+            }
+        }
+        nodeMinute = nodes(adapterMinute)
+        nodeHourly = nodes(adapterHourly)
+        nodeDaily = nodes(adapterDaily)
+    }
+
+    /// As many as a year really holds, among them one with a long name.
+    mutating func addManyApps() {
+        for path in [\StatisticsArchive.appHourly, \.appDaily] {
+            guard let day = self[keyPath: path].keys.max() else { continue }
+            self[keyPath: path][day]?["A helper process with a rather long name"] = .init(downloadBytes: 48_000_000_000, uploadBytes: 900_000_000)
+            for number in 1...4000 {
+                self[keyPath: path][day]?["process \(number)"] = .init(downloadBytes: UInt64(number) * 900, uploadBytes: 40_000)
+            }
         }
     }
 }

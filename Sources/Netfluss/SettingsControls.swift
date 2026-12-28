@@ -288,6 +288,18 @@ struct SettingsChoice<Value: Hashable>: View {
     }
 
     private var segments: some View {
+        SettingsSegments(name: title, selection: $selection, options: options)
+    }
+}
+
+/// Side by side, the selected one raised.
+struct SettingsSegments<Value: Hashable>: View {
+    let name: String
+    @Binding var selection: Value
+    /// The titles are shown as they are; look them up before.
+    let options: [(value: Value, title: String)]
+
+    var body: some View {
         HStack(spacing: 2) {
             ForEach(options, id: \.value) { option in
                 let isSelected = option.value == selection
@@ -315,7 +327,7 @@ struct SettingsChoice<Value: Hashable>: View {
         .background(Palette.segments, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
         .fixedSize()
         .accessibilityElement(children: .contain)
-        .accessibilityLabel(L10n.text(title))
+        .accessibilityLabel(L10n.text(name))
     }
 }
 

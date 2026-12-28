@@ -347,9 +347,6 @@
   <data name="Apply" xml:space="preserve">
     <value>Apply</value>
   </data>
-  <data name="Change" xml:space="preserve">
-    <value>Change</value>
-  </data>
   <data name="Done" xml:space="preserve">
     <value>Done</value>
   </data>
@@ -617,9 +614,6 @@
   <data name="Previewing generated sample statistics for the last year. Live collection continues with your current preferences." xml:space="preserve">
     <value>Previewing generated sample statistics for the last year. Live collection continues with your current preferences.</value>
   </data>
-  <data name="Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every {0}." xml:space="preserve">
-    <value>Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every {0}.</value>
-  </data>
   <data name="Adapter statistics are being collected. App statistics are currently disabled." xml:space="preserve">
     <value>Adapter statistics are being collected. App statistics are currently disabled.</value>
   </data>
@@ -637,9 +631,6 @@
   </data>
   <data name="Last adapter update {0}" xml:space="preserve">
     <value>Last adapter update {0}</value>
-  </data>
-  <data name="Last app update {0}" xml:space="preserve">
-    <value>Last app update {0}</value>
   </data>
   <data name="Peak" xml:space="preserve">
     <value>Peak</value>
@@ -2430,6 +2421,42 @@ No network traffic is sent — only local counters from your machine are recorde
   </data>
   <data name="Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
     <value>Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane.</value>
+  </data>
+  <data name="Down" xml:space="preserve">
+    <value>Down</value>
+  </data>
+  <data name="Up" xml:space="preserve">
+    <value>Up</value>
+  </data>
+  <data name="Sort by {0}" xml:space="preserve">
+    <value>Sort by {0}</value>
+  </data>
+  <data name="at {0}" xml:space="preserve">
+    <value>at {0}</value>
+  </data>
+  <data name="on {0}" xml:space="preserve">
+    <value>on {0}</value>
+  </data>
+  <data name="in {0}" xml:space="preserve">
+    <value>in {0}</value>
+  </data>
+  <data name="Last app update {0}, sampled every {1}" xml:space="preserve">
+    <value>Last app update {0}, sampled every {1}</value>
+  </data>
+  <data name="{0} more" xml:space="preserve">
+    <value>{0} more</value>
+  </data>
+  <data name="Average {0} per minute" xml:space="preserve">
+    <value>Average {0} per minute</value>
+  </data>
+  <data name="Average {0} per hour" xml:space="preserve">
+    <value>Average {0} per hour</value>
+  </data>
+  <data name="Average {0} per day" xml:space="preserve">
+    <value>Average {0} per day</value>
+  </data>
+  <data name="Average {0} per month" xml:space="preserve">
+    <value>Average {0} per month</value>
   </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>'{0}' already exists.</value>

@@ -110,7 +110,7 @@ struct PreferencesHeader: View {
 
     /// The height of the title bar of a window with a toolbar.
     static let height: CGFloat = 52
-    private static let windowButtonsWidth: CGFloat = 82
+    static let windowButtonsWidth: CGFloat = 82
 
     var body: some View {
         ViewThatFits(in: .horizontal) {

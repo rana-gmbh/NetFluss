@@ -347,9 +347,6 @@
   <data name="Apply" xml:space="preserve">
     <value>套用</value>
   </data>
-  <data name="Change" xml:space="preserve">
-    <value>更改</value>
-  </data>
   <data name="Done" xml:space="preserve">
     <value>完成</value>
   </data>
@@ -617,9 +614,6 @@
   <data name="Previewing generated sample statistics for the last year. Live collection continues with your current preferences." xml:space="preserve">
     <value>正在預覽過去一年的產生範例統計資料。即時收集會繼續使用目前偏好設定。</value>
   </data>
-  <data name="Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every {0}." xml:space="preserve">
-    <value>NetFluss 執行時會持續收集介面卡統計資料。App 統計資料每 {0} 取樣一次。</value>
-  </data>
   <data name="Adapter statistics are being collected. App statistics are currently disabled." xml:space="preserve">
     <value>正在收集介面卡統計資料。App 統計目前已停用。</value>
   </data>
@@ -637,9 +631,6 @@
   </data>
   <data name="Last adapter update {0}" xml:space="preserve">
     <value>上次介面卡更新 {0}</value>
-  </data>
-  <data name="Last app update {0}" xml:space="preserve">
-    <value>上次 App 更新 {0}</value>
   </data>
   <data name="Peak" xml:space="preserve">
     <value>峰值</value>
@@ -2430,6 +2421,42 @@
   </data>
   <data name="Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
     <value>拖動以重新排序。「圖磚」會並排放置小區段，因此某個區段可能上移以填滿一列。每個檢視保留自己的順序。在此切換的區段也會在其所屬面板中切換。</value>
+  </data>
+  <data name="Down" xml:space="preserve">
+    <value>下載</value>
+  </data>
+  <data name="Up" xml:space="preserve">
+    <value>上傳</value>
+  </data>
+  <data name="Sort by {0}" xml:space="preserve">
+    <value>依{0}排序</value>
+  </data>
+  <data name="at {0}" xml:space="preserve">
+    <value>於 {0}</value>
+  </data>
+  <data name="on {0}" xml:space="preserve">
+    <value>於 {0}</value>
+  </data>
+  <data name="in {0}" xml:space="preserve">
+    <value>於 {0}</value>
+  </data>
+  <data name="Last app update {0}, sampled every {1}" xml:space="preserve">
+    <value>App 上次更新 {0}，每 {1} 取樣一次</value>
+  </data>
+  <data name="{0} more" xml:space="preserve">
+    <value>另外 {0} 個</value>
+  </data>
+  <data name="Average {0} per minute" xml:space="preserve">
+    <value>平均每分鐘 {0}</value>
+  </data>
+  <data name="Average {0} per hour" xml:space="preserve">
+    <value>平均每小時 {0}</value>
+  </data>
+  <data name="Average {0} per day" xml:space="preserve">
+    <value>平均每天 {0}</value>
+  </data>
+  <data name="Average {0} per month" xml:space="preserve">
+    <value>平均每月 {0}</value>
   </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>「{0}」已存在。</value>

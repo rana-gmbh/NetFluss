@@ -347,9 +347,6 @@
   <data name="Apply" xml:space="preserve">
     <value>Appliquer</value>
   </data>
-  <data name="Change" xml:space="preserve">
-    <value>Modifier</value>
-  </data>
   <data name="Done" xml:space="preserve">
     <value>Terminé</value>
   </data>
@@ -617,9 +614,6 @@
   <data name="Previewing generated sample statistics for the last year. Live collection continues with your current preferences." xml:space="preserve">
     <value>Aperçu de statistiques d'exemple générées pour l'année écoulée. La collecte en direct continue selon vos préférences actuelles.</value>
   </data>
-  <data name="Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every {0}." xml:space="preserve">
-    <value>Les statistiques des adaptateurs sont collectées en continu tant que NetFluss est ouvert. Intervalle d'échantillonnage des statistiques des apps : {0}.</value>
-  </data>
   <data name="Adapter statistics are being collected. App statistics are currently disabled." xml:space="preserve">
     <value>Les statistiques des adaptateurs sont collectées. Les statistiques des apps sont actuellement désactivées.</value>
   </data>
@@ -637,9 +631,6 @@
   </data>
   <data name="Last adapter update {0}" xml:space="preserve">
     <value>Dernière mise à jour des adaptateurs : {0}</value>
-  </data>
-  <data name="Last app update {0}" xml:space="preserve">
-    <value>Dernière mise à jour des apps : {0}</value>
   </data>
   <data name="Peak" xml:space="preserve">
     <value>Pic</value>
@@ -2430,6 +2421,42 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   </data>
   <data name="Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
     <value>Faites glisser pour réordonner. « Tuiles » place les petites sections côte à côte ; l'une d'elles peut donc remonter pour compléter une ligne. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.</value>
+  </data>
+  <data name="Down" xml:space="preserve">
+    <value>Reçu</value>
+  </data>
+  <data name="Up" xml:space="preserve">
+    <value>Envoyé</value>
+  </data>
+  <data name="Sort by {0}" xml:space="preserve">
+    <value>Trier par {0}</value>
+  </data>
+  <data name="at {0}" xml:space="preserve">
+    <value>à {0}</value>
+  </data>
+  <data name="on {0}" xml:space="preserve">
+    <value>le {0}</value>
+  </data>
+  <data name="in {0}" xml:space="preserve">
+    <value>en {0}</value>
+  </data>
+  <data name="Last app update {0}, sampled every {1}" xml:space="preserve">
+    <value>Dernière mise à jour des apps {0}, échantillon toutes les {1}</value>
+  </data>
+  <data name="{0} more" xml:space="preserve">
+    <value>{0} de plus</value>
+  </data>
+  <data name="Average {0} per minute" xml:space="preserve">
+    <value>Moyenne {0} par minute</value>
+  </data>
+  <data name="Average {0} per hour" xml:space="preserve">
+    <value>Moyenne {0} par heure</value>
+  </data>
+  <data name="Average {0} per day" xml:space="preserve">
+    <value>Moyenne {0} par jour</value>
+  </data>
+  <data name="Average {0} per month" xml:space="preserve">
+    <value>Moyenne {0} par mois</value>
   </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>« {0} » existe déjà.</value>

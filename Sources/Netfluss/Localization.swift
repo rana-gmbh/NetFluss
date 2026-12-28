@@ -57,6 +57,15 @@ enum AppLanguage: String, CaseIterable, Identifiable {
         }
     }
 
+    /// This language with the region, clock and calendar of the system, so that a
+    /// 24-hour clock stays one when the app speaks English.
+    var regionalLocale: Locale {
+        guard self != .system else { return .autoupdatingCurrent }
+        var components = Locale.Components(locale: .current)
+        components.languageComponents = Locale.Language.Components(identifier: rawValue)
+        return Locale(components: components)
+    }
+
     var bundle: Bundle {
         AppLanguage.bundle(for: self)
     }

@@ -268,6 +268,15 @@ enum ByteText {
     static func string(_ bytes: UInt64) -> String {
         formatter.string(fromByteCount: Int64(clamping: bytes))
     }
+
+    /// Three digits at most, for columns of numbers: 563 GB, 43.8 GB, 1.66 GB.
+    static func short(_ bytes: UInt64) -> String {
+        guard bytes > 0 else { return "0" }
+        var unit: UInt64 = 1
+        while bytes / unit >= 1000 { unit *= 10 }
+        let (sum, overflow) = bytes.addingReportingOverflow(unit / 2)
+        return string(overflow ? bytes : sum / unit * unit)
+    }
 }
 
 /// One router's WAN traffic, whichever make it is.

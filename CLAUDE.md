@@ -95,6 +95,7 @@ Netfluss is a pure-SwiftPM macOS menu bar app. Its only third-party dependency i
 | `MenuBarView.swift` | The Classic view: one 340 pt column (header totals, adapter cards in a ScrollView capped at 6, IP section, DNS switcher, Top Apps) |
 | `RateHistory.swift` | The last 60 s of total rates for the graph, filled while no window is open |
 | `PreferencesView.swift` | Settings window: tabs in the title bar plus search; one `Preferences…Pane.swift` per tab. The `NSWindow` is made by `PreferencesWindowController` |
+| `StatisticsView.swift`, `StatisticsChart.swift`, `StatisticsTable.swift` | The statistics window: sums and chart on top, adapters and proxy nodes beside the apps below. `StatisticsLayout` says how many lines each list gets; `StatisticsWindowController` makes the window as high as its content until the user sets a height |
 | `SettingsControls.swift` | The rows, switches, segments, colour menus and reorder list all panes are built from. A new setting also needs an entry in `PreferencesSearch.swift` (a test checks) |
 | `Models.swift` | Value types: `AdapterStatus`, `RateTotals`, `AppTraffic`, `InterfaceSample`, `DNSPreset` |
 | `Themes.swift` | `AppTheme` struct + Dracula/Nord/Solarized presets; `Palette` (colours of Instrument, Quiet, Tiles and the settings window, light and dark); `Color(hex:)` extension |
@@ -139,7 +140,7 @@ Both are read in `MenuBarView.filteredAdapters()`, `NetworkMonitor.listedAdapter
 
 ### Pictures of the windows
 
-`NETFLUSS_SNAPSHOTS=<folder> swift test --filter WindowSnapshotTests` renders the main window and every settings pane with sample data, light and dark.
+`NETFLUSS_SNAPSHOTS=<folder> swift test --filter WindowSnapshotTests` renders the main window, every settings pane and the statistics window with sample data, light and dark.
 
 ## Releasing
 

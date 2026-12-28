@@ -78,6 +78,7 @@ final class StatisticsManager: ObservableObject {
     private var currentRange: StatisticsRange = .last24Hours
     private var currentCustomStart: Date?
     private var currentCustomEnd: Date?
+    private var reportToken = 0
 
     /// `archiveURL` is for tests, which must not open the user's statistics.
     init(monitor: NetworkMonitor, archiveURL: URL? = nil) {
@@ -158,6 +159,8 @@ final class StatisticsManager: ObservableObject {
         currentCustomStart = nil
         currentCustomEnd = nil
         isLoading = true
+        reportToken &+= 1
+        let token = reportToken
 
         let customAdapterNames = Self.loadAdapterNames()
         let hiddenApps = Set(UserDefaults.standard.stringArray(forKey: "hiddenApps") ?? [])
@@ -173,6 +176,8 @@ final class StatisticsManager: ObservableObject {
                 excludeTunnels: excludeTunnels
             )
             await MainActor.run {
+                // Another range may have been chosen meanwhile.
+                guard token == self.reportToken else { return }
                 self.report = report
                 self.isLoading = false
             }
@@ -183,6 +188,8 @@ final class StatisticsManager: ObservableObject {
         currentCustomStart = customStart
         currentCustomEnd = customEnd
         isLoading = true
+        reportToken &+= 1
+        let token = reportToken
 
         let customAdapterNames = Self.loadAdapterNames()
         let hiddenApps = Set(UserDefaults.standard.stringArray(forKey: "hiddenApps") ?? [])
@@ -199,6 +206,8 @@ final class StatisticsManager: ObservableObject {
                 excludeTunnels: excludeTunnels
             )
             await MainActor.run {
+                // Another range may have been chosen meanwhile.
+                guard token == self.reportToken else { return }
                 self.report = report
                 self.isLoading = false
             }
