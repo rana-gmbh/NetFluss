@@ -94,6 +94,22 @@ func uploadAccentColor(for theme: AppTheme) -> Color {
     )
 }
 
+/// For the statistics and the Network Slice: white and black are choices for the
+/// menu bar and would vanish in a window.
+func legibleDownloadColor() -> Color {
+    legible(downloadAccentColor(for: .current), fallback: AppTheme.current.downloadColor)
+}
+
+func legibleUploadColor() -> Color {
+    legible(uploadAccentColor(for: .current), fallback: AppTheme.current.uploadColor)
+}
+
+private func legible(_ color: Color, fallback: Color) -> Color {
+    guard let rgb = NSColor(color).usingColorSpace(.deviceRGB) else { return fallback }
+    let luminance = 0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent
+    return luminance > 0.92 || luminance < 0.10 ? fallback : color
+}
+
 private func accentNSColor(named name: String) -> NSColor? {
     switch name {
     case "green":  return .systemGreen

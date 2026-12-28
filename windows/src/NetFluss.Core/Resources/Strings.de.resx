@@ -518,9 +518,6 @@
   <data name="Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller." xml:space="preserve">
     <value>Fragt dein UniFi-Gateway über dessen lokale API (HTTPS) ab. Erfordert ein lokales Admin-Konto auf dem UniFi-Controller.</value>
   </data>
-  <data name="Recent results saved on this Mac. Add notes to remember the exact place." xml:space="preserve">
-    <value>Aktuelle Ergebnisse, die auf diesem Mac gespeichert sind. Füge Notizen hinzu, um den genauen Ort festzuhalten.</value>
-  </data>
   <data name="Release Notes ↗" xml:space="preserve">
     <value>Versionshinweise ↗</value>
   </data>
@@ -701,17 +698,11 @@
   <data name="Started" xml:space="preserve">
     <value>Gestartet</value>
   </data>
-  <data name="Started {0}" xml:space="preserve">
-    <value>Gestartet {0}</value>
-  </data>
   <data name="Not started" xml:space="preserve">
     <value>Nicht gestartet</value>
   </data>
   <data name="Finished" xml:space="preserve">
     <value>Beendet</value>
-  </data>
-  <data name="Finished {0}" xml:space="preserve">
-    <value>Beendet {0}</value>
   </data>
   <data name="In progress" xml:space="preserve">
     <value>Läuft</value>
@@ -1126,9 +1117,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Network Slice" xml:space="preserve">
     <value>Network Slice</value>
   </data>
-  <data name="Who your Mac is talking to right now." xml:space="preserve">
-    <value>Mit wem dein Mac gerade spricht.</value>
-  </data>
   <data name="Traffic Rate" xml:space="preserve">
     <value>Datenrate</value>
   </data>
@@ -1173,9 +1161,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   </data>
   <data name="Back" xml:space="preserve">
     <value>Zurück</value>
-  </data>
-  <data name="{0} connections" xml:space="preserve">
-    <value>{0} Verbindungen</value>
   </data>
   <data name="Live view — traffic from the last few seconds." xml:space="preserve">
     <value>Live-Ansicht — Datenverkehr der letzten Sekunden.</value>
@@ -2457,6 +2442,87 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   </data>
   <data name="Average {0} per month" xml:space="preserve">
     <value>Durchschnitt {0} pro Monat</value>
+  </data>
+  <data name="Traffic rate, last 4 minutes" xml:space="preserve">
+    <value>Datenrate, letzte 4 Minuten</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>Jetzt</value>
+  </data>
+  <data name="Connections" xml:space="preserve">
+    <value>Verbindungen</value>
+  </data>
+  <data name="{0} more hosts" xml:space="preserve">
+    <value>{0} weitere Hosts</value>
+  </data>
+  <data name="{0} more services" xml:space="preserve">
+    <value>{0} weitere Dienste</value>
+  </data>
+  <data name="{0} more apps" xml:space="preserve">
+    <value>{0} weitere Apps</value>
+  </data>
+  <data name="Click a host, service or app to see only its connections" xml:space="preserve">
+    <value>Host, Dienst oder App anklicken, um nur deren Verbindungen zu sehen</value>
+  </data>
+  <data name="Show all connections" xml:space="preserve">
+    <value>Alle Verbindungen anzeigen</value>
+  </data>
+  <data name="Show all" xml:space="preserve">
+    <value>Alle anzeigen</value>
+  </data>
+  <data name="Show lists" xml:space="preserve">
+    <value>Listen anzeigen</value>
+  </data>
+  <data name="1 connection" xml:space="preserve">
+    <value>1 Verbindung</value>
+  </data>
+  <data name="{0} connections" xml:space="preserve">
+    <value>{0} Verbindungen</value>
+  </data>
+  <data name="1 connection of this host" xml:space="preserve">
+    <value>1 Verbindung dieses Hosts</value>
+  </data>
+  <data name="{0} connections of this host" xml:space="preserve">
+    <value>{0} Verbindungen dieses Hosts</value>
+  </data>
+  <data name="1 connection of this service" xml:space="preserve">
+    <value>1 Verbindung dieses Dienstes</value>
+  </data>
+  <data name="{0} connections of this service" xml:space="preserve">
+    <value>{0} Verbindungen dieses Dienstes</value>
+  </data>
+  <data name="1 connection of this app" xml:space="preserve">
+    <value>1 Verbindung dieser App</value>
+  </data>
+  <data name="{0} connections of this app" xml:space="preserve">
+    <value>{0} Verbindungen dieser App</value>
+  </data>
+  <data name="Since opening {0}" xml:space="preserve">
+    <value>Seit dem Öffnen {0}</value>
+  </data>
+  <data name="Paused at {0}" xml:space="preserve">
+    <value>Angehalten um {0}</value>
+  </data>
+  <data name="Measuring since {0} ({1})" xml:space="preserve">
+    <value>Messung seit {0} ({1})</value>
+  </data>
+  <data name="This test, {0}" xml:space="preserve">
+    <value>Dieser Test, {0}</value>
+  </data>
+  <data name="Last test" xml:space="preserve">
+    <value>Letzter Test</value>
+  </data>
+  <data name="Last {0} tests" xml:space="preserve">
+    <value>Letzte {0} Tests</value>
+  </data>
+  <data name="Average {0}" xml:space="preserve">
+    <value>Schnitt {0}</value>
+  </data>
+  <data name="Best {0}" xml:space="preserve">
+    <value>Bestwert {0}</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Dauer</value>
   </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>„{0}“ ist bereits vorhanden.</value>

@@ -20,16 +20,111 @@ import Foundation
 
 // MARK: - Models
 
-struct NetworkSliceEntry: Identifiable, Equatable {
+/// Bytes since the window was opened, and the rates of the last interval.
+struct NetworkSliceTraffic: Equatable {
+    var rxBytes: UInt64 = 0
+    var txBytes: UInt64 = 0
+    var rxRateBps: Double = 0
+    var txRateBps: Double = 0
+
+    var totalBytes: UInt64 { rxBytes &+ txBytes }
+    var rateBps: Double { rxRateBps + txRateBps }
+
+    static func += (lhs: inout NetworkSliceTraffic, rhs: NetworkSliceTraffic) {
+        lhs.rxBytes &+= rhs.rxBytes
+        lhs.txBytes &+= rhs.txBytes
+        lhs.rxRateBps += rhs.rxRateBps
+        lhs.txRateBps += rhs.txRateBps
+    }
+
+    /// One more interval. What moved nothing in it only loses its rates.
+    mutating func add(rx: UInt64, tx: UInt64, seconds: Double) {
+        rxBytes &+= rx
+        txBytes &+= tx
+        rxRateBps = Double(rx) / seconds
+        txRateBps = Double(tx) / seconds
+    }
+}
+
+enum NetworkSliceSort: CaseIterable {
+    case now, download, upload, total
+
+    func precedes(_ lhs: NetworkSliceTraffic, _ rhs: NetworkSliceTraffic) -> Bool? {
+        func order<Value: Comparable>(_ left: Value, _ right: Value) -> Bool? { left == right ? nil : left > right }
+        switch self {
+        case .now: return order(lhs.rateBps, rhs.rateBps) ?? order(lhs.totalBytes, rhs.totalBytes)
+        case .download: return order(lhs.rxBytes, rhs.rxBytes)
+        case .upload: return order(lhs.txBytes, rhs.txBytes)
+        case .total: return order(lhs.totalBytes, rhs.totalBytes)
+        }
+    }
+}
+
+protocol NetworkSliceRow: Identifiable where ID == String {
+    var traffic: NetworkSliceTraffic { get }
+}
+
+/// The biggest rows of a list, and what the ones without a line add up to.
+struct NetworkSliceTop<Row: NetworkSliceRow> {
+    struct Rest {
+        let count: Int
+        let traffic: NetworkSliceTraffic
+    }
+
+    let rows: [Row]
+    let rest: Rest?
+    let count: Int
+    /// Of the whole list.
+    let traffic: NetworkSliceTraffic
+
+    /// `lines`: how many there is room for, the one for the rest included.
+    init(_ all: [Row], lines: Int, by sort: NetworkSliceSort) {
+        let sorted = all.sorted { sort.precedes($0.traffic, $1.traffic) ?? ($0.id < $1.id) }
+        count = all.count
+        traffic = all.reduce(into: NetworkSliceTraffic()) { $0 += $1.traffic }
+        guard all.count > lines else {
+            rows = sorted
+            rest = nil
+            return
+        }
+        let shown = max(lines - 1, 1)
+        rows = Array(sorted.prefix(shown))
+        rest = Rest(
+            count: all.count - shown,
+            traffic: sorted.dropFirst(shown).reduce(into: NetworkSliceTraffic()) { $0 += $1.traffic }
+        )
+    }
+
+    private init(rows: [Row], rest: Rest?, count: Int, traffic: NetworkSliceTraffic) {
+        (self.rows, self.rest, self.count, self.traffic) = (rows, rest, count, traffic)
+    }
+
+    func map<New: NetworkSliceRow>(_ change: (Row) -> New) -> NetworkSliceTop<New> {
+        NetworkSliceTop<New>(
+            rows: rows.map(change),
+            rest: rest.map { .init(count: $0.count, traffic: $0.traffic) },
+            count: count,
+            traffic: traffic
+        )
+    }
+}
+
+enum NetworkSliceKind: Hashable {
+    case host, service, app
+}
+
+struct NetworkSliceSelection: Equatable {
+    let kind: NetworkSliceKind
+    let id: String
+}
+
+struct NetworkSliceEntry: NetworkSliceRow, Equatable {
     let id: String
     var label: String
     var detail: String?
     var isPrivateHost: Bool
-    var countryCode: String? = nil
-    var rxBytes: UInt64
-    var txBytes: UInt64
-
-    var totalBytes: UInt64 { rxBytes &+ txBytes }
+    var countryCode: String?
+    var traffic: NetworkSliceTraffic
 
     /// "DE" → "🇩🇪" via regional indicator symbols — no bundled flag assets.
     var flagEmoji: String? {
@@ -43,9 +138,8 @@ struct NetworkSliceEntry: Identifiable, Equatable {
     }
 }
 
-/// One netstat socket, accumulated over the session — backs the per-host
-/// connection table in the slide-in detail view.
-struct NetworkSliceConnectionRow: Identifiable, Equatable {
+/// One connection, accumulated since the window was opened.
+struct NetworkSliceConnectionRow: NetworkSliceRow, Equatable {
     let id: String
     let host: String
     let localAddress: String
@@ -54,18 +148,28 @@ struct NetworkSliceConnectionRow: Identifiable, Equatable {
     let protocolName: String
     let serviceKey: String?
     let processName: String
-    var rxBytes: UInt64
-    var txBytes: UInt64
+    var traffic = NetworkSliceTraffic()
 
-    var totalBytes: UInt64 { rxBytes &+ txBytes }
+    func belongs(to selection: NetworkSliceSelection) -> Bool {
+        switch selection.kind {
+        case .host: return host == selection.id
+        case .service: return serviceKey == selection.id
+        case .app: return processName == selection.id
+        }
+    }
 }
 
-struct NetworkSliceRatePoint: Identifiable, Equatable {
+struct NetworkSliceRatePoint: Equatable {
     let time: Date
     let rxRateBps: Double
     let txRateBps: Double
+    /// Nothing was measured before it, so no line leads here.
+    var isAfterPause = false
+}
 
-    var id: Date { time }
+struct NetworkSlicePeak: Equatable {
+    let rateBps: Double
+    let time: Date
 }
 
 // MARK: - Manager
@@ -78,21 +182,27 @@ struct NetworkSliceRatePoint: Identifiable, Equatable {
 /// netstat reports TCP downloads at twice their size). Never `nettop`.
 @MainActor
 final class NetworkSliceManager: ObservableObject {
-    @Published private(set) var hosts: [NetworkSliceEntry] = []
-    /// Hosts active in the most recent sample interval only (the "live" mode
-    /// of the hosts column). rx/tx bytes are that interval's deltas.
-    @Published private(set) var recentHosts: [NetworkSliceEntry] = []
-    @Published private(set) var recentServices: [NetworkSliceEntry] = []
-    @Published private(set) var recentPrograms: [NetworkSliceEntry] = []
-    @Published private(set) var lastIntervalSeconds: Double = NetworkSliceManager.sampleInterval
-    @Published private(set) var services: [NetworkSliceEntry] = []
-    @Published private(set) var programs: [NetworkSliceEntry] = []
+    /// How far back the graph reaches.
+    nonisolated static let rateWindow: TimeInterval = 240
+
     @Published private(set) var ratePoints: [NetworkSliceRatePoint] = []
     @Published private(set) var currentTotals = RateTotals(rxRateBps: 0, txRateBps: 0)
-    @Published private(set) var sessionRxBytes: UInt64 = 0
-    @Published private(set) var sessionTxBytes: UInt64 = 0
-    @Published private(set) var isPaused = false
+    @Published private(set) var startedAt = Date()
+    /// nil while it is measuring.
+    @Published private(set) var pausedAt: Date?
     @Published private(set) var hasSample = false
+    private(set) var session = NetworkSliceTraffic()
+    private(set) var downloadPeak: NetworkSlicePeak?
+    private(set) var uploadPeak: NetworkSlicePeak?
+
+    // Not published one by one: `apply` changes them all and announces it once.
+    private var traffic: [NetworkSliceKind: [String: NetworkSliceTraffic]] = [:]
+    private var connectionRows: [String: NetworkSliceConnectionRow] = [:]
+    /// What had a rate in the last interval.
+    private var active: [NetworkSliceKind: Set<String>] = [:]
+    private var activeConnections: Set<String> = []
+    private var lastApplyDate: Date?
+    private var isResuming = false
 
     private let monitor: NetworkMonitor
     private var timer: Timer?
@@ -103,16 +213,6 @@ final class NetworkSliceManager: ObservableObject {
     /// nil → the next snapshot only establishes the diff baseline.
     private var previousSnapshot: [String: NetworkSliceSampler.Connection]?
 
-    private var hostTotals: [String: (rx: UInt64, tx: UInt64)] = [:]
-    private var lastHostDeltas: [String: (rx: UInt64, tx: UInt64)] = [:]
-    private var lastServiceDeltas: [String: (rx: UInt64, tx: UInt64)] = [:]
-    private var lastProgramDeltas: [String: (rx: UInt64, tx: UInt64)] = [:]
-    private var lastApplyDate: Date?
-    private var serviceTotals: [String: (rx: UInt64, tx: UInt64)] = [:]
-    private var programTotals: [String: (rx: UInt64, tx: UInt64)] = [:]
-
-    private var connectionTotals: [String: NetworkSliceConnectionRow] = [:]
-
     private var hostnames: [String: String?] = [:]
     private var dnsLookupsInFlight: Set<String> = []
     private static let dnsQueue = DispatchQueue(label: "com.local.netfluss.slice.dns", qos: .utility)
@@ -120,8 +220,8 @@ final class NetworkSliceManager: ObservableObject {
     private var countryCodes: [String: String?] = [:]
     private var countryLookupsInFlight: Set<String> = []
 
-    private static let maxVisibleEntries = 12
-    private static let maxRatePoints = 240
+    /// Only the biggest hosts are looked up, however long the list is.
+    private static let lookedUpHosts = 12
     private static let sampleInterval: TimeInterval = 2
 
     init(monitor: NetworkMonitor) {
@@ -129,54 +229,22 @@ final class NetworkSliceManager: ObservableObject {
     }
 
     var isRunning: Bool { timer != nil }
+    var isPaused: Bool { pausedAt != nil }
 
     func start() {
         stop()
-
-        hosts = []
-        recentHosts = []
-        services = []
-        recentServices = []
-        programs = []
-        recentPrograms = []
-        ratePoints = []
-        lastHostDeltas = [:]
-        lastServiceDeltas = [:]
-        lastProgramDeltas = [:]
-        lastApplyDate = nil
-        lastIntervalSeconds = Self.sampleInterval
-        sessionRxBytes = 0
-        sessionTxBytes = 0
-        hasSample = false
-        isPaused = false
-        previousSnapshot = nil
-        hostTotals = [:]
-        serviceTotals = [:]
-        programTotals = [:]
-        connectionTotals = [:]
+        reset(at: Date())
 
         totalsCancellable = monitor.$totals
             .receive(on: DispatchQueue.main)
-            .sink { [weak self] totals in
-                guard let self, !self.isPaused else { return }
-                self.currentTotals = totals
-                self.ratePoints.append(
-                    NetworkSliceRatePoint(time: Date(), rxRateBps: totals.rxRateBps, txRateBps: totals.txRateBps)
-                )
-                if self.ratePoints.count > Self.maxRatePoints {
-                    self.ratePoints.removeFirst(self.ratePoints.count - Self.maxRatePoints)
-                }
-            }
+            .sink { [weak self] totals in self?.record(totals, at: Date()) }
 
         let client = monitor.flowStatistics
         usingFlowStatistics = client.canAttributeApps
         if usingFlowStatistics {
             client.onFlowSample = { [weak self] flows, elapsed, _ in
                 guard let self, self.usingFlowStatistics, self.timer != nil, !self.isPaused else { return }
-                // The client polls every second; the first interval has no
-                // previous apply to measure against.
-                if self.lastApplyDate == nil { self.lastIntervalSeconds = max(elapsed, 0.5) }
-                self.apply(NetworkSliceSampler.aggregate(flows: flows))
+                self.apply(NetworkSliceSampler.aggregate(flows: flows), firstInterval: elapsed)
             }
             client.setDemand(.networkSlice, true)
         }
@@ -205,13 +273,33 @@ final class NetworkSliceManager: ObservableObject {
         sampleInFlight = false
     }
 
-    func setPaused(_ paused: Bool) {
+    func reset(at date: Date) {
+        startedAt = date
+        pausedAt = nil
+        hasSample = false
+        ratePoints = []
+        currentTotals = RateTotals(rxRateBps: 0, txRateBps: 0)
+        session = NetworkSliceTraffic()
+        downloadPeak = nil
+        uploadPeak = nil
+        traffic = [:]
+        connectionRows = [:]
+        active = [:]
+        activeConnections = []
+        lastApplyDate = nil
+        isResuming = false
+        previousSnapshot = nil
+    }
+
+    func setPaused(_ paused: Bool, at date: Date = Date()) {
         guard paused != isPaused else { return }
-        isPaused = paused
+        pausedAt = paused ? date : nil
         if !paused {
             // Re-baseline so traffic that flowed while paused is not counted
             // as one giant burst on the first sample after resuming.
             previousSnapshot = nil
+            lastApplyDate = nil
+            isResuming = true
         }
     }
 
@@ -236,184 +324,171 @@ final class NetworkSliceManager: ObservableObject {
             }
             guard let self else { return }
             self.sampleInFlight = false
-            guard self.timer != nil else { return }
+            guard self.timer != nil, !self.isPaused else { return }
             self.previousSnapshot = snapshot
             if let aggregate {
-                self.apply(aggregate)
+                self.apply(aggregate, firstInterval: Self.sampleInterval)
             }
         }
     }
 
-    private func apply(_ aggregate: NetworkSliceSampler.IntervalAggregate) {
-        hasSample = true
-        let now = Date()
-        if let lastApplyDate {
-            lastIntervalSeconds = max(now.timeIntervalSince(lastApplyDate), 0.5)
-        }
-        lastApplyDate = now
-        lastHostDeltas = aggregate.hostDeltas
-        lastServiceDeltas = aggregate.serviceDeltas
-        lastProgramDeltas = aggregate.programDeltas
+    // MARK: - Recording
 
-        for (host, delta) in aggregate.hostDeltas {
-            let existing = hostTotals[host] ?? (rx: 0, tx: 0)
-            hostTotals[host] = (rx: existing.rx &+ delta.rx, tx: existing.tx &+ delta.tx)
+    func record(_ totals: RateTotals, at date: Date) {
+        guard !isPaused else { return }
+        currentTotals = totals
+        ratePoints.append(NetworkSliceRatePoint(
+            time: date, rxRateBps: totals.rxRateBps, txRateBps: totals.txRateBps, isAfterPause: isResuming
+        ))
+        isResuming = false
+        // Keeps the last one that is too old: the line starts from there.
+        let start = date.addingTimeInterval(-Self.rateWindow)
+        if let first = ratePoints.firstIndex(where: { $0.time > start }), first > 1 {
+            ratePoints.removeFirst(first - 1)
         }
-        for (service, delta) in aggregate.serviceDeltas {
-            let existing = serviceTotals[service] ?? (rx: 0, tx: 0)
-            serviceTotals[service] = (rx: existing.rx &+ delta.rx, tx: existing.tx &+ delta.tx)
+        if totals.rxRateBps > downloadPeak?.rateBps ?? 0 {
+            downloadPeak = NetworkSlicePeak(rateBps: totals.rxRateBps, time: date)
         }
-        for (program, delta) in aggregate.programDeltas {
-            let existing = programTotals[program] ?? (rx: 0, tx: 0)
-            programTotals[program] = (rx: existing.rx &+ delta.rx, tx: existing.tx &+ delta.tx)
-            sessionRxBytes &+= delta.rx
-            sessionTxBytes &+= delta.tx
+        if totals.txRateBps > uploadPeak?.rateBps ?? 0 {
+            uploadPeak = NetworkSlicePeak(rateBps: totals.txRateBps, time: date)
+        }
+    }
+
+    /// `firstInterval`: how long the sample took if there is none before it.
+    func apply(_ aggregate: NetworkSliceSampler.IntervalAggregate, firstInterval: TimeInterval, at date: Date = Date()) {
+        objectWillChange.send()
+        let seconds = max(lastApplyDate.map { date.timeIntervalSince($0) } ?? firstInterval, 0.5)
+        lastApplyDate = date
+
+        let deltas: [(NetworkSliceKind, [String: (rx: UInt64, tx: UInt64)])] = [
+            (.host, aggregate.hostDeltas), (.service, aggregate.serviceDeltas), (.app, aggregate.programDeltas)
+        ]
+        for (kind, deltas) in deltas {
+            for id in active[kind] ?? [] where deltas[id] == nil {
+                traffic[kind]?[id]?.add(rx: 0, tx: 0, seconds: seconds)
+            }
+            for (id, delta) in deltas {
+                traffic[kind, default: [:]][id, default: NetworkSliceTraffic()].add(rx: delta.rx, tx: delta.tx, seconds: seconds)
+            }
+            active[kind] = Set(deltas.keys)
+        }
+        let sum = aggregate.programDeltas.values.reduce((rx: UInt64(0), tx: UInt64(0))) { ($0.rx &+ $1.rx, $0.tx &+ $1.tx) }
+        session.add(rx: sum.rx, tx: sum.tx, seconds: seconds)
+
+        let moved = Set(aggregate.connectionDeltas.map(\.id))
+        for id in activeConnections.subtracting(moved) {
+            connectionRows[id]?.traffic.add(rx: 0, tx: 0, seconds: seconds)
         }
         for delta in aggregate.connectionDeltas {
-            if var row = connectionTotals[delta.id] {
-                row.rxBytes &+= delta.rx
-                row.txBytes &+= delta.tx
-                connectionTotals[delta.id] = row
-            } else {
-                connectionTotals[delta.id] = NetworkSliceConnectionRow(
-                    id: delta.id,
-                    host: delta.host,
-                    localAddress: delta.localAddress,
-                    localPort: delta.localPort,
-                    remotePort: delta.remotePort,
-                    protocolName: delta.protocolName,
-                    serviceKey: delta.serviceKey,
-                    processName: delta.processName,
-                    rxBytes: delta.rx,
-                    txBytes: delta.tx
-                )
+            connectionRows[delta.id, default: NetworkSliceConnectionRow(
+                id: delta.id,
+                host: delta.host,
+                localAddress: delta.localAddress,
+                localPort: delta.localPort,
+                remotePort: delta.remotePort,
+                protocolName: delta.protocolName,
+                serviceKey: delta.serviceKey,
+                processName: delta.processName
+            )].traffic.add(rx: delta.rx, tx: delta.tx, seconds: seconds)
+        }
+        activeConnections = moved
+
+        hasSample = true
+        lookUpHosts()
+    }
+
+    // MARK: - Lists
+
+    func count(_ kind: NetworkSliceKind) -> Int { traffic[kind]?.count ?? 0 }
+    var connectionCount: Int { connectionRows.count }
+
+    func top(_ kind: NetworkSliceKind, lines: Int, by sort: NetworkSliceSort) -> NetworkSliceTop<NetworkSliceEntry> {
+        NetworkSliceTop(tallies(kind), lines: lines, by: sort).map { entry(kind, $0.id, $0.traffic) }
+    }
+
+    /// Names and flags are only worked out for the rows that show.
+    private struct Tally: NetworkSliceRow {
+        let id: String
+        let traffic: NetworkSliceTraffic
+    }
+
+    private func tallies(_ kind: NetworkSliceKind) -> [Tally] {
+        (traffic[kind] ?? [:]).map { Tally(id: $0.key, traffic: $0.value) }
+    }
+
+    func connections(of selection: NetworkSliceSelection?, lines: Int, by sort: NetworkSliceSort) -> NetworkSliceTop<NetworkSliceConnectionRow> {
+        let rows = selection.map { selection in connectionRows.values.filter { $0.belongs(to: selection) } }
+        return NetworkSliceTop(rows ?? Array(connectionRows.values), lines: lines, by: sort)
+    }
+
+    func entry(_ kind: NetworkSliceKind, _ id: String) -> NetworkSliceEntry {
+        entry(kind, id, traffic[kind]?[id] ?? NetworkSliceTraffic())
+    }
+
+    private func entry(_ kind: NetworkSliceKind, _ id: String, _ traffic: NetworkSliceTraffic) -> NetworkSliceEntry {
+        switch kind {
+        case .host:
+            let resolved = hostnames[id] ?? nil
+            return NetworkSliceEntry(
+                id: id,
+                label: resolved ?? id,
+                detail: resolved != nil ? id : nil,
+                isPrivateHost: NetworkSliceSampler.isPrivateHost(id),
+                countryCode: countryCodes[id] ?? nil,
+                traffic: traffic
+            )
+        case .service:
+            return NetworkSliceEntry(id: id, label: NetworkSliceSampler.serviceDisplayName(for: id), isPrivateHost: false, traffic: traffic)
+        case .app:
+            return NetworkSliceEntry(id: id, label: id, isPrivateHost: false, traffic: traffic)
+        }
+    }
+
+    // MARK: - Names and countries
+
+    func setHostname(_ name: String?, for host: String) {
+        objectWillChange.send()
+        hostnames[host] = .some(name)
+    }
+
+    func setCountryCode(_ code: String?, for host: String) {
+        objectWillChange.send()
+        countryCodes[host] = .some(code)
+    }
+
+    private func lookUpHosts() {
+        let hosts = tallies(.host)
+        for sort in [NetworkSliceSort.total, .now] {
+            // One line more, which the rest takes.
+            for host in NetworkSliceTop(hosts, lines: Self.lookedUpHosts + 1, by: sort).rows where sort == .total || host.traffic.rateBps > 0 {
+                lookUpHostname(host.id)
+                lookUpCountry(host.id)
             }
         }
-
-        rebuildEntries()
-        scheduleReverseLookups()
-        scheduleCountryLookups()
     }
-
-    /// Session connection tables for the detail views, heaviest first.
-    func connectionRows(forHost host: String) -> [NetworkSliceConnectionRow] {
-        sortedConnectionRows { $0.host == host }
-    }
-
-    func connectionRows(forService service: String) -> [NetworkSliceConnectionRow] {
-        sortedConnectionRows { $0.serviceKey == service }
-    }
-
-    func connectionRows(forProgram program: String) -> [NetworkSliceConnectionRow] {
-        sortedConnectionRows { $0.processName == program }
-    }
-
-    private func sortedConnectionRows(_ isIncluded: (NetworkSliceConnectionRow) -> Bool) -> [NetworkSliceConnectionRow] {
-        connectionTotals.values
-            .filter(isIncluded)
-            .sorted { $0.totalBytes > $1.totalBytes }
-    }
-
-    /// Resolved reverse-DNS name for a host, if a lookup has completed.
-    func resolvedHostname(for host: String) -> String? {
-        hostnames[host] ?? nil
-    }
-
-    private func rebuildEntries() {
-        hosts = topEntries(from: hostTotals, build: hostEntry)
-        recentHosts = topEntries(from: lastHostDeltas, build: hostEntry)
-        services = topEntries(from: serviceTotals, build: serviceEntry)
-        recentServices = topEntries(from: lastServiceDeltas, build: serviceEntry)
-        programs = topEntries(from: programTotals, build: programEntry)
-        recentPrograms = topEntries(from: lastProgramDeltas, build: programEntry)
-    }
-
-    private func serviceEntry(_ service: String, rx: UInt64, tx: UInt64) -> NetworkSliceEntry {
-        NetworkSliceEntry(
-            id: service,
-            label: NetworkSliceSampler.serviceDisplayName(for: service),
-            detail: nil,
-            isPrivateHost: false,
-            rxBytes: rx,
-            txBytes: tx
-        )
-    }
-
-    private func programEntry(_ program: String, rx: UInt64, tx: UInt64) -> NetworkSliceEntry {
-        NetworkSliceEntry(
-            id: program,
-            label: program,
-            detail: nil,
-            isPrivateHost: false,
-            rxBytes: rx,
-            txBytes: tx
-        )
-    }
-
-    private func hostEntry(_ host: String, rx: UInt64, tx: UInt64) -> NetworkSliceEntry {
-        let resolved = hostnames[host] ?? nil
-        return NetworkSliceEntry(
-            id: host,
-            label: resolved ?? host,
-            detail: resolved != nil ? host : nil,
-            isPrivateHost: NetworkSliceSampler.isPrivateHost(host),
-            countryCode: countryCodes[host] ?? nil,
-            rxBytes: rx,
-            txBytes: tx
-        )
-    }
-
-    private func topEntries(
-        from totals: [String: (rx: UInt64, tx: UInt64)],
-        build: (String, UInt64, UInt64) -> NetworkSliceEntry
-    ) -> [NetworkSliceEntry] {
-        totals
-            .sorted { ($0.value.rx &+ $0.value.tx) > ($1.value.rx &+ $1.value.tx) }
-            .prefix(Self.maxVisibleEntries)
-            .map { build($0.key, $0.value.rx, $0.value.tx) }
-    }
-
-    // MARK: - Country lookup
 
     /// Resolves the country of the top public hosts via api.country.is (HTTPS,
     /// keyless), one request per IP per session, cached including failures.
-    private func scheduleCountryLookups() {
-        guard UserDefaults.standard.bool(forKey: "lookUpPublicIP") else { return }
-        for entry in (hosts + recentHosts) where !entry.isPrivateHost {
-            let host = entry.id
-            guard countryCodes.index(forKey: host) == nil, !countryLookupsInFlight.contains(host) else { continue }
-            countryLookupsInFlight.insert(host)
-            Task { [weak self] in
-                let code = await NetworkSliceSampler.countryCode(for: host)
-                await MainActor.run {
-                    guard let self else { return }
-                    self.countryLookupsInFlight.remove(host)
-                    self.countryCodes[host] = code
-                    if code != nil {
-                        self.rebuildEntries()
-                    }
-                }
-            }
+    private func lookUpCountry(_ host: String) {
+        guard countryCodes.index(forKey: host) == nil, !countryLookupsInFlight.contains(host),
+              UserDefaults.standard.bool(forKey: "lookUpPublicIP"), !NetworkSliceSampler.isPrivateHost(host)
+        else { return }
+        countryLookupsInFlight.insert(host)
+        Task { [weak self] in
+            let code = await NetworkSliceSampler.countryCode(for: host)
+            self?.countryLookupsInFlight.remove(host)
+            self?.setCountryCode(code, for: host)
         }
     }
 
-    // MARK: - Reverse DNS
-
-    private func scheduleReverseLookups() {
-        for entry in (hosts + recentHosts) {
-            let host = entry.id
-            guard hostnames.index(forKey: host) == nil, !dnsLookupsInFlight.contains(host) else { continue }
-            dnsLookupsInFlight.insert(host)
-            Self.dnsQueue.async { [weak self] in
-                let resolved = NetworkSliceSampler.reverseLookup(host)
-                DispatchQueue.main.async {
-                    guard let self else { return }
-                    self.dnsLookupsInFlight.remove(host)
-                    self.hostnames[host] = resolved
-                    if resolved != nil {
-                        self.rebuildEntries()
-                    }
-                }
+    private func lookUpHostname(_ host: String) {
+        guard hostnames.index(forKey: host) == nil, !dnsLookupsInFlight.contains(host) else { return }
+        dnsLookupsInFlight.insert(host)
+        Self.dnsQueue.async { [weak self] in
+            let resolved = NetworkSliceSampler.reverseLookup(host)
+            DispatchQueue.main.async {
+                self?.dnsLookupsInFlight.remove(host)
+                self?.setHostname(resolved, for: host)
             }
         }
     }
@@ -696,7 +771,8 @@ enum NetworkSliceSampler {
     static func serviceDisplayName(for key: String) -> String {
         if key == "#other" { return L10n.text("Other") }
         if key.hasPrefix("#"), let port = Int(key.dropFirst()) {
-            return L10n.format("Port %d", port)
+            // Not formatted as a number, which would make it "4,070".
+            return L10n.text("Port %d").replacingOccurrences(of: "%d", with: String(port))
         }
         return key
     }

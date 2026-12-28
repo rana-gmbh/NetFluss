@@ -518,9 +518,6 @@
   <data name="Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller." xml:space="preserve">
     <value>透過本地 API（HTTPS）查詢 UniFi 閘道。需要 UniFi 控制器上的本地管理員帳戶。</value>
   </data>
-  <data name="Recent results saved on this Mac. Add notes to remember the exact place." xml:space="preserve">
-    <value>保存在這台 Mac 上的最近結果。加入備註以記住具體地點。</value>
-  </data>
   <data name="Release Notes ↗" xml:space="preserve">
     <value>發布說明 ↗</value>
   </data>
@@ -701,17 +698,11 @@
   <data name="Started" xml:space="preserve">
     <value>已開始</value>
   </data>
-  <data name="Started {0}" xml:space="preserve">
-    <value>已開始 {0}</value>
-  </data>
   <data name="Not started" xml:space="preserve">
     <value>未開始</value>
   </data>
   <data name="Finished" xml:space="preserve">
     <value>已完成</value>
-  </data>
-  <data name="Finished {0}" xml:space="preserve">
-    <value>已完成 {0}</value>
   </data>
   <data name="In progress" xml:space="preserve">
     <value>進行中</value>
@@ -1126,9 +1117,6 @@
   <data name="Network Slice" xml:space="preserve">
     <value>網路切片</value>
   </data>
-  <data name="Who your Mac is talking to right now." xml:space="preserve">
-    <value>你的 Mac 此刻正在與誰通訊。</value>
-  </data>
   <data name="Traffic Rate" xml:space="preserve">
     <value>流量速率</value>
   </data>
@@ -1173,9 +1161,6 @@
   </data>
   <data name="Back" xml:space="preserve">
     <value>返回</value>
-  </data>
-  <data name="{0} connections" xml:space="preserve">
-    <value>{0} 個連線</value>
   </data>
   <data name="Live view — traffic from the last few seconds." xml:space="preserve">
     <value>即時檢視——最近幾秒的流量。</value>
@@ -2457,6 +2442,87 @@
   </data>
   <data name="Average {0} per month" xml:space="preserve">
     <value>平均每月 {0}</value>
+  </data>
+  <data name="Traffic rate, last 4 minutes" xml:space="preserve">
+    <value>流量速率，最近 4 分鐘</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>目前</value>
+  </data>
+  <data name="Connections" xml:space="preserve">
+    <value>連線</value>
+  </data>
+  <data name="{0} more hosts" xml:space="preserve">
+    <value>另外 {0} 個主機</value>
+  </data>
+  <data name="{0} more services" xml:space="preserve">
+    <value>另外 {0} 個服務</value>
+  </data>
+  <data name="{0} more apps" xml:space="preserve">
+    <value>另外 {0} 個應用程式</value>
+  </data>
+  <data name="Click a host, service or app to see only its connections" xml:space="preserve">
+    <value>按一下主機、服務或應用程式，只查看其連線</value>
+  </data>
+  <data name="Show all connections" xml:space="preserve">
+    <value>顯示所有連線</value>
+  </data>
+  <data name="Show all" xml:space="preserve">
+    <value>全部顯示</value>
+  </data>
+  <data name="Show lists" xml:space="preserve">
+    <value>顯示列表</value>
+  </data>
+  <data name="1 connection" xml:space="preserve">
+    <value>1 個連線</value>
+  </data>
+  <data name="{0} connections" xml:space="preserve">
+    <value>{0} 個連線</value>
+  </data>
+  <data name="1 connection of this host" xml:space="preserve">
+    <value>此主機的 1 個連線</value>
+  </data>
+  <data name="{0} connections of this host" xml:space="preserve">
+    <value>此主機的 {0} 個連線</value>
+  </data>
+  <data name="1 connection of this service" xml:space="preserve">
+    <value>此服務的 1 個連線</value>
+  </data>
+  <data name="{0} connections of this service" xml:space="preserve">
+    <value>此服務的 {0} 個連線</value>
+  </data>
+  <data name="1 connection of this app" xml:space="preserve">
+    <value>此應用程式的 1 個連線</value>
+  </data>
+  <data name="{0} connections of this app" xml:space="preserve">
+    <value>此應用程式的 {0} 個連線</value>
+  </data>
+  <data name="Since opening {0}" xml:space="preserve">
+    <value>開啟以來 {0}</value>
+  </data>
+  <data name="Paused at {0}" xml:space="preserve">
+    <value>已於 {0} 暫停</value>
+  </data>
+  <data name="Measuring since {0} ({1})" xml:space="preserve">
+    <value>自 {0} 起測量（{1}）</value>
+  </data>
+  <data name="This test, {0}" xml:space="preserve">
+    <value>本次測試，{0}</value>
+  </data>
+  <data name="Last test" xml:space="preserve">
+    <value>最近一次測試</value>
+  </data>
+  <data name="Last {0} tests" xml:space="preserve">
+    <value>最近 {0} 次測試</value>
+  </data>
+  <data name="Average {0}" xml:space="preserve">
+    <value>平均 {0}</value>
+  </data>
+  <data name="Best {0}" xml:space="preserve">
+    <value>最佳 {0}</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>用時</value>
   </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>「{0}」已存在。</value>

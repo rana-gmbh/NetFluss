@@ -95,7 +95,12 @@ Netfluss is a pure-SwiftPM macOS menu bar app. Its only third-party dependency i
 | `MenuBarView.swift` | The Classic view: one 340 pt column (header totals, adapter cards in a ScrollView capped at 6, IP section, DNS switcher, Top Apps) |
 | `RateHistory.swift` | The last 60 s of total rates for the graph, filled while no window is open |
 | `PreferencesView.swift` | Settings window: tabs in the title bar plus search; one `Preferences…Pane.swift` per tab. The `NSWindow` is made by `PreferencesWindowController` |
-| `StatisticsView.swift`, `StatisticsChart.swift`, `StatisticsTable.swift` | The statistics window: sums and chart on top, adapters and proxy nodes beside the apps below. `StatisticsLayout` says how many lines each list gets; `StatisticsWindowController` makes the window as high as its content until the user sets a height |
+| `StatisticsView.swift`, `StatisticsChart.swift`, `StatisticsTable.swift` | The statistics window: sums and chart on top, adapters and proxy nodes beside the apps below. `StatisticsLayout` says how many lines each list gets |
+| `NetworkSliceView.swift`, `NetworkSliceChart.swift`, `NetworkSliceTables.swift` | The Network Slice window: rates and a 4 min graph on top, hosts, services and apps side by side, every connection below; a click on an entry filters them. Nothing scrolls except "Show all". `NetworkSliceLayout` says how many lines each part gets and how high the window is with them |
+| `NetworkSliceManager.swift` | Rates of the last interval and sums since opening per host, service, app and connection; peaks; reverse DNS and countries, only for the 12 biggest hosts. `NetworkSliceTop` cuts a list to the lines there are and sums up the rest |
+| `SpeedTestView.swift`, `SpeedTestChart.swift`, `SpeedTestTable.swift` | The speed test window: the numbers of one test and all saved tests side by side on top (the curve of the running one instead), the saved tests with their notes below; a click on one shows it at the top. `SpeedTestLayout` says how many lines the table gets, `SpeedTestSubject` which test is at the top |
+| `SpeedTestManager.swift` | Runs M-Lab or Cloudflare in a hidden web page (`Packaging/Resources/SpeedTest`), which must be in a window for that; `receive(_:at:)` takes its reports. Keeps the last 30 results. Never start a test from a unit test: M-Lab publishes the IP address |
+| `FittingWindow.swift`, `DataWindowParts.swift` | What the statistics, the Network Slice and the speed test share: the window that is as high as its content until the user sets a height, figures, bars, sortable headings |
 | `SettingsControls.swift` | The rows, switches, segments, colour menus and reorder list all panes are built from. A new setting also needs an entry in `PreferencesSearch.swift` (a test checks) |
 | `Models.swift` | Value types: `AdapterStatus`, `RateTotals`, `AppTraffic`, `InterfaceSample`, `DNSPreset` |
 | `Themes.swift` | `AppTheme` struct + Dracula/Nord/Solarized presets; `Palette` (colours of Instrument, Quiet, Tiles and the settings window, light and dark); `Color(hex:)` extension |
@@ -140,7 +145,7 @@ Both are read in `MenuBarView.filteredAdapters()`, `NetworkMonitor.listedAdapter
 
 ### Pictures of the windows
 
-`NETFLUSS_SNAPSHOTS=<folder> swift test --filter WindowSnapshotTests` renders the main window, every settings pane and the statistics window with sample data, light and dark.
+`NETFLUSS_SNAPSHOTS=<folder> swift test --filter WindowSnapshotTests` renders the main window, every settings pane, the statistics window, the Network Slice and the speed test with sample data, light and dark.
 
 ## Releasing
 

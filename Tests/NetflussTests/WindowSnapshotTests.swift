@@ -311,7 +311,7 @@ final class WindowSnapshotTests: XCTestCase {
     ) throws {
         apply(settings)
         let manager = try statistics(change)
-        let height = StatisticsWindowHeight()
+        let height = WindowHeight()
         height.limit = screenHeight
         height.isChosen = chosenHeight != nil
         var fitted: CGFloat = 0
@@ -410,6 +410,264 @@ final class WindowSnapshotTests: XCTestCase {
         wait()
         XCTAssertEqual(manager.report?.timeline.count, 8, "from a week ago until today")
         try save(content, name: "statistics-window-custom-range-applied")
+    }
+
+    // MARK: - Network Slice
+
+    func testNetworkSlice() throws {
+        let safari = NetworkSliceSelection(kind: .app, id: "Safari")
+        let nas = NetworkSliceSelection(kind: .host, id: "192.168.1.20")
+        try renderSlice("slice")
+        try renderSlice("slice-app", selection: safari, appearances: [.darkAqua])
+        try renderSlice("slice-host", selection: nas, appearances: [.aqua])
+        try renderSlice("slice-all", showsAll: true, appearances: [.aqua]) { $0.setPaused(true, at: SliceData.now) }
+        try renderSlice("slice-all-selected", selection: safari, showsAll: true, appearances: [.darkAqua])
+        try renderSlice("slice-by-rate-bits", settings: [
+            "networkSliceHostsLive": true, "networkSliceServicesLive": true, "networkSliceAppsLive": true, "useBits": true
+        ], appearances: [.aqua])
+        try renderSlice("slice-just-opened", appearances: [.aqua]) { SliceData.fill($0, seconds: 18, flows: SliceData.few) }
+        try renderSlice("slice-empty", appearances: [.aqua]) { $0.reset(at: Date()) }
+    }
+
+    func testNetworkSliceSizes() throws {
+        try renderSlice("slice-busy", screenHeight: 1400, appearances: [.aqua]) { SliceData.addMore(to: $0) }
+        try renderSlice("slice-busy-all", showsAll: true, appearances: [.aqua]) { SliceData.addMore(to: $0) }
+        try renderSlice("slice-low-screen", screenHeight: 640, appearances: [.aqua]) { SliceData.addMore(to: $0) }
+        try renderSlice("slice-chosen-height", chosenHeight: 1200, width: 1300, appearances: [.darkAqua]) { SliceData.addMore(to: $0) }
+        try renderSlice("slice-narrow", settings: ["appLanguage": "de"], width: 920, appearances: [.aqua]) { SliceData.addMore(to: $0) }
+    }
+
+    func testNetworkSliceLanguagesAndColours() throws {
+        let nas = NetworkSliceSelection(kind: .host, id: "192.168.1.20")
+        try renderSlice("slice-quiet-colours", settings: [MainWindowStyle.defaultsKey: "quiet"], appearances: [.darkAqua])
+        for language in ["de", "fr", "es", "zh-Hans", "zh-Hant"] {
+            try renderSlice("slice-\(language)", settings: ["appLanguage": language], selection: language == "de" ? nil : nas, appearances: [.aqua])
+        }
+    }
+
+    private func renderSlice(
+        _ name: String,
+        settings: [String: Any] = [:],
+        selection: NetworkSliceSelection? = nil,
+        showsAll: Bool = false,
+        screenHeight: CGFloat = 1000,
+        chosenHeight: CGFloat? = nil,
+        width: CGFloat = 1040,
+        appearances: [NSAppearance.Name] = [.darkAqua, .aqua],
+        change: (NetworkSliceManager) -> Void = { _ in }
+    ) throws {
+        apply(settings)
+        let manager = NetworkSliceManager(monitor: NetworkMonitor())
+        SliceData.fill(manager)
+        change(manager)
+        let height = WindowHeight()
+        height.limit = screenHeight
+        height.isChosen = chosenHeight != nil
+        var fitted: CGFloat = 0
+        height.fit = { fitted = $0 }
+        let view = NetworkSliceView(height: height, selection: selection, showsAll: showsAll).environmentObject(manager)
+        // The first picture is only taken for the height the content asks for.
+        for appearance in [appearances[0]] + appearances {
+            let size = CGSize(width: width, height: chosenHeight ?? min(max(fitted, NetworkSliceLayout.minHeight), screenHeight))
+            try render(view, name: "\(name)-\(appearance == .aqua ? "light" : "dark")", appearance: appearance, size: size)
+        }
+        XCTAssertGreaterThan(fitted, 0, name)
+    }
+
+    /// The rates of one moment, as they show while the pointer rests on it.
+    func testNetworkSliceChartUnderThePointer() throws {
+        apply([:])
+        let manager = NetworkSliceManager(monitor: NetworkMonitor())
+        SliceData.fill(manager)
+        let chart = NetworkSliceChart(
+            points: manager.ratePoints, pausedAt: SliceData.now, useBits: false, downloadColor: .teal, uploadColor: .orange, pointer: 0.62
+        )
+        .padding(20)
+        .background(Palette.background)
+        try render(chart, name: "slice-chart-hovered", appearance: .aqua, size: CGSize(width: 740, height: 216))
+    }
+
+    /// Selecting, sorting, showing everything and pausing, as a user does it.
+    func testNetworkSliceControls() throws {
+        apply(["networkSliceHostsLive": false])
+        defer { UserDefaults.standard.removeObject(forKey: "networkSliceHostsLive") }
+        let manager = NetworkSliceManager(monitor: NetworkMonitor())
+        SliceData.fill(manager)
+        let window = NetworkSliceWindowController().makeWindow(manager: manager)
+        window.setFrameOrigin(NSPoint(x: -9000, y: 0))
+        NSApplication.shared.setActivationPolicy(.accessory)
+        window.orderFrontRegardless()
+        defer { window.close() }
+        func wait() { RunLoop.main.run(until: Date().addingTimeInterval(0.4)) }
+        let content = try XCTUnwrap(window.contentView)
+        func look(_ name: String) throws -> Data {
+            wait()
+            try save(content, name: name)
+            return try Data(contentsOf: folder.appendingPathComponent("\(name).png"))
+        }
+        let before = try look("slice-window")
+        let height = window.frame.height
+        XCTAssertGreaterThan(height, 780, "as high as its content")
+
+        window.click(x: 900, y: 320)   // the first app
+        XCTAssertNotEqual(try look("slice-window-selected"), before)
+        XCTAssertEqual(window.frame.height, height, "and stays that high with fewer connections")
+        window.click(x: 900, y: 320)
+        wait()
+
+        window.click(x: 86, y: height - 18 - 12)   // Show all
+        _ = try look("slice-window-all")
+        XCTAssertLessThan(window.frame.height, height, "22 connections need less room than the lists did")
+        window.click(x: 1000, y: 52 + 16 + 68 + 25 + 14)   // Show lists
+        wait()
+        XCTAssertEqual(window.frame.height, height)
+
+        window.click(x: 980, y: 26)
+        XCTAssertTrue(manager.isPaused)
+        window.click(x: 980, y: 26)
+        XCTAssertFalse(manager.isPaused)
+    }
+
+    // MARK: - Speed test
+
+    func testSpeedTest() throws {
+        let older = SpeedData.results[3].id
+        try renderSpeedTest("speed")
+        try renderSpeedTest("speed-older", selection: older, edit: .init(id: older, isInTable: true), appearances: [.darkAqua])
+        try renderSpeedTest("speed-running", appearances: [.aqua, .darkAqua]) { SpeedData.run($0) }
+        try renderSpeedTest("speed-running-older", selection: older, appearances: [.aqua]) { SpeedData.run($0) }
+        try renderSpeedTest("speed-failed", appearances: [.darkAqua]) {
+            SpeedData.run($0, isUploading: false)
+            $0.receive(["type": "error", "runId": $0.activeRunID, "message": "The M-Lab upload phase timed out."], at: Date())
+        }
+    }
+
+    func testSpeedTestFirstRun() throws {
+        try renderSpeedTest("speed-consent", results: [], appearances: [.aqua]) { XCTAssertFalse($0.prepare(provider: .mlab, bypassConsent: false)) }
+        try renderSpeedTest("speed-consent-de", settings: ["appLanguage": "de"], results: [], appearances: [.darkAqua]) {
+            XCTAssertFalse($0.prepare(provider: .mlab, bypassConsent: false))
+        }
+        try renderSpeedTest("speed-empty", settings: ["speedTestProvider": "cloudflare"], results: [], appearances: [.aqua])
+        try renderSpeedTest("speed-first-run", results: [], appearances: [.aqua]) { SpeedData.run($0) }
+        try renderSpeedTest("speed-one", results: Array(SpeedData.results.prefix(1)), appearances: [.aqua])
+    }
+
+    func testSpeedTestSizes() throws {
+        try renderSpeedTest("speed-many", results: SpeedData.many, screenHeight: 1400, appearances: [.aqua])
+        try renderSpeedTest("speed-all", results: SpeedData.many, showsAll: true, screenHeight: 1400, appearances: [.darkAqua])
+        try renderSpeedTest("speed-all-low-screen", results: SpeedData.many, showsAll: true, appearances: [.aqua])
+        try renderSpeedTest("speed-low-screen", screenHeight: 640, appearances: [.aqua])
+        try renderSpeedTest("speed-narrow", settings: ["appLanguage": "de"], width: 900, appearances: [.aqua])
+        try renderSpeedTest("speed-narrow-running-fr", settings: ["appLanguage": "fr"], width: 900, appearances: [.aqua]) { SpeedData.run($0) }
+        try renderSpeedTest("speed-chosen-low", chosenHeight: 420, appearances: [.aqua])
+    }
+
+    func testSpeedTestLanguagesAndColours() throws {
+        try renderSpeedTest("speed-quiet-colours", settings: [MainWindowStyle.defaultsKey: "quiet"], appearances: [.darkAqua])
+        for language in ["de", "fr", "es", "zh-Hans", "zh-Hant"] {
+            try renderSpeedTest("speed-\(language)", settings: ["appLanguage": language], appearances: [.aqua])
+        }
+    }
+
+    private func speedTestManager(_ results: [SpeedTestResult]) throws -> SpeedTestManager {
+        let suite = "netfluss-snapshots-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        addTeardownBlock { defaults.removePersistentDomain(forName: suite) }
+        let manager = SpeedTestManager(monitor: NetworkMonitor(), defaults: defaults)
+        manager.importHistory(results)
+        return manager
+    }
+
+    private func renderSpeedTest(
+        _ name: String,
+        settings: [String: Any] = [:],
+        results: [SpeedTestResult] = SpeedData.results,
+        selection: UUID? = nil,
+        edit: SpeedTestNoteEdit? = nil,
+        showsAll: Bool = false,
+        screenHeight: CGFloat = 1000,
+        chosenHeight: CGFloat? = nil,
+        width: CGFloat = 1040,
+        appearances: [NSAppearance.Name] = [.darkAqua, .aqua],
+        change: (SpeedTestManager) -> Void = { _ in }
+    ) throws {
+        apply(["speedTestProvider": "mlab"].merging(settings) { $1 })
+        let manager = try speedTestManager(results)
+        change(manager)
+        let height = WindowHeight()
+        height.limit = screenHeight
+        height.isChosen = chosenHeight != nil
+        var fitted: CGFloat = 0
+        height.fit = { fitted = $0 }
+        let view = SpeedTestView(height: height, selection: selection, showsAll: showsAll, edit: edit).environmentObject(manager)
+        // The first picture is only taken for the height the content asks for.
+        for appearance in [appearances[0]] + appearances {
+            let size = CGSize(width: width, height: chosenHeight ?? min(max(fitted, SpeedTestLayout.minHeight), screenHeight))
+            try render(view, name: "\(name)-\(appearance == .aqua ? "light" : "dark")", appearance: appearance, size: size)
+        }
+        XCTAssertGreaterThan(fitted, 0, name)
+    }
+
+    /// The numbers of one test, as they show while the pointer rests on it.
+    func testSpeedTestChartUnderThePointer() throws {
+        apply([:])
+        let chart = SpeedTestChart(
+            results: SpeedData.results, shown: SpeedData.results[0].id, run: nil,
+            downloadColor: .teal, uploadColor: .orange, select: { _ in }, hovered: 6
+        )
+        .padding(20)
+        .background(Palette.background)
+        try render(chart, name: "speed-chart-hovered", appearance: .aqua, size: CGSize(width: 800, height: 274))
+    }
+
+    /// Selecting, sorting, writing a note and showing everything, as a user does it.
+    func testSpeedTestControls() throws {
+        apply(["speedTestProvider": "mlab"])
+        defer { UserDefaults.standard.removeObject(forKey: "speedTestProvider") }
+        let manager = try speedTestManager(SpeedData.many)
+        let window = SpeedTestWindowController().makeWindow(manager: manager)
+        window.setFrameOrigin(NSPoint(x: -9000, y: 0))
+        NSApplication.shared.setActivationPolicy(.accessory)
+        window.makeKeyAndOrderFront(nil)
+        defer { window.close() }
+        func wait() { RunLoop.main.run(until: Date().addingTimeInterval(0.4)) }
+        let content = try XCTUnwrap(window.contentView)
+        func look(_ name: String) throws -> Data {
+            wait()
+            try save(content, name: name)
+            return try Data(contentsOf: folder.appendingPathComponent("\(name).png"))
+        }
+        let newest = try look("speed-window")
+        let height = window.frame.height
+        let firstRow = SpeedTestLayout.headerHeight + 16 + 234 + 16 + 50 + 16 + SpeedTestTable.headingHeight + 12
+        let lines = ((height - firstRow + 12 - 16 - 30 - 18) / 24).rounded()
+        XCTAssertTrue([11, 16].contains(lines), "as high as its content on this screen: \(height)")
+
+        window.click(x: 100, y: firstRow + 3 * 24)
+        let older = try look("speed-window-older")
+        XCTAssertNotEqual(older, newest, "the fourth test shows at the top")
+        window.click(x: 100, y: firstRow + 3 * 24)
+        XCTAssertEqual(try look("speed-window-newest"), newest, "a second click goes back")
+        window.click(x: 244 + 8 + 26.5 * (1000 - 208 - 24 - 66) / 30, y: 200)   // the same test in the chart
+        XCTAssertEqual(try look("speed-window-by-chart"), older)
+
+        let id = SpeedData.results[0].id
+        window.click(x: 420, y: firstRow)   // Add note
+        wait()
+        let editor = try XCTUnwrap(window.firstResponder as? NSTextView, "the note is a text field now")
+        editor.insertText("Balcony", replacementRange: NSRange(location: 0, length: 0))
+        _ = try look("speed-window-note")
+        XCTAssertEqual(manager.note(for: id), "Balcony")
+        editor.doCommand(by: #selector(NSResponder.cancelOperation(_:)))
+        wait()
+        XCTAssertEqual(manager.note(for: id), "", "Escape brings back what was there")
+
+        window.click(x: 960, y: firstRow - 26)   // Down
+        XCTAssertNotEqual(try look("speed-window-by-download"), older)
+        window.click(x: 86, y: firstRow + (lines - 1) * 24)   // Show all
+        _ = try look("speed-window-all")
+        let screen = try XCTUnwrap(window.screen ?? NSScreen.main).visibleFrame.height
+        XCTAssertEqual(window.frame.height, min(height + (31 - lines) * 24, screen), accuracy: 1, "30 tests and the line that shows fewer")
     }
 
     private func statistics(_ change: (inout StatisticsArchive) -> Void) throws -> StatisticsManager {
@@ -617,6 +875,153 @@ private struct SampleData {
                 at: now.addingTimeInterval(t - 60)
             )
         }
+    }
+}
+
+/// The traffic the design was drawn with: documentation addresses and made-up names.
+@MainActor
+private enum SpeedData {
+    typealias Test = (hours: Double, isCloudflare: Bool, host: String, place: String, down: Double, up: Double, latency: Double, jitter: Double, note: String)
+
+    private static let edge = ("Cloudflare edge", "Auto-selected nearby edge")
+    private static let tests: [Test] = [
+        (0.1, false, "mlab1-fra05", "Frankfurt, DE", 312, 48.6, 11, 1.8, ""), (0.3, true, edge.0, edge.1, 388, 51.2, 9.4, 1.1, "Desk, USB-C Ethernet"),
+        (46, false, "mlab3-fra07", "Frankfurt, DE", 96, 22.4, 24, 6.2, "Living room, movie night"), (125, false, "mlab2-ams08", "Amsterdam, NL", 41, 11.8, 38, 9.5, "Hotel Wi-Fi, 4th floor"),
+        (125.1, true, edge.0, edge.1, 47, 12.3, 29, 7.7, "Hotel Wi-Fi, lobby"), (201, false, "mlab1-fra05", "Frankfurt, DE", 298, 47.9, 12, 2.1, ""),
+        (264, false, "mlab1-muc02", "Munich, DE", 184, 39.5, 16, 3.4, "Kitchen, 5 GHz"), (394, true, edge.0, edge.1, 412, 52.7, 8.8, 0.9, "New router"),
+        (407, false, "mlab3-fra07", "Frankfurt, DE", 143, 31, 19, 4.8, "Old router, last test"), (588, false, "mlab1-fra05", "Frankfurt, DE", 151, 33.6, 18, 4.1, ""),
+        (724, false, "mlab2-par04", "Paris, FR", 68, 9.4, 31, 8, "Train, phone hotspot"), (943, false, "mlab1-fra05", "Frankfurt, DE", 147, 32.2, 18, 3.9, ""),
+        (1201, true, edge.0, edge.1, 162, 34.8, 15, 3, ""), (1353, false, "mlab1-fra05", "Frankfurt, DE", 139, 30.7, 19, 4.4, "First test")
+    ]
+
+    static let results: [SpeedTestResult] = tests.map { test in
+        let finishedAt = Date().addingTimeInterval(-test.hours * 3600)
+        var result = SpeedTestResult(
+            provider: test.isCloudflare ? .cloudflare : .mlab,
+            startedAt: finishedAt.addingTimeInterval(test.isCloudflare ? -31 : -22), finishedAt: finishedAt,
+            downloadMbps: test.down, uploadMbps: test.up, latencyMs: test.latency, jitterMs: test.jitter,
+            serverName: test.host, serverLocation: test.place
+        )
+        result.note = test.note.isEmpty ? nil : test.note
+        return result
+    }
+
+    /// As many as are kept.
+    static let many: [SpeedTestResult] = results + (0..<16).map { index in
+        let finishedAt = Date().addingTimeInterval(-Double(1400 + index * 53) * 3600)
+        return SpeedTestResult(
+            provider: .mlab, startedAt: finishedAt.addingTimeInterval(-22), finishedAt: finishedAt,
+            downloadMbps: 1240 / Double(index + 3), uploadMbps: 52 - Double(index), latencyMs: 12 + Double(index), jitterMs: nil,
+            serverName: "mlab1-fra05", serverLocation: "Frankfurt, DE"
+        )
+    }
+
+    /// What the test page reports in the first 17 seconds.
+    static func run(_ manager: SpeedTestManager, isUploading: Bool = true) {
+        let start = Date().addingTimeInterval(-17)
+        guard manager.prepare(provider: .mlab, bypassConsent: true, at: start) else { return }
+        func send(_ type: String, _ seconds: Double, _ payload: [String: Any]) {
+            manager.receive(payload.merging(["type": type, "runId": manager.activeRunID]) { $1 }, at: start.addingTimeInterval(seconds))
+        }
+        send("phase", 1, ["phase": "discoveringServer", "serverName": "mlab1-fra05", "serverLocation": "Frankfurt, DE"])
+        for step in 0...40 {
+            let seconds = Double(step) / 4
+            let ramp = 1 - 0.86 * exp(-seconds / 1.5), wave = 0.05 * sin(seconds * 2.1 + 1) * exp(-seconds / 6)
+            send("progress", 2.8 + seconds, [
+                "phase": "download", "detail": "Testing download speed...", "latencyMs": 11, "downloadMbps": 304 * (ramp + wave)
+            ])
+        }
+        guard isUploading else { return }
+        for step in 0...16 {
+            let seconds = Double(step) / 4
+            let mbps = 46 * (1 - 0.8 * exp(-seconds / 1.4))
+            send("progress", 13 + seconds, ["phase": "upload", "detail": "Testing upload speed...", "uploadMbps": mbps])
+        }
+    }
+}
+
+@MainActor
+private enum SliceData {
+    typealias Flow = (app: String, host: String, transport: String, local: Int, remote: Int, down: Double, up: Double, rate: Double)
+
+    static let now = Date()
+
+    /// Megabytes, and KB/s in the last interval.
+    static let flows: [Flow] = [
+        ("Safari", "203.0.113.12", "TCP", 62114, 443, 412, 9.4, 1280), ("Zoom", "203.0.113.7", "UDP", 54120, 48801, 164, 142, 1150),
+        ("Spotify", "203.0.113.44", "TCP", 61877, 443, 186, 2.1, 324), ("Dropbox", "203.0.113.90", "TCP", 62203, 443, 38, 121, 470),
+        ("Safari", "203.0.113.12", "TCP", 62118, 443, 96, 2.8, 498), ("Finder", "192.168.1.20", "TCP", 60981, 445, 74, 22, 0),
+        ("Safari", "203.0.113.61", "TCP", 62240, 443, 58, 1.6, 221), ("GitHub Desktop", "198.51.100.14", "TCP", 61902, 443, 46, 8.2, 0),
+        ("Slack", "198.51.100.30", "TCP", 61544, 443, 18, 6.9, 36), ("Safari", "203.0.113.77", "TCP", 62251, 443, 21, 0.7, 100),
+        ("Mail", "198.51.100.52", "TCP", 61320, 993, 16, 1.2, 0), ("softwareupdated", "198.51.100.71", "TCP", 62012, 443, 14, 0.3, 0),
+        ("Zoom", "203.0.113.7", "TCP", 54133, 443, 4.6, 2.2, 13), ("Slack", "198.51.100.30", "TCP", 61546, 443, 4.1, 1.8, 3),
+        ("Safari", "198.51.100.88", "TCP", 62260, 443, 4.4, 0.9, 0), ("Terminal", "192.168.1.20", "TCP", 62299, 22, 2.8, 1.1, 3),
+        ("Spotify", "198.51.100.233", "TCP", 61880, 4070, 2.1, 0.6, 4), ("mDNSResponder", "192.168.1.1", "UDP", 53901, 53, 1.1, 0.6, 6),
+        ("Finder", "192.168.1.20", "TCP", 60990, 548, 0.9, 0.3, 0), ("apsd", "198.51.100.140", "TCP", 60412, 5223, 0.4, 0.3, 0),
+        ("mDNSResponder", "*", "UDP", 5353, 0, 0.2, 0.2, 2), ("timed", "198.51.100.160", "UDP", 49320, 123, 0.01, 0.01, 0)
+    ]
+    static let few = [flows[0], flows[10], flows[5], flows[17], flows[19]]
+
+    private static let names: [String: (String, String?)] = [
+        "203.0.113.12": ("edge-12.cdn.example.net", "NL"), "203.0.113.7": ("meet-07.video.example", "DE"),
+        "203.0.113.44": ("media-4.stream.example", "SE"), "203.0.113.90": ("sync.files.example.com", "IE"),
+        "203.0.113.61": ("img.news.example", "FR"), "198.51.100.14": ("git.code.example", "US"),
+        "198.51.100.30": ("api.chat.example", "US"), "203.0.113.77": ("tiles.maps.example", "NL"),
+        "198.51.100.52": ("imap.mail.example.org", "DE"), "198.51.100.71": ("updates.example.net", "US"),
+        "198.51.100.88": ("search.example.com", "IE"), "198.51.100.140": ("push.example.com", "US"),
+        "198.51.100.160": ("time.example.net", "SE"), "192.168.1.20": ("nas.local", nil), "192.168.1.1": ("router.local", nil)
+    ]
+
+    static func fill(_ manager: NetworkSliceManager, seconds: Int = 1260, flows: [Flow]? = nil) {
+        let flows = flows ?? Self.flows
+        manager.reset(at: now.addingTimeInterval(-Double(seconds)))
+        for second in 0...min(seconds, 250) {
+            let t = Double(second)
+            func hump(_ center: Double, _ width: Double) -> Double { exp(-pow((t - center) / width, 2)) }
+            let down = 1.1 + 0.5 * sin(t / 5) + 0.3 * sin(t / 1.7) + 4.6 * hump(72, 9) + 4 * hump(130, 6) + 2.6 * hump(180, 12) + 2 * hump(251, 8)
+            let up = 0.35 + 0.15 * sin(t / 4 + 1) + 1.8 * hump(121, 7) + 0.8 * hump(38, 9) + 0.6 * hump(248, 8)
+            manager.record(
+                RateTotals(rxRateBps: max(0.1, down) * 1_000_000, txRateBps: max(0.05, up) * 1_000_000),
+                at: now.addingTimeInterval(t - Double(min(seconds, 250)))
+            )
+        }
+        // The names come first, so that none of these addresses is looked up.
+        for flow in flows where flow.host != "*" {
+            let (name, country) = names[flow.host] ?? (nil, nil) as (String?, String?)
+            manager.setHostname(name, for: flow.host)
+            manager.setCountryCode(country, for: flow.host)
+        }
+        apply(flows, megabytes: { ($0.down, $0.up) }, to: manager, at: now.addingTimeInterval(-1))
+        apply(flows.filter { $0.rate > 0 }, megabytes: { flow in
+            let share = flow.down / (flow.down + flow.up)
+            return (flow.rate / 1000 * share, flow.rate / 1000 * (1 - share))
+        }, to: manager, at: now)
+    }
+
+    /// Ninety more of each, as after an hour of browsing.
+    static func addMore(to manager: NetworkSliceManager) {
+        let more = (1...90).map { number -> Flow in
+            ("Helper \(number)", "192.0.2.\(number)", "TCP", 50000 + number, 7000 + number, 9 / Double(number), 2 / Double(number), 0)
+        }
+        for flow in more {
+            manager.setHostname(flow.local % 3 == 0 ? "a-rather-long-name-of-a-host-\(flow.local).region.cloud.example.com" : nil, for: flow.host)
+            manager.setCountryCode(nil, for: flow.host)
+        }
+        apply(more, megabytes: { ($0.down, $0.up) }, to: manager, at: now.addingTimeInterval(1))
+        apply(flows.filter { $0.rate > 0 }, megabytes: { ($0.rate / 2000, $0.rate / 2000) }, to: manager, at: now.addingTimeInterval(2))
+    }
+
+    private static func apply(_ flows: [Flow], megabytes: (Flow) -> (Double, Double), to manager: NetworkSliceManager, at date: Date) {
+        let samples = flows.map { flow -> NetworkStatisticsClient.FlowSample in
+            let (down, up) = megabytes(flow)
+            return .init(
+                id: "\(flow.app)-\(flow.local)", appName: flow.app, protocolName: flow.transport,
+                local: .init(host: "192.168.1.94", port: flow.local),
+                remote: flow.host == "*" ? nil : .init(host: flow.host, port: flow.remote),
+                rx: UInt64(down * 1_000_000), tx: UInt64(up * 1_000_000)
+            )
+        }
+        manager.apply(NetworkSliceSampler.aggregate(flows: samples), firstInterval: 1, at: date)
     }
 }
 

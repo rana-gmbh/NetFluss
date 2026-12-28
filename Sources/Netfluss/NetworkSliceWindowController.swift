@@ -18,64 +18,42 @@
 import AppKit
 import SwiftUI
 
-@MainActor
-final class NetworkSliceWindowController: NSObject, NSWindowDelegate {
+final class NetworkSliceWindowController: FittingWindowController {
     static let shared = NetworkSliceWindowController()
 
-    private var window: NSWindow?
-    private var closingWindows: [NSWindow] = []
     private var manager: NetworkSliceManager?
+
+    init() {
+        super.init(firstHeight: NetworkSliceLayout.minHeight)
+    }
 
     func show(monitor: NetworkMonitor) {
         NotificationCenter.default.post(name: .closePopover, object: nil)
-
-        if let window, window.isVisible {
-            window.makeKeyAndOrderFront(nil)
-            window.orderFrontRegardless()
-            NSApp.activate(ignoringOtherApps: true)
-            return
-        }
+        if showAgain() { return }
 
         let manager = self.manager ?? NetworkSliceManager(monitor: monitor)
         self.manager = manager
         manager.start()
-
-        let view = LocalizedRoot {
-            NetworkSliceView()
-                .environmentObject(manager)
-                .environment(\.appTheme, .current)
-        }
-        let hosting = NSHostingController(rootView: view)
-        hosting.sizingOptions = []
-
-        let window = NSWindow(contentViewController: hosting)
-        window.title = L10n.text("Network Slice")
-        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-        window.setContentSize(NSSize(width: 1040, height: 700))
-        window.minSize = NSSize(width: 920, height: 600)
-        window.maxSize = NSSize(width: 1600, height: 1400)
-        window.isReleasedWhenClosed = false
-        window.animationBehavior = .none
-        window.delegate = self
+        let window = makeWindow(manager: manager)
         window.center()
-        window.makeKeyAndOrderFront(nil)
-        window.orderFrontRegardless()
-        NSApp.activate(ignoringOtherApps: true)
-
-        self.window = window
+        bringToFront(window)
     }
 
-    func windowWillClose(_ notification: Notification) {
-        guard let closingWindow = notification.object as? NSWindow, closingWindow == window else { return }
-        manager?.stop()
-        window = nil
-        closingWindows.append(closingWindow)
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self, weak closingWindow] in
-            guard let self, let closingWindow else { return }
-            closingWindow.delegate = nil
-            closingWindow.contentViewController = nil
-            self.closingWindows.removeAll { $0 === closingWindow }
+    /// Not on screen yet.
+    func makeWindow(manager: NetworkSliceManager) -> NSWindow {
+        let shape = Shape(
+            title: L10n.text("Network Slice"), width: 1040,
+            minSize: NSSize(width: NetworkSliceLayout.minWidth, height: NetworkSliceLayout.minHeight), maxWidth: 1600
+        )
+        return makeWindow(shape) { height in
+            LocalizedRoot {
+                NetworkSliceView(height: height)
+                    .environmentObject(manager)
+            }
         }
+    }
+
+    override func windowDidClose() {
+        manager?.stop()
     }
 }

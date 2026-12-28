@@ -522,6 +522,23 @@ struct SettingsButtonStyle: ButtonStyle {
     }
 }
 
+/// The one thing a window is for.
+struct ProminentButtonStyle: ButtonStyle {
+    @Environment(\.isEnabled) private var isEnabled
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .font(.system(size: 12.5, weight: .medium))
+            .foregroundStyle(Palette.onAccent)
+            .lineLimit(1)
+            .padding(.horizontal, 12)
+            .frame(height: 28)
+            .background(Palette.accent, in: RoundedRectangle(cornerRadius: 7, style: .continuous))
+            .fixedSize()
+            .opacity(!isEnabled ? 0.5 : (configuration.isPressed ? 0.7 : 1))
+    }
+}
+
 extension View {
     /// A text field in the settings window's own box.
     func settingsField() -> some View {

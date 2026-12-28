@@ -18,100 +18,42 @@
 import AppKit
 import SwiftUI
 
-@MainActor
-final class SpeedTestWindowController: NSObject, NSWindowDelegate {
+final class SpeedTestWindowController: FittingWindowController {
     static let shared = SpeedTestWindowController()
 
-    private var window: NSWindow?
     private var manager: SpeedTestManager?
-    private var closingWindows: [NSWindow] = []
 
-    func show(manager: SpeedTestManager, startImmediately: Bool = false, showHistory: Bool = false) {
+    init() {
+        super.init(firstHeight: 640)
+    }
+
+    func show(manager: SpeedTestManager) {
         NotificationCenter.default.post(name: .closePopover, object: nil)
+        if showAgain() { return }
 
-        self.manager = manager
-
-        if let window, window.isVisible {
-            window.makeKeyAndOrderFront(nil)
-            window.orderFrontRegardless()
-            NSApp.activate(ignoringOtherApps: true)
-            if showHistory {
-                manager.presentHistory()
-            } else {
-                manager.dismissHistory()
-            }
-            if startImmediately {
-                manager.startWithSelectedProvider()
-            }
-            return
-        }
-
-        let view = LocalizedRoot {
-            SpeedTestView()
-                .environmentObject(manager)
-                .environment(\.appTheme, .current)
-        }
-        let hosting = NSHostingController(rootView: view)
-        hosting.sizingOptions = []
-
-        let window = NSWindow(contentViewController: hosting)
-        window.title = L10n.text("Speed Test")
-        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-        let screenFrame = NSScreen.main?.visibleFrame ?? CGRect(x: 0, y: 0, width: 1440, height: 900)
-        let availableFrame = screenFrame.insetBy(dx: 40, dy: 40)
-        let minimumWidth = min(SpeedTestView.minimumWindowWidth, availableFrame.width)
-        let minimumHeight = min(SpeedTestView.minimumWindowHeight, availableFrame.height)
-        let targetWidth = min(SpeedTestView.preferredWindowWidth, availableFrame.width)
-        let measuredSize = hosting.sizeThatFits(in: NSSize(width: targetWidth, height: .greatestFiniteMagnitude))
-        let preferredHeight = min(SpeedTestView.preferredWindowHeight, availableFrame.height)
-        let targetHeight = min(
-            max(
-                max(measuredSize.height, preferredHeight),
-                minimumHeight
-            ),
-            availableFrame.height
-        )
-        window.setContentSize(NSSize(width: targetWidth, height: targetHeight))
-        window.minSize = NSSize(width: minimumWidth, height: minimumHeight)
-        window.maxSize = NSSize(width: 1280, height: 960)
-        window.isReleasedWhenClosed = false
-        window.animationBehavior = .none
-        window.delegate = self
+        let window = makeWindow(manager: manager)
         window.center()
-        window.makeKeyAndOrderFront(nil)
-        window.orderFrontRegardless()
-        NSApp.activate(ignoringOtherApps: true)
+        bringToFront(window)
+    }
 
-        self.window = window
-        if showHistory {
-            DispatchQueue.main.async {
-                manager.presentHistory()
+    /// Not on screen yet.
+    func makeWindow(manager: SpeedTestManager) -> NSWindow {
+        self.manager = manager
+        let shape = Shape(
+            title: L10n.text("Speed Test"), width: 1040,
+            minSize: NSSize(width: SpeedTestLayout.minWidth, height: SpeedTestLayout.minHeight), maxWidth: 1600
+        )
+        return makeWindow(shape) { height in
+            LocalizedRoot {
+                SpeedTestView(height: height)
+                    .environmentObject(manager)
             }
-        } else {
-            manager.dismissHistory()
-        }
-
-        if startImmediately {
-            manager.startWithSelectedProvider()
         }
     }
 
-    func windowWillClose(_ notification: Notification) {
-        guard let closingWindow = notification.object as? NSWindow, closingWindow == window else { return }
-
-        if manager?.phase.isRunning == true || manager?.isAwaitingMLabConsent == true {
-            manager?.cancel()
-        }
-        manager?.dismissHistory()
-
-        window = nil
-        closingWindows.append(closingWindow)
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self, weak closingWindow] in
-            guard let self, let closingWindow else { return }
-            closingWindow.delegate = nil
-            closingWindow.contentViewController = nil
-            self.closingWindows.removeAll { $0 === closingWindow }
-        }
+    /// A test only runs while its page is in a window.
+    override func windowDidClose() {
+        guard let manager, manager.phase.isRunning || manager.isAwaitingMLabConsent else { return }
+        manager.cancel()
     }
 }

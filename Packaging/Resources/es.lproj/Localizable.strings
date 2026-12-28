@@ -157,7 +157,6 @@
 "Queries your OPNsense router via its REST API over HTTPS. Auto uses the current default gateway. If the web interface uses plain HTTP or a different port, enter the full URL (e.g. http://192.168.1.1 or https://192.168.1.1:8443). Requires an API key and secret configured in OPNsense." = "Consulta tu router OPNsense mediante su API REST por HTTPS. Auto usa la puerta de enlace predeterminada actual. Si la interfaz web usa HTTP sin cifrar o un puerto distinto, introduce la URL completa (p. ej., http://192.168.1.1 o https://192.168.1.1:8443). Requiere una clave y un secreto de API configurados en OPNsense.";
 "Queries your OpenWRT router via ubus JSON-RPC over HTTPS. Auto uses the current default gateway, which may be the wrong router on dual-router setups. Set a fixed OpenWRT IP or URL if needed — for plain HTTP, enter http://<IP>. Requires the router's admin credentials and the uhttpd-mod-ubus package." = "Consulta tu router OpenWRT mediante ubus JSON-RPC por HTTPS. Auto usa la puerta de enlace predeterminada actual, que puede ser el router equivocado en configuraciones con dos routers. Si hace falta, define una IP o URL fija de OpenWRT — para HTTP sin cifrar, introduce http://<IP>. Requiere las credenciales de administrador del router y el paquete uhttpd-mod-ubus.";
 "Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller." = "Consulta tu puerta de enlace UniFi mediante su API local (HTTPS). Requiere una cuenta de administrador local en el controlador UniFi.";
-"Recent results saved on this Mac. Add notes to remember the exact place." = "Resultados recientes guardados en este Mac. Añade notas para recordar el lugar exacto.";
 "Release Notes ↗" = "Notas de la versión ↗";
 "Release Page ↗" = "Página de la versión ↗";
 "Released under the" = "Publicado bajo la";
@@ -218,10 +217,8 @@
 "Server" = "Servidor";
 "Waiting for a server selection" = "Esperando la selección de un servidor";
 "Started" = "Iniciada";
-"Started %@" = "Iniciada %@";
 "Not started" = "Sin iniciar";
 "Finished" = "Finalizada";
-"Finished %@" = "Finalizada %@";
 "In progress" = "En curso";
 "Notes" = "Notas";
 "Error" = "Error";
@@ -371,7 +368,6 @@
 
 // MARK: - Network Slice (2.5)
 "Network Slice" = "Network Slice";
-"Who your Mac is talking to right now." = "Con quién está hablando tu Mac ahora mismo.";
 "Traffic Rate" = "Tasa de tráfico";
 "Network Hosts" = "Hosts de red";
 "Services" = "Servicios";
@@ -389,7 +385,6 @@
 "Protocol" = "Protocolo";
 "Service" = "Servicio";
 "Back" = "Atrás";
-"%d connections" = "%d conexiones";
 
 // MARK: - Network Slice hosts mode toggle (2.5)
 "Live view — traffic from the last few seconds." = "Vista en tiempo real — tráfico de los últimos segundos.";
@@ -837,3 +832,30 @@
 "Average %@ per hour" = "Media %@ por hora";
 "Average %@ per day" = "Media %@ por día";
 "Average %@ per month" = "Media %@ por mes";
+"Traffic rate, last 4 minutes" = "Velocidad de tráfico, últimos 4 minutos";
+"Now" = "Ahora";
+"Connections" = "Conexiones";
+"%@ more hosts" = "%@ hosts más";
+"%@ more services" = "%@ servicios más";
+"%@ more apps" = "%@ apps más";
+"Click a host, service or app to see only its connections" = "Haz clic en un host, servicio o app para ver solo sus conexiones";
+"Show all connections" = "Mostrar todas las conexiones";
+"Show all" = "Mostrar todo";
+"Show lists" = "Mostrar listas";
+"1 connection" = "1 conexión";
+"%@ connections" = "%@ conexiones";
+"1 connection of this host" = "1 conexión de este host";
+"%@ connections of this host" = "%@ conexiones de este host";
+"1 connection of this service" = "1 conexión de este servicio";
+"%@ connections of this service" = "%@ conexiones de este servicio";
+"1 connection of this app" = "1 conexión de esta app";
+"%@ connections of this app" = "%@ conexiones de esta app";
+"Since opening %@" = "Desde la apertura %@";
+"Paused at %@" = "En pausa desde las %@";
+"Measuring since %1$@ (%2$@)" = "Midiendo desde las %1$@ (%2$@)";
+"This test, %@" = "Esta prueba, %@";
+"Last test" = "Última prueba";
+"Last %@ tests" = "Últimas %@ pruebas";
+"Average %@" = "Media %@";
+"Best %@" = "Mejor %@";
+"Duration" = "Duración";

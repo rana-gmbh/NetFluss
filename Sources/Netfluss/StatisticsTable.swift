@@ -94,8 +94,8 @@ struct StatisticsTable: View {
                 .lineLimit(1)
                 .accessibilityAddTraits(.isHeader)
             Spacer(minLength: 8)
-            sortButton(.download, title: "Down", name: "Download", symbol: "arrow.down", color: downloadColor)
-            sortButton(.upload, title: "Up", name: "Upload", symbol: "arrow.up", color: uploadColor)
+            sortButton(.download, title: "Down", name: "Download", direction: (true, downloadColor))
+            sortButton(.upload, title: "Up", name: "Upload", direction: (false, uploadColor))
             sortButton(.total, title: "Total", name: "Total")
         }
     }
@@ -104,30 +104,12 @@ struct StatisticsTable: View {
         _ sort: StatisticsSort,
         title: String,
         name: String,
-        symbol: String? = nil,
-        color: Color = .clear
+        direction: (isDownload: Bool, color: Color)? = nil
     ) -> some View {
-        let isSelected = sort == self.sort
-        return Button { self.sort = sort } label: {
-            HStack(spacing: 4) {
-                if let symbol {
-                    Image(systemName: symbol)
-                        .font(.system(size: 8.5, weight: .bold))
-                        .foregroundStyle(color)
-                }
-                LText(title)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(isSelected ? Palette.ink : Palette.secondary)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-            }
-            .frame(width: Self.numberWidth, height: Self.headingHeight, alignment: .trailing)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(BareButtonStyle())
-        .help(L10n.format("Sort by %@", L10n.text(name)))
-        .accessibilityLabel(L10n.format("Sort by %@", L10n.text(name)))
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
+        SortHeading(
+            title: title, name: name, direction: direction, isSelected: sort == self.sort,
+            width: Self.numberWidth, height: Self.headingHeight
+        ) { self.sort = sort }
     }
 
     private func line(
@@ -153,7 +135,7 @@ struct StatisticsTable: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             bar()
-                .frame(width: max(0, barWidth - 12), height: 7)
+                .frame(width: max(0, barWidth - 12))
                 .padding(.leading, 8)
                 .padding(.trailing, 4)
             number(amounts.downloadBytes)
@@ -176,28 +158,10 @@ struct StatisticsTable: View {
             .frame(width: Self.numberWidth, alignment: .trailing)
     }
 
-    /// Its length is the total. What the list is sorted by comes first, so that
-    /// those parts line up.
     private func bar(_ amounts: StatisticsTrafficAmounts, largest: UInt64) -> some View {
-        GeometryReader { geometry in
-            let room = Double(geometry.size.width - 1) / Double(largest)
-            let parts = [(amounts.downloadBytes, downloadColor), (amounts.uploadBytes, uploadColor)]
-            HStack(spacing: 1) {
-                ForEach(sort == .upload ? [1, 0] : [0, 1], id: \.self) { index in
-                    if parts[index].0 > 0 {
-                        RoundedRectangle(cornerRadius: 1.5, style: .circular)
-                            .fill(parts[index].1)
-                            .frame(width: max(1, CGFloat(Double(parts[index].0) * room)))
-                    }
-                }
-            }
-        }
-    }
-}
-
-private extension View {
-    func rowFrame(height: CGFloat, width: CGFloat) -> some View {
-        frame(width: width, height: height, alignment: .leading)
-            .overlay(alignment: .top) { Palette.line.frame(height: 1) }
+        TrafficBar(
+            download: Double(amounts.downloadBytes), upload: Double(amounts.uploadBytes), largest: Double(largest),
+            downloadColor: downloadColor, uploadColor: uploadColor, isUploadFirst: sort == .upload
+        )
     }
 }

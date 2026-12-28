@@ -29,7 +29,7 @@ struct StatisticsChartScale: Equatable {
     let bytesPerPoint: Double
     let lines: [Line]
 
-    init(peakDownload: UInt64, peakUpload: UInt64, height: CGFloat) {
+    init(peakDownload: UInt64, peakUpload: UInt64, height: CGFloat, mostLines: Double = 8) {
         let down = Double(peakDownload), up = Double(peakUpload)
         // The smaller side keeps some room, or its bars would touch the edge.
         let share = down + up > 0 ? min(0.68, max(0.32, down / (down + up))) : 0.6
@@ -39,7 +39,7 @@ struct StatisticsChartScale: Equatable {
 
         let span = bytesPerPoint * height
         let magnitude = pow(10, floor(log10(span / 4)))
-        let step = [1, 2, 5, 10].map { $0 * magnitude }.first { span / $0 <= 8 } ?? span
+        let step = [1, 2, 5, 10].map { $0 * magnitude }.first { span / $0 <= mostLines } ?? span
         let count = Int(span / step) + 1
         let baseline = baseline
         lines = down + up > 0
@@ -172,8 +172,8 @@ struct StatisticsChart: View {
                 let point = points[hovered]
                 HStack(spacing: 10) {
                     Text(dates.bucket(point.date)).fontWeight(.semibold)
-                    value(point.downloadBytes, symbol: "arrow.down", color: downloadColor, isRecorded: point.isRecorded)
-                    value(point.uploadBytes, symbol: "arrow.up", color: uploadColor, isRecorded: point.isRecorded)
+                    TrafficValue(isDownload: true, text: point.isRecorded ? ByteText.short(point.downloadBytes) : "—", color: downloadColor)
+                    TrafficValue(isDownload: false, text: point.isRecorded ? ByteText.short(point.uploadBytes) : "—", color: uploadColor)
                 }
                 .foregroundStyle(Palette.ink)
                 .fixedSize()
@@ -183,25 +183,12 @@ struct StatisticsChart: View {
         .lineLimit(1)
     }
 
-    private func value(_ bytes: UInt64, symbol: String, color: Color, isRecorded: Bool) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: symbol)
-                .font(.system(size: 8.5, weight: .bold))
-                .foregroundStyle(color)
-            Text(isRecorded ? ByteText.short(bytes) : "—")
-                .font(.system(size: 11.5, design: .monospaced))
-        }
-    }
-
     private func draw(in canvas: GraphicsContext, width: CGFloat, slot: CGFloat) {
         let scale = StatisticsChartScale(
             peakDownload: points.map(\.downloadBytes).max() ?? 0,
             peakUpload: points.map(\.uploadBytes).max() ?? 0,
             height: Self.plotHeight
         )
-        func text(_ string: String) -> GraphicsContext.ResolvedText {
-            canvas.resolve(Text(string).font(.system(size: 10.5, design: .monospaced)).foregroundColor(Palette.secondary))
-        }
 
         if let hovered, points.indices.contains(hovered) {
             let column = CGRect(x: CGFloat(hovered) * slot, y: 0, width: slot, height: Self.plotHeight)
@@ -210,32 +197,21 @@ struct StatisticsChart: View {
         for line in scale.lines {
             let rule = CGRect(x: 0, y: line.y, width: width, height: 1)
             canvas.fill(Path(rule), with: .color(line.bytes == 0 ? Palette.graphLine : Palette.line))
-            canvas.draw(text(ByteText.short(line.bytes)), at: CGPoint(x: width + 7, y: line.y + 0.5), anchor: .leading)
+            canvas.draw(canvas.chartLabel(ByteText.short(line.bytes)), at: CGPoint(x: width + 7, y: line.y + 0.5), anchor: .leading)
         }
 
         let barWidth = min(30, max(1, slot * 0.84))
         for (index, point) in points.enumerated() {
             let x = (CGFloat(index) + 0.5) * slot - barWidth / 2
             let down = scale.height(point.downloadBytes), up = scale.height(point.uploadBytes)
-            let round = min(2.5, barWidth / 3)
-            canvas.fill(
-                Path(
-                    roundedRect: CGRect(x: x, y: scale.baseline - down, width: barWidth, height: down),
-                    cornerRadii: RectangleCornerRadii(topLeading: min(round, down), topTrailing: min(round, down))
-                ),
-                with: .color(downloadColor)
-            )
-            canvas.fill(
-                Path(
-                    roundedRect: CGRect(x: x, y: scale.baseline + 1, width: barWidth, height: up),
-                    cornerRadii: RectangleCornerRadii(bottomLeading: min(round, up), bottomTrailing: min(round, up))
-                ),
-                with: .color(uploadColor)
+            canvas.fillBars(
+                x: x, width: barWidth, baseline: scale.baseline, down: down, up: up,
+                downloadColor: downloadColor, uploadColor: uploadColor
             )
         }
 
         for index in dates.labelled(points.map(\.date), slotWidth: slot) {
-            let label = text(dates.axis(points[index].date))
+            let label = canvas.chartLabel(dates.axis(points[index].date))
             let half = label.measure(in: CGSize(width: 200, height: 20)).width / 2
             let x = min(max((CGFloat(index) + 0.5) * slot, half), width + Self.scaleWidth - half)
             canvas.draw(label, at: CGPoint(x: x, y: Self.plotHeight + 12), anchor: .center)

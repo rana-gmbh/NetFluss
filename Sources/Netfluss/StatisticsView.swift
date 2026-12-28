@@ -15,7 +15,6 @@
 // You should have received a copy of the GNU General Public License
 // along with Netfluss. If not, see <https://www.gnu.org/licenses/>.
 
-import Combine
 import SwiftUI
 
 /// How many lines the lists of the statistics window get.
@@ -56,22 +55,12 @@ struct StatisticsLayout: Equatable {
     }
 }
 
-/// What the window and its content tell each other about its height.
-@MainActor
-final class StatisticsWindowHeight: ObservableObject {
-    /// The most the screen has room for.
-    @Published var limit: CGFloat = 900
-    /// The user has set the height, so it no longer follows the content.
-    @Published var isChosen = false
-    var fit: (CGFloat) -> Void = { _ in }
-}
-
 struct StatisticsView: View {
     @EnvironmentObject private var statisticsManager: StatisticsManager
     // Note: intentionally NOT observing NetworkMonitor — its adapters/totals
     // publish ~1/s and would re-evaluate this whole window every tick for
     // nothing. Preferences is opened via a notification instead.
-    @ObservedObject var height: StatisticsWindowHeight
+    @ObservedObject var height: WindowHeight
     /// Redraws in the new colours when they are changed in the settings.
     @StateObject private var settings = SettingsChanges()
     @AppStorage("collectStatistics") private var collectStatistics: Bool = false
@@ -86,7 +75,7 @@ struct StatisticsView: View {
 
     private enum Part { case content, nodes, notes, scroller }
 
-    init(height: StatisticsWindowHeight, range: StatisticsRange = .last24Hours) {
+    init(height: WindowHeight, range: StatisticsRange = .last24Hours) {
         self.height = height
         _range = State(initialValue: range)
     }
@@ -349,22 +338,8 @@ struct StatisticsView: View {
         .buttonStyle(SettingsButtonStyle())
     }
 
-    // MARK: - Colours
-
-    private var downloadColor: Color {
-        legible(downloadAccentColor(for: .current), fallback: AppTheme.current.downloadColor)
-    }
-
-    private var uploadColor: Color {
-        legible(uploadAccentColor(for: .current), fallback: AppTheme.current.uploadColor)
-    }
-
-    /// White and black are choices for the menu bar and would vanish in here.
-    private func legible(_ color: Color, fallback: Color) -> Color {
-        guard let rgb = NSColor(color).usingColorSpace(.deviceRGB) else { return fallback }
-        let luminance = 0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent
-        return luminance > 0.92 || luminance < 0.10 ? fallback : color
-    }
+    private var downloadColor: Color { legibleDownloadColor() }
+    private var uploadColor: Color { legibleUploadColor() }
 }
 
 // MARK: - Header
@@ -518,51 +493,15 @@ private struct StatisticsFigure: View {
         let peak = recorded.max { bytes($0) < bytes($1) }
         let average = recorded.isEmpty ? 0 : recorded.reduce(0) { $0 + bytes($1) } / UInt64(recorded.count)
         let (number, unit) = Self.parts(ByteText.short(total))
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 6) {
-                Image(systemName: isDownload ? "arrow.down" : "arrow.up")
-                    .font(.system(size: 10, weight: .bold))
-                    .foregroundStyle(color)
-                LText(isDownload ? "Download" : "Upload")
-                    .font(.system(size: 12, weight: .semibold))
-            }
-            .frame(height: 16)
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(number)
-                    .font(.system(size: 27, weight: .medium, design: .monospaced))
-                    .tracking(-0.5)
-                Text(unit)
-                    .font(.system(size: 14))
-                    .foregroundStyle(Palette.secondary)
-            }
-            .frame(height: 34)
-            Group {
-                if let peak, bytes(peak) > 0 {
-                    detail(L10n.text("Peak") + " %@ " + dates.moment(peak.date), bytes(peak))
-                }
-                detail(L10n.text(averageText), average)
-            }
-            .frame(height: 17)
+        var details = [(text: L10n.text(averageText), number: ByteText.short(average))]
+        if let peak, bytes(peak) > 0 {
+            details.insert((L10n.text("Peak") + " %@ " + dates.moment(peak.date), ByteText.short(bytes(peak))), at: 0)
         }
-        .lineLimit(1)
-        .minimumScaleFactor(0.75)
-        .accessibilityElement(children: .combine)
+        return TrafficFigure(isDownload: isDownload, number: number, unit: unit, color: color, details: details)
     }
 
     private func bytes(_ point: StatisticsTimelinePoint) -> UInt64 {
         isDownload ? point.downloadBytes : point.uploadBytes
-    }
-
-    /// `text` has the place for the number in it, which differs between languages.
-    private func detail(_ text: String, _ bytes: UInt64) -> some View {
-        let parts = text.components(separatedBy: "%@")
-        return (
-            Text(parts[0])
-                + Text(ByteText.short(bytes)).font(.system(size: 11.5, design: .monospaced)).foregroundColor(Palette.ink)
-                + Text(parts.dropFirst().joined())
-        )
-        .font(.system(size: 11.5))
-        .foregroundColor(Palette.secondary)
     }
 
     private var averageText: String {
@@ -577,25 +516,5 @@ private struct StatisticsFigure: View {
     private static func parts(_ text: String) -> (number: String, unit: String) {
         guard let space = text.lastIndex(where: \.isWhitespace) else { return (text, "") }
         return (String(text[..<space]), String(text[text.index(after: space)...]))
-    }
-}
-
-// MARK: - Measuring
-
-private struct PartHeightKey<Part: Hashable>: PreferenceKey {
-    static var defaultValue: [Part: CGFloat] { [:] }
-
-    static func reduce(value: inout [Part: CGFloat], nextValue: () -> [Part: CGFloat]) {
-        value.merge(nextValue()) { $1 }
-    }
-}
-
-private extension View {
-    func measured<Part: Hashable>(as part: Part) -> some View {
-        background(
-            GeometryReader { geometry in
-                Color.clear.preference(key: PartHeightKey<Part>.self, value: [part: geometry.size.height])
-            }
-        )
     }
 }

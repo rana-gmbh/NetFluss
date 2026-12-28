@@ -157,7 +157,6 @@
 "Queries your OPNsense router via its REST API over HTTPS. Auto uses the current default gateway. If the web interface uses plain HTTP or a different port, enter the full URL (e.g. http://192.168.1.1 or https://192.168.1.1:8443). Requires an API key and secret configured in OPNsense." = "通过 HTTPS 调用 REST API 查询你的 OPNsense 路由器。自动模式使用当前默认网关。如果网页界面仅使用 HTTP 或其他端口，请输入完整 URL（例如 http://192.168.1.1 或 https://192.168.1.1:8443）。需要在 OPNsense 中配置 API 密钥和密文。";
 "Queries your OpenWRT router via ubus JSON-RPC over HTTPS. Auto uses the current default gateway, which may be the wrong router on dual-router setups. Set a fixed OpenWRT IP or URL if needed — for plain HTTP, enter http://<IP>. Requires the router's admin credentials and the uhttpd-mod-ubus package." = "通过 HTTPS 使用 ubus JSON-RPC 查询你的 OpenWRT 路由器。自动模式使用当前默认网关，在双路由器环境中可能不是正确的路由器。如有需要，请设置固定的 OpenWRT IP 或 URL；如需纯 HTTP，请输入 http://<IP>。需要路由器的管理员凭据以及 uhttpd-mod-ubus 软件包。";
 "Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller." = "通过本地 API（HTTPS）查询 UniFi 网关。需要 UniFi 控制器上的本地管理员账户。";
-"Recent results saved on this Mac. Add notes to remember the exact place." = "保存在这台 Mac 上的最近结果。添加备注以记住具体地点。";
 "Release Notes ↗" = "发布说明 ↗";
 "Release Page ↗" = "发布页面 ↗";
 "Released under the" = "遵循";
@@ -218,10 +217,8 @@
 "Server" = "服务器";
 "Waiting for a server selection" = "正在等待选择服务器";
 "Started" = "已开始";
-"Started %@" = "已开始 %@";
 "Not started" = "未开始";
 "Finished" = "已完成";
-"Finished %@" = "已完成 %@";
 "In progress" = "进行中";
 "Notes" = "备注";
 "Error" = "错误";
@@ -371,7 +368,6 @@
 
 // MARK: - Network Slice (2.5)
 "Network Slice" = "网络切片";
-"Who your Mac is talking to right now." = "你的 Mac 此刻正在与谁通信。";
 "Traffic Rate" = "流量速率";
 "Network Hosts" = "网络主机";
 "Services" = "服务";
@@ -389,7 +385,6 @@
 "Protocol" = "协议";
 "Service" = "服务";
 "Back" = "返回";
-"%d connections" = "%d 个连接";
 
 // MARK: - Network Slice hosts mode toggle (2.5)
 "Live view — traffic from the last few seconds." = "实时视图——最近几秒的流量。";
@@ -837,3 +832,30 @@
 "Average %@ per hour" = "平均每小时 %@";
 "Average %@ per day" = "平均每天 %@";
 "Average %@ per month" = "平均每月 %@";
+"Traffic rate, last 4 minutes" = "流量速率，最近 4 分钟";
+"Now" = "当前";
+"Connections" = "连接";
+"%@ more hosts" = "另外 %@ 个主机";
+"%@ more services" = "另外 %@ 个服务";
+"%@ more apps" = "另外 %@ 个应用";
+"Click a host, service or app to see only its connections" = "点按主机、服务或应用，只查看它的连接";
+"Show all connections" = "显示所有连接";
+"Show all" = "全部显示";
+"Show lists" = "显示列表";
+"1 connection" = "1 个连接";
+"%@ connections" = "%@ 个连接";
+"1 connection of this host" = "此主机的 1 个连接";
+"%@ connections of this host" = "此主机的 %@ 个连接";
+"1 connection of this service" = "此服务的 1 个连接";
+"%@ connections of this service" = "此服务的 %@ 个连接";
+"1 connection of this app" = "此应用的 1 个连接";
+"%@ connections of this app" = "此应用的 %@ 个连接";
+"Since opening %@" = "打开以来 %@";
+"Paused at %@" = "已于 %@ 暂停";
+"Measuring since %1$@ (%2$@)" = "自 %1$@ 起测量（%2$@）";
+"This test, %@" = "本次测试，%@";
+"Last test" = "最近一次测试";
+"Last %@ tests" = "最近 %@ 次测试";
+"Average %@" = "平均 %@";
+"Best %@" = "最佳 %@";
+"Duration" = "用时";

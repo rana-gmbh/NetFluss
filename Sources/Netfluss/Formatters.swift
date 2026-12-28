@@ -26,6 +26,32 @@ struct RateFormatter {
         return format(value, units: ["B/s", "KB/s", "MB/s", "GB/s", "TB/s"])
     }
 
+    /// Three digits at most, for columns of rates: 324 KB/s, 12,3 MB/s, 1,78 MB/s.
+    /// Nothing is a dash.
+    static func short(_ bytesPerSecond: Double, useBits: Bool) -> String {
+        guard bytesPerSecond > 0 else { return "–" }
+        let (number, unit) = shortParts(bytesPerSecond, useBits: useBits)
+        return "\(number) \(unit)"
+    }
+
+    /// `isPadded` keeps the zeros at the end, so that a number that changes every
+    /// second keeps its width.
+    static func shortParts(_ bytesPerSecond: Double, useBits: Bool, isPadded: Bool = false) -> (number: String, unit: String) {
+        let units = useBits ? ["Kb/s", "Mb/s", "Gb/s", "Tb/s"] : ["KB/s", "MB/s", "GB/s", "TB/s"]
+        var value = max(0, bytesPerSecond) * (useBits ? 8 : 1) / 1000
+        var unit = 0
+        // 999.6 would be rounded to four digits.
+        while value >= 999.5, unit < units.count - 1 {
+            value /= 1000
+            unit += 1
+        }
+        // Next to nothing is still something.
+        if value > 0 { value = max(value, 0.1) }
+        let decimals = value >= 99.95 ? 0 : (value >= 9.995 || unit == 0 ? 1 : 2)
+        let style = FloatingPointFormatStyle<Double>.number.precision(.fractionLength((isPadded && value > 0 ? decimals : 0)...decimals)).grouping(.never)
+        return (value.formatted(style.locale(AppLanguage.selected.regionalLocale)), units[unit])
+    }
+
     static func formatLinkSpeed(_ bps: UInt64?, useBits: Bool) -> String {
         guard let bps else { return "—" }
         if useBits {
