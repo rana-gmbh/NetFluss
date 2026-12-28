@@ -122,14 +122,8 @@
   <data name="Collect historical statistics" xml:space="preserve">
     <value>收集历史统计</value>
   </data>
-  <data name="Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." xml:space="preserve">
-    <value>默认关闭，以避免额外后台工作和耗电。启用后，NetFluss 会保存适配器的小时和每日汇总，并可选择分析 App 流量。</value>
-  </data>
   <data name="Collect app statistics" xml:space="preserve">
     <value>收集 App 统计</value>
-  </data>
-  <data name="App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." xml:space="preserve">
-    <value>App 统计默认开启，可能会增加耗电，因为 NetFluss 会在后台定期采样每个 App 的网络使用量。</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>外观</value>
@@ -1036,12 +1030,6 @@
   <data name="Clear custom date range" xml:space="preserve">
     <value>清除自定义日期范围</value>
   </data>
-  <data name="Apps to Hide…" xml:space="preserve">
-    <value>要隐藏的应用…</value>
-  </data>
-  <data name="Apps to Hide ({0})…" xml:space="preserve">
-    <value>要隐藏的应用 ({0})…</value>
-  </data>
   <data name="VPN" xml:space="preserve">
     <value>VPN</value>
   </data>
@@ -1143,9 +1131,6 @@
   </data>
   <data name="If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool&apos;s full output." xml:space="preserve">
     <value>如果 VPN 连接失败，请复制此日志并发送——它记录了内置工具、其架构以及连接工具的完整输出。</value>
-  </data>
-  <data name="When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." xml:space="preserve">
-    <value>启用后，VPN/隧道适配器（utun、tun、tap、ipsec、ppp）将从总计中排除。回环和 AirDrop 始终被排除，因为它们不承载互联网流量。所有适配器仍会显示在适配器列表中。</value>
   </data>
   <data name="Network Slice" xml:space="preserve">
     <value>网络切片</value>
@@ -2275,6 +2260,150 @@
   <data name="Disconnect it first, then import again." xml:space="preserve">
     <value>请先断开连接，然后重新导入。</value>
   </data>
+  <data name="Instrument" xml:space="preserve">
+    <value>仪表</value>
+  </data>
+  <data name="Classic" xml:space="preserve">
+    <value>经典</value>
+  </data>
+  <data name="Everything in one wide view" xml:space="preserve">
+    <value>宽视图，一览全部信息</value>
+  </data>
+  <data name="One narrow column" xml:space="preserve">
+    <value>单列窄视图</value>
+  </data>
+  <data name="Last 60 seconds" xml:space="preserve">
+    <value>最近 60 秒</value>
+  </data>
+  <data name="Last 60 seconds, peak ↓ {0} ↑ {1}" xml:space="preserve">
+    <value>最近 60 秒，峰值 ↓ {0} ↑ {1}</value>
+  </data>
+  <data name="Since {0}" xml:space="preserve">
+    <value>自 {0} 起</value>
+  </data>
+  <data name="Show all {0} networks" xml:space="preserve">
+    <value>显示全部 {0} 个网络</value>
+  </data>
+  <data name="Show fewer" xml:space="preserve">
+    <value>收起</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Startup" xml:space="preserve">
+    <value>启动</value>
+  </data>
+  <data name="Measurement" xml:space="preserve">
+    <value>测量</value>
+  </data>
+  <data name="Updates and privacy" xml:space="preserve">
+    <value>更新与隐私</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>位置</value>
+  </data>
+  <data name="Privileged helper" xml:space="preserve">
+    <value>特权辅助工具</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>合计</value>
+  </data>
+  <data name="Drag to change the order in the main window." xml:space="preserve">
+    <value>拖动以更改主窗口中的顺序。</value>
+  </data>
+  <data name="The Download and Upload summary and the menu bar use only the adapters switched on here." xml:space="preserve">
+    <value>下载/上传汇总和菜单栏只使用此处已开启的适配器。</value>
+  </data>
+  <data name="Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." xml:space="preserve">
+    <value>不计入 utun、tun、tap、ipsec 和 ppp。回环和 AirDrop 从不计入，因为它们不承载互联网流量。</value>
+  </data>
+  <data name="Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." xml:space="preserve">
+    <value>保存每个适配器的小时和每日总计。默认关闭，以避免额外后台工作和耗电。</value>
+  </data>
+  <data name="Samples per-app network usage in the background, which may increase energy use." xml:space="preserve">
+    <value>在后台采样每个 App 的网络使用量，可能会增加耗电。</value>
+  </data>
+  <data name="Proxy controller" xml:space="preserve">
+    <value>代理控制器</value>
+  </data>
+  <data name="Apps that used bandwidth in the last 60 seconds" xml:space="preserve">
+    <value>最近 60 秒使用过带宽的 App</value>
+  </data>
+  <data name="Hidden apps" xml:space="preserve">
+    <value>已隐藏的 App</value>
+  </data>
+  <data name="Main window view" xml:space="preserve">
+    <value>主窗口视图</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>默认</value>
+  </data>
+  <data name="Menu bar rates" xml:space="preserve">
+    <value>菜单栏速率</value>
+  </data>
+  <data name="Colors" xml:space="preserve">
+    <value>颜色</value>
+  </data>
+  <data name="Automatic uses the colors of the selected main window view." xml:space="preserve">
+    <value>“自动”使用所选主窗口视图的颜色。</value>
+  </data>
+  <data name="Menu bar indicators" xml:space="preserve">
+    <value>菜单栏指示器</value>
+  </data>
+  <data name="Menu bar preview" xml:space="preserve">
+    <value>菜单栏预览</value>
+  </data>
+  <data name="Main window sections" xml:space="preserve">
+    <value>主窗口分区</value>
+  </data>
+  <data name="Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>拖动以重新排序。“仪表”从上到下填充各列。每个视图保留自己的顺序。在此切换的分区也会在其所属面板中切换。</value>
+  </data>
+  <data name="Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>拖动以重新排序。每个视图保留自己的顺序。在此切换的分区也会在其所属面板中切换。</value>
+  </data>
+  <data name="Drag to reorder" xml:space="preserve">
+    <value>拖动以重新排序</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>自动</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>绿色</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>蓝色</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>橙色</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>红色</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>黄色</value>
+  </data>
+  <data name="Teal" xml:space="preserve">
+    <value>青色</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>紫色</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>粉色</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>白色</value>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>黑色</value>
+  </data>
+  <data name="Rename “{0}”" xml:space="preserve">
+    <value>重命名“{0}”</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>“{0}”已存在。</value>
   </data>
@@ -2338,20 +2467,11 @@
   <data name="At most {0} servers." xml:space="preserve">
     <value>最多 {0} 个服务器。</value>
   </data>
-  <data name="Automatic" xml:space="preserve">
-    <value>自动</value>
-  </data>
   <data name="Beside the clock, with room for full units. Windows offers no supported way to do this, so it is best effort — NetFluss falls back to the notification area if the taskbar moves out from under it." xml:space="preserve">
     <value>显示在时钟旁边，可容纳完整单位。Windows 未提供官方支持的方式，因此尽力而为——若任务栏发生变化，NetFluss 会改为显示在通知区域。</value>
   </data>
-  <data name="Black" xml:space="preserve">
-    <value>黑色</value>
-  </data>
   <data name="Blank server address." xml:space="preserve">
     <value>服务器地址为空。</value>
-  </data>
-  <data name="Blue" xml:space="preserve">
-    <value>蓝色</value>
   </data>
   <data name="Buy me a coffee" xml:space="preserve">
     <value>请我喝杯咖啡</value>
@@ -2410,9 +2530,6 @@
   <data name="Dashboard Basic" xml:space="preserve">
     <value>基础仪表盘</value>
   </data>
-  <data name="Default" xml:space="preserve">
-    <value>默认</value>
-  </data>
   <data name="Delete history" xml:space="preserve">
     <value>删除历史记录</value>
   </data>
@@ -2440,9 +2557,6 @@
   <data name="Download…" xml:space="preserve">
     <value>下载…</value>
   </data>
-  <data name="Drag to reorder" xml:space="preserve">
-    <value>拖动以重新排序</value>
-  </data>
   <data name="Drag to reorder sections in the popover. Toggling a row mirrors the corresponding setting on the DNS, Wi-Fi, Top Apps and Statistics pages." xml:space="preserve">
     <value>拖动以重新排列弹出窗口中的各个部分。切换某一行等同于更改 DNS、Wi-Fi、热门 App 和统计页面上的相应设置。</value>
   </data>
@@ -2469,9 +2583,6 @@
   </data>
   <data name="Give the preset at least one server." xml:space="preserve">
     <value>请为预设至少提供一个服务器。</value>
-  </data>
-  <data name="Green" xml:space="preserve">
-    <value>绿色</value>
   </data>
   <data name="Hidden apps stay out of Top Apps and the statistics lists. Pick one that used the network in the last minute, or type its name." xml:space="preserve">
     <value>隐藏的 App 不会出现在热门 App 和统计列表中。请选择最近一分钟内使用过网络的 App，或输入其名称。</value>
@@ -2617,14 +2728,8 @@
   <data name="Open…" xml:space="preserve">
     <value>打开…</value>
   </data>
-  <data name="Orange" xml:space="preserve">
-    <value>橙色</value>
-  </data>
   <data name="Password for “{0}”" xml:space="preserve">
     <value>“{0}”的密码</value>
-  </data>
-  <data name="Pink" xml:space="preserve">
-    <value>粉色</value>
   </data>
   <data name="Pinned networks stay at the top of the list, and stay listed as “Not available” while out of range. Pin one with the pin button in the popover." xml:space="preserve">
     <value>固定的网络会保持在列表顶部，超出范围时显示为“不可用”。可使用弹出窗口中的图钉按钮固定网络。</value>
@@ -2637,9 +2742,6 @@
   </data>
   <data name="Preview" xml:space="preserve">
     <value>预览</value>
-  </data>
-  <data name="Purple" xml:space="preserve">
-    <value>紫色</value>
   </data>
   <data name="Recent results saved on this PC. Add notes to remember the exact place." xml:space="preserve">
     <value>保存在这台电脑上的最近结果。添加备注以记住具体地点。</value>
@@ -2746,9 +2848,6 @@
   <data name="Taskbar and widget layout" xml:space="preserve">
     <value>任务栏和小组件布局</value>
   </data>
-  <data name="Teal" xml:space="preserve">
-    <value>青色</value>
-  </data>
   <data name="Text size" xml:space="preserve">
     <value>文字大小</value>
   </data>
@@ -2809,9 +2908,6 @@
   <data name="Top download and upload apps come from Windows&apos; own data usage records — the numbers behind Settings → Network &amp; internet → Data usage. It costs nothing to keep on, goes back to before NetFluss was installed, and is updated by Windows about once an hour." xml:space="preserve">
     <value>下载和上传排行 App 来自 Windows 自身的数据使用量记录——即“设置 → 网络和 Internet → 数据使用量”背后的数据。保持开启不消耗资源，可追溯到安装 NetFluss 之前，并由 Windows 大约每小时更新一次。</value>
   </data>
-  <data name="Totals" xml:space="preserve">
-    <value>合计</value>
-  </data>
   <data name="Turn on statistics" xml:space="preserve">
     <value>开启统计</value>
   </data>
@@ -2860,9 +2956,6 @@
   <data name="Which public address to show. Looked up via ipify.org." xml:space="preserve">
     <value>显示哪个公网地址。通过 ipify.org 查询。</value>
   </data>
-  <data name="White" xml:space="preserve">
-    <value>白色</value>
-  </data>
   <data name="Who your PC is talking to right now." xml:space="preserve">
     <value>你的电脑此刻正在与谁通信。</value>
   </data>
@@ -2886,9 +2979,6 @@
   </data>
   <data name="Write &apos;{0}&apos; as &apos;{1}&apos;." xml:space="preserve">
     <value>请将“{0}”写为“{1}”。</value>
-  </data>
-  <data name="Yellow" xml:space="preserve">
-    <value>黄色</value>
   </data>
   <data name="Your taskbar is dark. Shown at each display scaling." xml:space="preserve">
     <value>你的任务栏为深色。以各种显示缩放比例显示。</value>
@@ -2997,9 +3087,6 @@
   </data>
   <data name="Leave empty to use Windows&apos; own check. An address of your own is asked directly; a redirect counts as a login page." xml:space="preserve">
     <value>留空则使用 Windows 自带的检测。自定义地址会被直接访问；重定向视为登录页面。</value>
-  </data>
-  <data name="Red" xml:space="preserve">
-    <value>红色</value>
   </data>
   <data name="Show active resolver on the taskbar" xml:space="preserve">
     <value>在任务栏上显示当前解析器</value>

@@ -25,9 +25,7 @@
 "Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list." = "Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list.";
 "Statistics" = "Statistics";
 "Collect historical statistics" = "Collect historical statistics";
-"Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." = "Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis.";
 "Collect app statistics" = "Collect app statistics";
-"App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." = "App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background.";
 "Appearance" = "Appearance";
 "Upload arrow ↑" = "Upload arrow ↑";
 "Download arrow ↓" = "Download arrow ↓";
@@ -334,8 +332,6 @@
 "Dashboard (basic)" = "Dashboard (basic)";
 "Clear custom date range" = "Clear custom date range";
 
-"Apps to Hide…" = "Apps to Hide…";
-"Apps to Hide (%d)…" = "Apps to Hide (%d)…";
 
 
 /* VPN (v2.4) */
@@ -375,7 +371,6 @@
 "Copied to clipboard." = "Copied to clipboard.";
 "If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output." = "If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output.";
 
-"When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." = "When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list.";
 
 // MARK: - Network Slice (2.5)
 "Network Slice" = "Network Slice";
@@ -776,3 +771,51 @@
 "Unsupported profile type." = "Unsupported profile type.";
 "The profile's files are incomplete or unsafe." = "The profile's files are incomplete or unsafe.";
 "Disconnect it first, then import again." = "Disconnect it first, then import again.";
+"Instrument" = "Instrument";
+"Classic" = "Classic";
+"Everything in one wide view" = "Everything in one wide view";
+"One narrow column" = "One narrow column";
+"Last 60 seconds" = "Last 60 seconds";
+"Last 60 seconds, peak ↓ %@ ↑ %@" = "Last 60 seconds, peak ↓ %@ ↑ %@";
+"Since %@" = "Since %@";
+"Show all %ld networks" = "Show all %ld networks";
+"Show fewer" = "Show fewer";
+"Close" = "Close";
+"Startup" = "Startup";
+"Measurement" = "Measurement";
+"Updates and privacy" = "Updates and privacy";
+"Location" = "Location";
+"Privileged helper" = "Privileged helper";
+"Totals" = "Totals";
+"Drag to change the order in the main window." = "Drag to change the order in the main window.";
+"The Download and Upload summary and the menu bar use only the adapters switched on here." = "The Download and Upload summary and the menu bar use only the adapters switched on here.";
+"Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." = "Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic.";
+"Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." = "Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use.";
+"Samples per-app network usage in the background, which may increase energy use." = "Samples per-app network usage in the background, which may increase energy use.";
+"Proxy controller" = "Proxy controller";
+"Apps that used bandwidth in the last 60 seconds" = "Apps that used bandwidth in the last 60 seconds";
+"Hidden apps" = "Hidden apps";
+"Main window view" = "Main window view";
+"Default" = "Default";
+"Menu bar rates" = "Menu bar rates";
+"Colors" = "Colors";
+"Automatic uses the colors of the selected main window view." = "Automatic uses the colors of the selected main window view.";
+"Menu bar indicators" = "Menu bar indicators";
+"Menu bar preview" = "Menu bar preview";
+"Main window sections" = "Main window sections";
+"Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." = "Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane.";
+"Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." = "Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane.";
+"Drag to reorder" = "Drag to reorder";
+"Automatic" = "Automatic";
+"Custom" = "Custom";
+"Green" = "Green";
+"Blue" = "Blue";
+"Orange" = "Orange";
+"Red" = "Red";
+"Yellow" = "Yellow";
+"Teal" = "Teal";
+"Purple" = "Purple";
+"Pink" = "Pink";
+"White" = "White";
+"Black" = "Black";
+"Rename “%@”" = "Rename “%@”";

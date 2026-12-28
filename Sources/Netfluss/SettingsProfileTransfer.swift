@@ -28,6 +28,8 @@ struct ProfileSettingKey: Sendable {
     static let colors: Set<String> = [
         "system", "custom", "green", "blue", "red", "orange", "yellow", "teal", "purple", "pink", "white", "black"
     ]
+    /// The arrow colours can also follow the main window view.
+    static let arrowColors = colors.union([automaticAccentID])
 
     /// Shared with Windows; see the table in docs/SETTINGS-PROFILE.md.
     static let shared: [ProfileSettingKey] = [
@@ -48,9 +50,9 @@ struct ProfileSettingKey: Sendable {
         .init("topAppsGracePeriodSeconds", .double(1...30)),
         .init("excludeLocalNetworkTraffic", .bool),
         .init("hiddenApps", .stringArray),
-        .init("downloadColor", .string(colors)),
+        .init("downloadColor", .string(arrowColors)),
         .init("downloadColorHex", .hexColor),
-        .init("uploadColor", .string(colors)),
+        .init("uploadColor", .string(arrowColors)),
         .init("uploadColorHex", .hexColor),
         .init("menuBarFontSize", .double(8...16)),
         .init("menuBarIconSymbol", .string(Set(MenuBarIconLibrary.options.map(\.id)))),
@@ -115,7 +117,9 @@ struct ProfileSettingKey: Sendable {
         .init("menuBarUploadTextColor", .string(colors)),
         .init("menuBarUploadTextColorHex", .hexColor),
         .init("menuBarDownloadTextColor", .string(colors)),
-        .init("menuBarDownloadTextColorHex", .hexColor)
+        .init("menuBarDownloadTextColorHex", .hexColor),
+        .init(MainWindowStyle.defaultsKey, .string(Set(MainWindowStyle.allCases.map(\.rawValue)))),
+        .init("instrumentSectionOrder", .stringArray)
     ]
 
     func read(from defaults: UserDefaults) -> ProfileValue {

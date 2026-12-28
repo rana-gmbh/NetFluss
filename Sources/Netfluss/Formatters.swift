@@ -42,6 +42,15 @@ struct RateFormatter {
         return String(format: "%.0f Mb/s", value)
     }
 
+    /// What a line can carry, rounded: "125 MB/s", or "1 Gb/s" in bits.
+    static func formatCapacity(bitsPerSecond: Double, useBits: Bool) -> String {
+        let value = useBits ? bitsPerSecond : bitsPerSecond / 8
+        let units = useBits ? ["Kb/s", "Mb/s", "Gb/s"] : ["KB/s", "MB/s", "GB/s"]
+        if value >= 1_000_000_000 { return String(format: "%.0f %@", value / 1_000_000_000, units[2]) }
+        if value >= 1_000_000 { return String(format: "%.0f %@", value / 1_000_000, units[1]) }
+        return String(format: "%.0f %@", value / 1_000, units[0])
+    }
+
     /// Format a rate with a pinned unit scale and fixed decimal places.
     /// `pinnedUnit`: "auto", "K", "M", "G"  — the scale to pin to.
     /// `decimals`: number of decimal places (0–3).

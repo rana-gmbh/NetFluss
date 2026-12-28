@@ -43,7 +43,7 @@ final class NetworkSliceWindowController: NSObject, NSWindowDelegate {
         let view = LocalizedRoot {
             NetworkSliceView()
                 .environmentObject(manager)
-                .environment(\.appTheme, .system)
+                .environment(\.appTheme, .current)
         }
         let hosting = NSHostingController(rootView: view)
         hosting.sizingOptions = []

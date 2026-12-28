@@ -87,10 +87,14 @@ Netfluss is a pure-SwiftPM macOS menu bar app. Its only third-party dependency i
 | `AppState.swift` | Owns `NetworkMonitor` + `StatusBarController`; registers all `UserDefaults` defaults |
 | `NetworkMonitor.swift` | `@MainActor ObservableObject`; drives a `DispatchSourceTimer`; publishes `adapters`, `totals`, `topApps`, IP addresses, DNS state |
 | `StatusBarController.swift` | Owns `NSStatusItem` + `NSPopover`; subscribes to `monitor.$totals` via Combine; handles menu bar label vs icon mode |
-| `MenuBarView.swift` | SwiftUI popover content (header totals, adapter cards in a ScrollView capped at 6, IP section, DNS switcher, Top Apps) |
-| `PreferencesView.swift` | SwiftUI `Form` inside an `NSWindow` managed by `PreferencesWindowController` |
+| `MainWindowStyle.swift` | The main window views (`mainWindowStyle`: `instrument`, the default, or `classic`), and per view: section order key, default order, popover height key. `PopoverSection.isEnabled` / `setEnabled` map a section to its preference |
+| `InstrumentView.swift`, `InstrumentSections.swift` | The Instrument view: rates and 60 s graph on top, network flow, then the sections in up to three columns |
+| `MenuBarView.swift` | The Classic view: one 340 pt column (header totals, adapter cards in a ScrollView capped at 6, IP section, DNS switcher, Top Apps) |
+| `RateHistory.swift` | The last 60 s of total rates for the graph, filled while no window is open |
+| `PreferencesView.swift` | Settings window: tabs in the title bar plus search; one `Preferences…Pane.swift` per tab. The `NSWindow` is made by `PreferencesWindowController` |
+| `SettingsControls.swift` | The rows, switches, segments, colour menus and reorder list all panes are built from. A new setting also needs an entry in `PreferencesSearch.swift` (a test checks) |
 | `Models.swift` | Value types: `AdapterStatus`, `RateTotals`, `AppTraffic`, `InterfaceSample`, `DNSPreset` |
-| `Themes.swift` | `AppTheme` struct + Dracula/Nord/Solarized presets; `Color(hex:)` extension |
+| `Themes.swift` | `AppTheme` struct + Dracula/Nord/Solarized presets; `Palette` (colours of Instrument and the settings window, light and dark); `Color(hex:)` extension |
 | `Formatters.swift` | `RateFormatter.formatRate()` — bits vs bytes, auto-scaling |
 | `EncryptedDNS.swift` | DoH/DoT via `NEDNSSettingsManager` (no helper, no proxy): one per-app system config; switching to plain DNS *pauses* it by limiting it to the dummy match domain `paused.netfluss.invalid` instead of removing it, so the user's approval survives (an on-demand Disconnect rule does NOT stop a running config). The user must switch it on in System Settings › Network › VPN & Filters — apps can't. Needs the `dns-settings` entitlement (raw builds report it unavailable). No DNS-over-QUIC: macOS has no native support |
 | `AppUpdater.swift` | Sparkle 2 wrapper: feed = `appcast.xml` on the latest GitHub release (`SUFeedURL`), EdDSA key `SUPublicEDKey` in `Info.plist`; only starts inside a bundled `.app` with that key, otherwise "Check for Updates" opens the releases page |
@@ -120,7 +124,7 @@ Top Apps, app statistics and the Network Slice come from `NetworkStatisticsClien
 
 ### Popover layout constraint
 
-Adapter cards are in a `ScrollView` capped at 6 cards tall (`adapterScrollHeight` in `MenuBarView.swift`). IP addresses and Top Apps are always outside the scroll area. This prevents the popover from growing beyond screen height when many VPN/virtual interfaces are active.
+In the Classic view adapter cards are in a `ScrollView` capped at 6 cards tall (`adapterScrollHeight` in `MenuBarView.swift`). IP addresses and Top Apps are always outside the scroll area. This prevents the popover from growing beyond screen height when many VPN/virtual interfaces are active.
 
 ### Adapter ordering and custom names
 
@@ -128,7 +132,11 @@ Stored in `UserDefaults`:
 - `"adapterOrder"` — `[String]` of BSD names in user-defined order
 - `"adapterCustomNames"` — JSON-encoded `[String: String]` BSD name → custom label
 
-Both are read in `MenuBarView.filteredAdapters()` and `PreferencesView.sortedAdapterRows`.
+Both are read in `MenuBarView.filteredAdapters()`, the Instrument view and `PreferencesAdaptersPane.swift`.
+
+### Pictures of the windows
+
+`NETFLUSS_SNAPSHOTS=<folder> swift test --filter WindowSnapshotTests` renders the main window and every settings pane with sample data, light and dark.
 
 ## Releasing
 

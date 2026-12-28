@@ -40,7 +40,7 @@ final class StatisticsWindowController: NSObject, NSWindowDelegate {
             StatisticsView()
                 .environmentObject(manager)
                 .environmentObject(manager.monitoredNetwork)
-                .environment(\.appTheme, .system)
+                .environment(\.appTheme, .current)
         }
         let hosting = NSHostingController(rootView: view)
         hosting.sizingOptions = []

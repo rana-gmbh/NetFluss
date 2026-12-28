@@ -25,9 +25,7 @@
 "Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list." = "utun、tun、tap、ipsec、ppp 等隧道适配器会从总计中排除，但仍显示在适配器列表中。";
 "Statistics" = "统计";
 "Collect historical statistics" = "收集历史统计";
-"Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." = "默认关闭，以避免额外后台工作和耗电。启用后，NetFluss 会保存适配器的小时和每日汇总，并可选择分析 App 流量。";
 "Collect app statistics" = "收集 App 统计";
-"App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." = "App 统计默认开启，可能会增加耗电，因为 NetFluss 会在后台定期采样每个 App 的网络使用量。";
 "Appearance" = "外观";
 "Upload arrow ↑" = "上传箭头 ↑";
 "Download arrow ↓" = "下载箭头 ↓";
@@ -334,8 +332,6 @@
 "Dashboard (basic)" = "仪表盘（基本）";
 "Clear custom date range" = "清除自定义日期范围";
 
-"Apps to Hide…" = "要隐藏的应用…";
-"Apps to Hide (%d)…" = "要隐藏的应用 (%d)…";
 
 
 /* VPN (v2.4) */
@@ -375,7 +371,6 @@
 "Copied to clipboard." = "已复制到剪贴板。";
 "If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output." = "如果 VPN 连接失败，请复制此日志并发送——它记录了内置工具、其架构以及连接工具的完整输出。";
 
-"When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." = "启用后，VPN/隧道适配器（utun、tun、tap、ipsec、ppp）将从总计中排除。回环和 AirDrop 始终被排除，因为它们不承载互联网流量。所有适配器仍会显示在适配器列表中。";
 
 // MARK: - Network Slice (2.5)
 "Network Slice" = "网络切片";
@@ -776,3 +771,51 @@
 "Unsupported profile type." = "不支持的配置类型。";
 "The profile's files are incomplete or unsafe." = "该配置的文件不完整或不安全。";
 "Disconnect it first, then import again." = "请先断开连接，然后重新导入。";
+"Instrument" = "仪表";
+"Classic" = "经典";
+"Everything in one wide view" = "宽视图，一览全部信息";
+"One narrow column" = "单列窄视图";
+"Last 60 seconds" = "最近 60 秒";
+"Last 60 seconds, peak ↓ %@ ↑ %@" = "最近 60 秒，峰值 ↓ %@ ↑ %@";
+"Since %@" = "自 %@ 起";
+"Show all %ld networks" = "显示全部 %ld 个网络";
+"Show fewer" = "收起";
+"Close" = "关闭";
+"Startup" = "启动";
+"Measurement" = "测量";
+"Updates and privacy" = "更新与隐私";
+"Location" = "位置";
+"Privileged helper" = "特权辅助工具";
+"Totals" = "总计";
+"Drag to change the order in the main window." = "拖动以更改主窗口中的顺序。";
+"The Download and Upload summary and the menu bar use only the adapters switched on here." = "下载/上传汇总和菜单栏只使用此处已开启的适配器。";
+"Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." = "不计入 utun、tun、tap、ipsec 和 ppp。回环和 AirDrop 从不计入，因为它们不承载互联网流量。";
+"Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." = "保存每个适配器的小时和每日总计。默认关闭，以避免额外后台工作和耗电。";
+"Samples per-app network usage in the background, which may increase energy use." = "在后台采样每个 App 的网络使用量，可能会增加耗电。";
+"Proxy controller" = "代理控制器";
+"Apps that used bandwidth in the last 60 seconds" = "最近 60 秒使用过带宽的 App";
+"Hidden apps" = "已隐藏的 App";
+"Main window view" = "主窗口视图";
+"Default" = "默认";
+"Menu bar rates" = "菜单栏速率";
+"Colors" = "颜色";
+"Automatic uses the colors of the selected main window view." = "“自动”使用所选主窗口视图的颜色。";
+"Menu bar indicators" = "菜单栏指示器";
+"Menu bar preview" = "菜单栏预览";
+"Main window sections" = "主窗口分区";
+"Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." = "拖动以重新排序。“仪表”从上到下填充各列。每个视图保留自己的顺序。在此切换的分区也会在其所属面板中切换。";
+"Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." = "拖动以重新排序。每个视图保留自己的顺序。在此切换的分区也会在其所属面板中切换。";
+"Drag to reorder" = "拖动以重新排序";
+"Automatic" = "自动";
+"Custom" = "自定义";
+"Green" = "绿色";
+"Blue" = "蓝色";
+"Orange" = "橙色";
+"Red" = "红色";
+"Yellow" = "黄色";
+"Teal" = "青色";
+"Purple" = "紫色";
+"Pink" = "粉色";
+"White" = "白色";
+"Black" = "黑色";
+"Rename “%@”" = "重命名“%@”";

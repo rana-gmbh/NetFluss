@@ -25,9 +25,7 @@
 "Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list." = "Les adaptateurs tunnel comme utun, tun, tap, ipsec et ppp sont exclus des totaux, mais restent visibles dans la liste des adaptateurs.";
 "Statistics" = "Statistiques";
 "Collect historical statistics" = "Collecter l'historique des statistiques";
-"Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." = "Désactivé par défaut pour éviter un travail en arrière-plan et une consommation d'énergie supplémentaires. Si cette option est activée, NetFluss conserve des cumuls horaires et quotidiens pour les adaptateurs et, en option, une analyse du trafic par app.";
 "Collect app statistics" = "Collecter les statistiques des apps";
-"App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." = "Les statistiques des apps sont activées par défaut et peuvent augmenter la consommation d'énergie, car NetFluss échantillonne régulièrement l'utilisation du réseau par app en arrière-plan.";
 "Appearance" = "Apparence";
 "Upload arrow ↑" = "Flèche d'envoi ↑";
 "Download arrow ↓" = "Flèche de téléchargement ↓";
@@ -334,8 +332,6 @@
 "Dashboard (basic)" = "Tableau de bord (simple)";
 "Clear custom date range" = "Effacer la période personnalisée";
 
-"Apps to Hide…" = "Apps à masquer…";
-"Apps to Hide (%d)…" = "Apps à masquer (%d)…";
 
 
 /* VPN (v2.4) */
@@ -375,7 +371,6 @@
 "Copied to clipboard." = "Copié dans le presse-papiers.";
 "If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output." = "Si une connexion VPN échoue, copiez ce journal et envoyez-le — il indique les outils intégrés, leur architecture et la sortie complète de l'outil de connexion.";
 
-"When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." = "Si cette option est activée, les adaptateurs VPN/tunnel (utun, tun, tap, ipsec, ppp) sont exclus des totaux. Le bouclage et AirDrop sont toujours exclus, car ils ne transportent jamais de trafic Internet. Tous les adaptateurs restent visibles dans la liste des adaptateurs.";
 
 // MARK: - Network Slice (2.5)
 "Network Slice" = "Network Slice";
@@ -776,3 +771,51 @@
 "Unsupported profile type." = "Type de profil non pris en charge.";
 "The profile's files are incomplete or unsafe." = "Les fichiers du profil sont incomplets ou dangereux.";
 "Disconnect it first, then import again." = "Déconnectez-le d'abord, puis importez à nouveau.";
+"Instrument" = "Instrument";
+"Classic" = "Classique";
+"Everything in one wide view" = "Tout dans une vue large";
+"One narrow column" = "Une colonne étroite";
+"Last 60 seconds" = "60 dernières secondes";
+"Last 60 seconds, peak ↓ %@ ↑ %@" = "60 dernières secondes, pic ↓ %@ ↑ %@";
+"Since %@" = "Depuis %@";
+"Show all %ld networks" = "Afficher les %ld réseaux";
+"Show fewer" = "Afficher moins";
+"Close" = "Fermer";
+"Startup" = "Démarrage";
+"Measurement" = "Mesure";
+"Updates and privacy" = "Mises à jour et confidentialité";
+"Location" = "Localisation";
+"Privileged helper" = "Assistant privilégié";
+"Totals" = "Totaux";
+"Drag to change the order in the main window." = "Faites glisser pour changer l'ordre dans la fenêtre principale.";
+"The Download and Upload summary and the menu bar use only the adapters switched on here." = "Le résumé Téléchargement/Envoi et la barre des menus n'utilisent que les adaptateurs activés ici.";
+"Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." = "Ignore utun, tun, tap, ipsec et ppp. Le bouclage et AirDrop ne sont jamais comptés, car ils ne transportent pas de trafic Internet.";
+"Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." = "Conserve des totaux horaires et quotidiens pour chaque adaptateur. Désactivé par défaut pour éviter un travail en arrière-plan et une consommation d'énergie supplémentaires.";
+"Samples per-app network usage in the background, which may increase energy use." = "Échantillonne l'utilisation du réseau par app en arrière-plan, ce qui peut augmenter la consommation d'énergie.";
+"Proxy controller" = "Contrôleur de proxy";
+"Apps that used bandwidth in the last 60 seconds" = "Apps ayant utilisé de la bande passante au cours des 60 dernières secondes";
+"Hidden apps" = "Apps masquées";
+"Main window view" = "Vue de la fenêtre principale";
+"Default" = "Par défaut";
+"Menu bar rates" = "Débits dans la barre des menus";
+"Colors" = "Couleurs";
+"Automatic uses the colors of the selected main window view." = "« Automatique » utilise les couleurs de la vue choisie pour la fenêtre principale.";
+"Menu bar indicators" = "Indicateurs de la barre des menus";
+"Menu bar preview" = "Aperçu de la barre des menus";
+"Main window sections" = "Sections de la fenêtre principale";
+"Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." = "Faites glisser pour réordonner. « Instrument » remplit ses colonnes de haut en bas. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.";
+"Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." = "Faites glisser pour réordonner. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.";
+"Drag to reorder" = "Faire glisser pour réordonner";
+"Automatic" = "Automatique";
+"Custom" = "Personnalisée";
+"Green" = "Vert";
+"Blue" = "Bleu";
+"Orange" = "Orange";
+"Red" = "Rouge";
+"Yellow" = "Jaune";
+"Teal" = "Bleu sarcelle";
+"Purple" = "Violet";
+"Pink" = "Rose";
+"White" = "Blanc";
+"Black" = "Noir";
+"Rename “%@”" = "Renommer « %@ »";

@@ -34,8 +34,8 @@ struct NetworkSliceView: View {
         var animationID: String { "\(kind)|\(entry.id)" }
     }
 
-    private var downloadColor: Color { downloadAccentColor(for: .system) }
-    private var uploadColor: Color { uploadAccentColor(for: .system) }
+    private var downloadColor: Color { downloadAccentColor(for: .current) }
+    private var uploadColor: Color { uploadAccentColor(for: .current) }
 
     private let byteFormatter: ByteCountFormatter = {
         let formatter = ByteCountFormatter()

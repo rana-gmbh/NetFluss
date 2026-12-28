@@ -89,8 +89,8 @@ value doesn't fit (wrong type, out of range, unknown enum value).
 | `topAppsGracePeriodSeconds` | number | `TopAppsGraceSeconds` | |
 | `excludeLocalNetworkTraffic` | bool | `ExcludeLocalNetworkTraffic` | On Windows it applies to Top Apps only |
 | `hiddenApps` | [string] | `HiddenApps` | |
-| `downloadColor` / `downloadColorHex` | string / `RRGGBB` | `DownloadAccent` / `DownloadCustomHex` | |
-| `uploadColor` / `uploadColorHex` | string / `RRGGBB` | `UploadAccent` / `UploadCustomHex` | |
+| `downloadColor` / `downloadColorHex` | string / `RRGGBB` | `DownloadAccent` / `DownloadCustomHex` | The Mac also writes `automatic` (the colour of the chosen main window view); Windows has no such value and keeps its own |
+| `uploadColor` / `uploadColorHex` | string / `RRGGBB` | `UploadAccent` / `UploadCustomHex` | as above |
 | `menuBarFontSize` | number 8…16 | `ReadoutFontSize` | |
 | `menuBarIconSymbol` | string | `TrayIconGlyph` | `arrow.up.arrow.down` ↔ `arrows`, `antenna.radiowaves.left.and.right` ↔ `antenna`, others the same |
 | `menuBarRateAlignment` | `left` `center` `right` | `RateAlignment` | |
@@ -106,7 +106,7 @@ value doesn't fit (wrong type, out of range, unknown enum value).
 | `menuBarLinkColorOnline` / `…Hex` | string | `LinkColorOnline` / `…Hex` | likewise `Limited`, `Offline` |
 | `menuBarShowResolver` | bool | `ShowResolver` | |
 | `menuBarResolverColor` / `…Hex` | string | `ResolverColor` / `…Hex` | |
-| `popoverSectionOrder` | [string] | `PopoverSectionOrder` | same raw ids |
+| `popoverSectionOrder` | [string] | `PopoverSectionOrder` | same raw ids; on the Mac the order of the Classic view |
 | `showTotalsHeader` `showAdapterList` `showUsageSummary` `showTrafficTimer` | bool | same names, PascalCase | |
 | `connectionStatusMode` / `lastConnectionStatusMode` | `flow` `list` `none` | `ConnectionMode` / `LastConnectionMode` | `Flow` `List` `None` |
 | `collectStatistics` `collectAppStatistics` `collectProxyNodeStatistics` | bool | same names, PascalCase | |
@@ -124,13 +124,14 @@ value doesn't fit (wrong type, out of range, unknown enum value).
 | `networkSliceHostsLive` `networkSliceServicesLive` `networkSliceAppsLive` | bool | `NetworkSliceHostsLive` … | |
 
 `macos` holds the Mac-only keys under their `UserDefaults` names: `menuBarMode`, `menuBarFontDesign`,
-`menuBarPinnedUnit`, `menuBarDecimals`, `menuBarUploadTextColor(Hex)`, `menuBarDownloadTextColor(Hex)`.
+`menuBarPinnedUnit`, `menuBarDecimals`, `menuBarUploadTextColor(Hex)`, `menuBarDownloadTextColor(Hex)`,
+`mainWindowStyle` (`instrument` `classic`), `instrumentSectionOrder` (section ids, as in `popoverSectionOrder`).
 `windows` holds the Windows-only `AppSettings` properties under their own names: `MeterStyle`, `ShowArrows`,
 `EnforceContrast`, `MeterSurface`, `ReadoutStyle`, `ShowFloatingWidget`, `HideTrayIcon`, `PopoverWidth`,
 `ThemeId`, `AutomaticallyInstallUpdates`. Each app applies only its own block.
 
 **Never exported** (machine state, consent, or trust decisions): window positions and sizes
-(`popoverHeight`, `PopoverHeight`, `PinnedLeft/Top`, floating widget position), `speedTestMLabConsentAccepted` /
+(`popoverHeight`, `instrumentPopoverHeight`, `PopoverHeight`, `PinnedLeft/Top`, floating widget position), `speedTestMLabConsentAccepted` /
 `SpeedTestMLabConsent`, router TLS pins, `trafficTimerSession`, `dnsManualOverrideNetwork`, VPN DNS backups,
 helper registration, update-check bookkeeping, first-launch flags, launch at login, `DnsAdapterId`.
 

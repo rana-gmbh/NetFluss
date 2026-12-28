@@ -27,21 +27,7 @@ struct UsageSummarySection: View {
     @Environment(\.appTheme) private var theme
     @State private var isHoveringStats = false
 
-    /// Cumulative-byte formatter, matching the Statistics window
-    /// (`StatisticsView.byteFormatter`) so the two surfaces read identically.
-    private static let byteFormatter: ByteCountFormatter = {
-        let formatter = ByteCountFormatter()
-        formatter.allowedUnits = [.useKB, .useMB, .useGB, .useTB]
-        formatter.countStyle = .decimal
-        formatter.includesUnit = true
-        formatter.isAdaptive = true
-        formatter.zeroPadsFractionDigits = false
-        return formatter
-    }()
-
-    private func formatted(_ bytes: UInt64) -> String {
-        Self.byteFormatter.string(fromByteCount: Int64(clamping: bytes))
-    }
+    private func formatted(_ bytes: UInt64) -> String { ByteText.string(bytes) }
 
     var body: some View {
         let summary = statisticsManager.usageSummary

@@ -181,10 +181,16 @@ final class SettingsProfileTests: XCTestCase {
         source.defaults.set(["dns", "totals"], forKey: "popoverSectionOrder")
         source.defaults.set("dashboard", forKey: "menuBarMode")
         source.defaults.set(3, forKey: "menuBarDecimals")
+        source.defaults.set("classic", forKey: "mainWindowStyle")
+        source.defaults.set(["dns", "vpn"], forKey: "instrumentSectionOrder")
+        source.defaults.set("automatic", forKey: "uploadColor")
+        source.defaults.set(700, forKey: "instrumentPopoverHeight")
         let payload = await SettingsProfileExporter.makePayload(sections: [.settings], context: source).payload
         XCTAssertEqual(payload.settings?["refreshInterval"], .number(2.5))
         XCTAssertNil(payload.settings?["speedTestMLabConsentAccepted"], "consent is given per machine")
         XCTAssertNil(payload.settings?["popoverHeight"])
+        XCTAssertNil(payload.macos?["instrumentPopoverHeight"])
+        XCTAssertNil(payload.settings?["mainWindowStyle"], "Windows has no such setting")
 
         let target = makeContext()
         _ = await SettingsProfileImporter.apply(payload, from: "macos", sections: [.settings], context: target)
@@ -193,6 +199,9 @@ final class SettingsProfileTests: XCTestCase {
         XCTAssertEqual(target.defaults.stringArray(forKey: "popoverSectionOrder"), ["dns", "totals"])
         XCTAssertEqual(target.defaults.string(forKey: "menuBarMode"), "dashboard")
         XCTAssertEqual(target.defaults.integer(forKey: "menuBarDecimals"), 3)
+        XCTAssertEqual(target.defaults.string(forKey: "mainWindowStyle"), "classic")
+        XCTAssertEqual(target.defaults.stringArray(forKey: "instrumentSectionOrder"), ["dns", "vpn"])
+        XCTAssertEqual(target.defaults.string(forKey: "uploadColor"), "automatic")
 
         var bad = SettingsProfilePayload()
         bad.settings = [

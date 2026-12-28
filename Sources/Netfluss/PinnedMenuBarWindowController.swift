@@ -23,6 +23,10 @@ final class PinnedMenuBarWindowController: NSObject, NSWindowDelegate {
     private var window: NSPanel?
     private var onClose: (() -> Void)?
     private var closingWindows: [NSWindow] = []
+    /// Where the user put the window's top left corner. Kept apart from the
+    /// frame, which moves when a tall view has to be pushed back on screen.
+    private var topLeft = NSPoint.zero
+    private var isFitting = false
 
     var isVisible: Bool {
         window?.isVisible == true
@@ -30,23 +34,32 @@ final class PinnedMenuBarWindowController: NSObject, NSWindowDelegate {
 
     func show<Content: View>(
         rootView: Content,
-        preferredWidth: CGFloat,
+        width: CGFloat,
         screenVisibleFrame: CGRect,
         initialFrame: NSRect? = nil,
         onClose: @escaping () -> Void
     ) {
         self.onClose = onClose
 
-        let hosting = NSHostingController(rootView: rootView)
+        // The view knows its size; the window follows it when a section, the
+        // number of columns or the whole view changes.
+        let hosting = NSHostingController(rootView: rootView.background(
+            GeometryReader { geo in
+                Color.clear
+                    .onAppear { [weak self] in self?.fit(to: geo.size) }
+                    .onChange(of: geo.size) { [weak self] size in self?.fit(to: size) }
+            }
+        ))
         hosting.sizingOptions = []
 
         let targetFrame = constrainedFrame(
-            initialFrame ?? defaultFrame(preferredWidth: preferredWidth, visibleFrame: screenVisibleFrame),
+            initialFrame ?? defaultFrame(width: width, visibleFrame: screenVisibleFrame),
             to: screenVisibleFrame
         )
 
         if let window {
             window.contentViewController = hosting
+            topLeft = NSPoint(x: targetFrame.minX, y: targetFrame.maxY)
             window.setFrame(targetFrame, display: true)
             window.makeKeyAndOrderFront(nil)
             window.orderFrontRegardless()
@@ -54,6 +67,7 @@ final class PinnedMenuBarWindowController: NSObject, NSWindowDelegate {
             return
         }
 
+        topLeft = NSPoint(x: targetFrame.minX, y: targetFrame.maxY)
         let panel = NSPanel(contentViewController: hosting)
         panel.title = "NetFluss"
         panel.styleMask = [.titled, .closable, .fullSizeContentView]
@@ -68,11 +82,6 @@ final class PinnedMenuBarWindowController: NSObject, NSWindowDelegate {
         panel.animationBehavior = .none
         panel.delegate = self
         panel.setFrame(targetFrame, display: false)
-        panel.minSize = NSSize(width: preferredWidth, height: 260)
-        panel.maxSize = NSSize(
-            width: max(preferredWidth, screenVisibleFrame.width - 24),
-            height: max(260, screenVisibleFrame.height - 24)
-        )
         panel.makeKeyAndOrderFront(nil)
         panel.orderFrontRegardless()
         NSApp.activate(ignoringOtherApps: true)
@@ -82,6 +91,33 @@ final class PinnedMenuBarWindowController: NSObject, NSWindowDelegate {
 
     func close() {
         window?.close()
+    }
+
+    /// Resizes the window to its content, keeping the top left corner in place.
+    private func fit(to contentSize: CGSize) {
+        guard contentSize.width > 0, contentSize.height > 0 else { return }
+        // Out of the layout pass that reported the size.
+        DispatchQueue.main.async { [weak self] in
+            guard let self, let window, let content = window.contentView else { return }
+            let height = contentSize.height + content.safeAreaInsets.top
+            let frame = NSRect(
+                x: self.topLeft.x,
+                y: self.topLeft.y - height,
+                width: contentSize.width,
+                height: height
+            )
+            let visibleFrame = window.screen?.visibleFrame ?? frame
+            let target = self.constrainedFrame(frame, to: visibleFrame)
+            guard target != window.frame else { return }
+            self.isFitting = true
+            window.setFrame(target, display: true)
+            self.isFitting = false
+        }
+    }
+
+    func windowDidMove(_ notification: Notification) {
+        guard !isFitting, let window, notification.object as? NSWindow == window else { return }
+        topLeft = NSPoint(x: window.frame.minX, y: window.frame.maxY)
     }
 
     func bringToFront() {
@@ -108,14 +144,13 @@ final class PinnedMenuBarWindowController: NSObject, NSWindowDelegate {
         }
     }
 
-    private func defaultFrame(preferredWidth: CGFloat, visibleFrame: CGRect) -> NSRect {
-        let savedHeight = UserDefaults.standard.double(forKey: "popoverHeight")
+    private func defaultFrame(width: CGFloat, visibleFrame: CGRect) -> NSRect {
+        let savedHeight = UserDefaults.standard.double(forKey: MainWindowStyle.current.popoverHeightKey)
         let maxHeight = max(visibleFrame.height - 30, 260)
         let targetHeight = savedHeight > 0
             ? min(savedHeight + 40, maxHeight)
             : min(560, maxHeight)
 
-        let width = min(preferredWidth, max(visibleFrame.width - 24, preferredWidth))
         let origin = CGPoint(
             x: visibleFrame.midX - (width / 2),
             y: visibleFrame.midY - (targetHeight / 2)

@@ -169,19 +169,7 @@ struct TrafficTimerSection: View {
     @Environment(\.appTheme) private var theme
     @AppStorage("useBits") private var useBits: Bool = false
 
-    private static let byteFormatter: ByteCountFormatter = {
-        let formatter = ByteCountFormatter()
-        formatter.allowedUnits = [.useKB, .useMB, .useGB, .useTB]
-        formatter.countStyle = .decimal
-        formatter.includesUnit = true
-        formatter.isAdaptive = true
-        formatter.zeroPadsFractionDigits = false
-        return formatter
-    }()
-
-    private func formatted(_ bytes: UInt64) -> String {
-        Self.byteFormatter.string(fromByteCount: Int64(clamping: bytes))
-    }
+    private func formatted(_ bytes: UInt64) -> String { ByteText.string(bytes) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -448,3 +436,18 @@ private struct TimerPressStyle: ButtonStyle {
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
+
+#if DEBUG
+extension TrafficTimer {
+    /// Puts sample data on screen for the window snapshots.
+    func show(state: State, elapsed: TimeInterval, download: UInt64, upload: UInt64, startedAt: Date) {
+        self.state = state
+        accumulated = elapsed
+        downloadBytes = download
+        uploadBytes = upload
+        self.startedAt = startedAt
+        pausedAt = state == .paused ? startedAt.addingTimeInterval(elapsed) : nil
+        runningSince = state == .running ? Date() : nil
+    }
+}
+#endif

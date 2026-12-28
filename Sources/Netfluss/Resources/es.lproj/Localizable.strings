@@ -25,9 +25,7 @@
 "Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list." = "Los adaptadores de túnel como utun, tun, tap, ipsec y ppp se excluyen de los totales, pero siguen visibles en la lista de adaptadores.";
 "Statistics" = "Estadísticas";
 "Collect historical statistics" = "Recopilar estadísticas históricas";
-"Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." = "Desactivado por omisión para evitar trabajo en segundo plano y consumo de energía adicionales. Si está activado, NetFluss guarda resúmenes por hora y por día de los adaptadores y, opcionalmente, un análisis del tráfico por app.";
 "Collect app statistics" = "Recopilar estadísticas de apps";
-"App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." = "Las estadísticas de apps están activadas por omisión y pueden aumentar el consumo de energía, porque NetFluss muestrea periódicamente el uso de red por app en segundo plano.";
 "Appearance" = "Apariencia";
 "Upload arrow ↑" = "Flecha de subida ↑";
 "Download arrow ↓" = "Flecha de descarga ↓";
@@ -334,8 +332,6 @@
 "Dashboard (basic)" = "Panel (básico)";
 "Clear custom date range" = "Borrar intervalo de fechas personalizado";
 
-"Apps to Hide…" = "Apps que ocultar…";
-"Apps to Hide (%d)…" = "Apps que ocultar (%d)…";
 
 
 /* VPN (v2.4) */
@@ -375,7 +371,6 @@
 "Copied to clipboard." = "Copiado al portapapeles.";
 "If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output." = "Si una conexión VPN falla, copia este registro y envíalo — incluye las herramientas integradas, su arquitectura y la salida completa de la herramienta de conexión.";
 
-"When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." = "Si está activado, los adaptadores VPN/túnel (utun, tun, tap, ipsec, ppp) se excluyen de los totales. Loopback y AirDrop siempre se excluyen, ya que nunca transportan tráfico de Internet. Todos los adaptadores siguen visibles en la lista de adaptadores.";
 
 // MARK: - Network Slice (2.5)
 "Network Slice" = "Network Slice";
@@ -776,3 +771,51 @@
 "Unsupported profile type." = "Tipo de perfil no compatible.";
 "The profile's files are incomplete or unsafe." = "Los archivos del perfil están incompletos o no son seguros.";
 "Disconnect it first, then import again." = "Desconéctalo primero y vuelve a importar.";
+"Instrument" = "Instrumento";
+"Classic" = "Clásica";
+"Everything in one wide view" = "Todo en una vista ancha";
+"One narrow column" = "Una columna estrecha";
+"Last 60 seconds" = "Últimos 60 segundos";
+"Last 60 seconds, peak ↓ %@ ↑ %@" = "Últimos 60 segundos, pico ↓ %@ ↑ %@";
+"Since %@" = "Desde %@";
+"Show all %ld networks" = "Mostrar las %ld redes";
+"Show fewer" = "Mostrar menos";
+"Close" = "Cerrar";
+"Startup" = "Inicio";
+"Measurement" = "Medición";
+"Updates and privacy" = "Actualizaciones y privacidad";
+"Location" = "Ubicación";
+"Privileged helper" = "Asistente con privilegios";
+"Totals" = "Totales";
+"Drag to change the order in the main window." = "Arrastra para cambiar el orden en la ventana principal.";
+"The Download and Upload summary and the menu bar use only the adapters switched on here." = "El resumen de descarga y subida y la barra de menús usan solo los adaptadores activados aquí.";
+"Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." = "Omite utun, tun, tap, ipsec y ppp. Loopback y AirDrop nunca cuentan, ya que no transportan tráfico de Internet.";
+"Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." = "Guarda totales por hora y por día de cada adaptador. Desactivado por omisión para evitar trabajo en segundo plano y consumo de energía adicionales.";
+"Samples per-app network usage in the background, which may increase energy use." = "Muestrea el uso de red por app en segundo plano, lo que puede aumentar el consumo de energía.";
+"Proxy controller" = "Controlador de proxy";
+"Apps that used bandwidth in the last 60 seconds" = "Apps que usaron ancho de banda en los últimos 60 segundos";
+"Hidden apps" = "Apps ocultas";
+"Main window view" = "Vista de la ventana principal";
+"Default" = "Predeterminada";
+"Menu bar rates" = "Velocidades en la barra de menús";
+"Colors" = "Colores";
+"Automatic uses the colors of the selected main window view." = "«Automático» usa los colores de la vista elegida para la ventana principal.";
+"Menu bar indicators" = "Indicadores de la barra de menús";
+"Menu bar preview" = "Vista previa de la barra de menús";
+"Main window sections" = "Secciones de la ventana principal";
+"Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." = "Arrastra para reordenar. «Instrumento» llena sus columnas de arriba abajo. Cada vista conserva su propio orden. Una sección activada o desactivada aquí también cambia en su propio panel.";
+"Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." = "Arrastra para reordenar. Cada vista conserva su propio orden. Una sección activada o desactivada aquí también cambia en su propio panel.";
+"Drag to reorder" = "Arrastrar para reordenar";
+"Automatic" = "Automático";
+"Custom" = "Personalizado";
+"Green" = "Verde";
+"Blue" = "Azul";
+"Orange" = "Naranja";
+"Red" = "Rojo";
+"Yellow" = "Amarillo";
+"Teal" = "Verde azulado";
+"Purple" = "Morado";
+"Pink" = "Rosa";
+"White" = "Blanco";
+"Black" = "Negro";
+"Rename “%@”" = "Renombrar «%@»";

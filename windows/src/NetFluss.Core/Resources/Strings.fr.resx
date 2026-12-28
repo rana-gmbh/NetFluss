@@ -122,14 +122,8 @@
   <data name="Collect historical statistics" xml:space="preserve">
     <value>Collecter l'historique des statistiques</value>
   </data>
-  <data name="Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." xml:space="preserve">
-    <value>Désactivé par défaut pour éviter un travail en arrière-plan et une consommation d'énergie supplémentaires. Si cette option est activée, NetFluss conserve des cumuls horaires et quotidiens pour les adaptateurs et, en option, une analyse du trafic par app.</value>
-  </data>
   <data name="Collect app statistics" xml:space="preserve">
     <value>Collecter les statistiques des apps</value>
-  </data>
-  <data name="App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." xml:space="preserve">
-    <value>Les statistiques des apps sont activées par défaut et peuvent augmenter la consommation d'énergie, car NetFluss échantillonne régulièrement l'utilisation du réseau par app en arrière-plan.</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Apparence</value>
@@ -1036,12 +1030,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Clear custom date range" xml:space="preserve">
     <value>Effacer la période personnalisée</value>
   </data>
-  <data name="Apps to Hide…" xml:space="preserve">
-    <value>Apps à masquer…</value>
-  </data>
-  <data name="Apps to Hide ({0})…" xml:space="preserve">
-    <value>Apps à masquer ({0})…</value>
-  </data>
   <data name="VPN" xml:space="preserve">
     <value>VPN</value>
   </data>
@@ -1143,9 +1131,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   </data>
   <data name="If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool&apos;s full output." xml:space="preserve">
     <value>Si une connexion VPN échoue, copiez ce journal et envoyez-le — il indique les outils intégrés, leur architecture et la sortie complète de l'outil de connexion.</value>
-  </data>
-  <data name="When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." xml:space="preserve">
-    <value>Si cette option est activée, les adaptateurs VPN/tunnel (utun, tun, tap, ipsec, ppp) sont exclus des totaux. Le bouclage et AirDrop sont toujours exclus, car ils ne transportent jamais de trafic Internet. Tous les adaptateurs restent visibles dans la liste des adaptateurs.</value>
   </data>
   <data name="Network Slice" xml:space="preserve">
     <value>Network Slice</value>
@@ -2275,6 +2260,150 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Disconnect it first, then import again." xml:space="preserve">
     <value>Déconnectez-le d'abord, puis importez à nouveau.</value>
   </data>
+  <data name="Instrument" xml:space="preserve">
+    <value>Instrument</value>
+  </data>
+  <data name="Classic" xml:space="preserve">
+    <value>Classique</value>
+  </data>
+  <data name="Everything in one wide view" xml:space="preserve">
+    <value>Tout dans une vue large</value>
+  </data>
+  <data name="One narrow column" xml:space="preserve">
+    <value>Une colonne étroite</value>
+  </data>
+  <data name="Last 60 seconds" xml:space="preserve">
+    <value>60 dernières secondes</value>
+  </data>
+  <data name="Last 60 seconds, peak ↓ {0} ↑ {1}" xml:space="preserve">
+    <value>60 dernières secondes, pic ↓ {0} ↑ {1}</value>
+  </data>
+  <data name="Since {0}" xml:space="preserve">
+    <value>Depuis {0}</value>
+  </data>
+  <data name="Show all {0} networks" xml:space="preserve">
+    <value>Afficher les {0} réseaux</value>
+  </data>
+  <data name="Show fewer" xml:space="preserve">
+    <value>Afficher moins</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Startup" xml:space="preserve">
+    <value>Démarrage</value>
+  </data>
+  <data name="Measurement" xml:space="preserve">
+    <value>Mesure</value>
+  </data>
+  <data name="Updates and privacy" xml:space="preserve">
+    <value>Mises à jour et confidentialité</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Localisation</value>
+  </data>
+  <data name="Privileged helper" xml:space="preserve">
+    <value>Assistant privilégié</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>Totaux</value>
+  </data>
+  <data name="Drag to change the order in the main window." xml:space="preserve">
+    <value>Faites glisser pour changer l'ordre dans la fenêtre principale.</value>
+  </data>
+  <data name="The Download and Upload summary and the menu bar use only the adapters switched on here." xml:space="preserve">
+    <value>Le résumé Téléchargement/Envoi et la barre des menus n'utilisent que les adaptateurs activés ici.</value>
+  </data>
+  <data name="Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." xml:space="preserve">
+    <value>Ignore utun, tun, tap, ipsec et ppp. Le bouclage et AirDrop ne sont jamais comptés, car ils ne transportent pas de trafic Internet.</value>
+  </data>
+  <data name="Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." xml:space="preserve">
+    <value>Conserve des totaux horaires et quotidiens pour chaque adaptateur. Désactivé par défaut pour éviter un travail en arrière-plan et une consommation d'énergie supplémentaires.</value>
+  </data>
+  <data name="Samples per-app network usage in the background, which may increase energy use." xml:space="preserve">
+    <value>Échantillonne l'utilisation du réseau par app en arrière-plan, ce qui peut augmenter la consommation d'énergie.</value>
+  </data>
+  <data name="Proxy controller" xml:space="preserve">
+    <value>Contrôleur de proxy</value>
+  </data>
+  <data name="Apps that used bandwidth in the last 60 seconds" xml:space="preserve">
+    <value>Apps ayant utilisé de la bande passante au cours des 60 dernières secondes</value>
+  </data>
+  <data name="Hidden apps" xml:space="preserve">
+    <value>Apps masquées</value>
+  </data>
+  <data name="Main window view" xml:space="preserve">
+    <value>Vue de la fenêtre principale</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Par défaut</value>
+  </data>
+  <data name="Menu bar rates" xml:space="preserve">
+    <value>Débits dans la barre des menus</value>
+  </data>
+  <data name="Colors" xml:space="preserve">
+    <value>Couleurs</value>
+  </data>
+  <data name="Automatic uses the colors of the selected main window view." xml:space="preserve">
+    <value>« Automatique » utilise les couleurs de la vue choisie pour la fenêtre principale.</value>
+  </data>
+  <data name="Menu bar indicators" xml:space="preserve">
+    <value>Indicateurs de la barre des menus</value>
+  </data>
+  <data name="Menu bar preview" xml:space="preserve">
+    <value>Aperçu de la barre des menus</value>
+  </data>
+  <data name="Main window sections" xml:space="preserve">
+    <value>Sections de la fenêtre principale</value>
+  </data>
+  <data name="Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>Faites glisser pour réordonner. « Instrument » remplit ses colonnes de haut en bas. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.</value>
+  </data>
+  <data name="Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>Faites glisser pour réordonner. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.</value>
+  </data>
+  <data name="Drag to reorder" xml:space="preserve">
+    <value>Faites glisser pour réordonner</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Automatique</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Personnalisée</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Rouge</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Jaune</value>
+  </data>
+  <data name="Teal" xml:space="preserve">
+    <value>Bleu canard</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>Blanc</value>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>Noir</value>
+  </data>
+  <data name="Rename “{0}”" xml:space="preserve">
+    <value>Renommer « {0} »</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>« {0} » existe déjà.</value>
   </data>
@@ -2338,20 +2467,11 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="At most {0} servers." xml:space="preserve">
     <value>{0} serveurs au maximum.</value>
   </data>
-  <data name="Automatic" xml:space="preserve">
-    <value>Automatique</value>
-  </data>
   <data name="Beside the clock, with room for full units. Windows offers no supported way to do this, so it is best effort — NetFluss falls back to the notification area if the taskbar moves out from under it." xml:space="preserve">
     <value>À côté de l'horloge, avec de la place pour les unités complètes. Windows ne propose aucun moyen officiel de le faire ; cela fonctionne donc au mieux — NetFluss se replie sur la zone de notification si la barre des tâches change sous lui.</value>
   </data>
-  <data name="Black" xml:space="preserve">
-    <value>Noir</value>
-  </data>
   <data name="Blank server address." xml:space="preserve">
     <value>Adresse de serveur vide.</value>
-  </data>
-  <data name="Blue" xml:space="preserve">
-    <value>Bleu</value>
   </data>
   <data name="Buy me a coffee" xml:space="preserve">
     <value>Buy me a coffee</value>
@@ -2410,9 +2530,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Dashboard Basic" xml:space="preserve">
     <value>Tableau de bord simple</value>
   </data>
-  <data name="Default" xml:space="preserve">
-    <value>Par défaut</value>
-  </data>
   <data name="Delete history" xml:space="preserve">
     <value>Supprimer l'historique</value>
   </data>
@@ -2440,9 +2557,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Download…" xml:space="preserve">
     <value>Télécharger…</value>
   </data>
-  <data name="Drag to reorder" xml:space="preserve">
-    <value>Faites glisser pour réordonner</value>
-  </data>
   <data name="Drag to reorder sections in the popover. Toggling a row mirrors the corresponding setting on the DNS, Wi-Fi, Top Apps and Statistics pages." xml:space="preserve">
     <value>Faites glisser pour réordonner les sections de la fenêtre contextuelle. Activer ou désactiver une ligne modifie aussi le réglage correspondant dans les pages DNS, Wi-Fi, Top apps et Statistiques.</value>
   </data>
@@ -2469,9 +2583,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   </data>
   <data name="Give the preset at least one server." xml:space="preserve">
     <value>Indiquez au moins un serveur pour le préréglage.</value>
-  </data>
-  <data name="Green" xml:space="preserve">
-    <value>Vert</value>
   </data>
   <data name="Hidden apps stay out of Top Apps and the statistics lists. Pick one that used the network in the last minute, or type its name." xml:space="preserve">
     <value>Les apps masquées n'apparaissent ni dans les Top apps ni dans les listes de statistiques. Choisissez-en une qui a utilisé le réseau au cours de la dernière minute, ou saisissez son nom.</value>
@@ -2617,14 +2728,8 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Open…" xml:space="preserve">
     <value>Ouvrir…</value>
   </data>
-  <data name="Orange" xml:space="preserve">
-    <value>Orange</value>
-  </data>
   <data name="Password for “{0}”" xml:space="preserve">
     <value>Mot de passe pour « {0} »</value>
-  </data>
-  <data name="Pink" xml:space="preserve">
-    <value>Rose</value>
   </data>
   <data name="Pinned networks stay at the top of the list, and stay listed as “Not available” while out of range. Pin one with the pin button in the popover." xml:space="preserve">
     <value>Les réseaux épinglés restent en haut de la liste et y figurent comme « Non disponible » lorsqu'ils sont hors de portée. Épinglez-en un avec le bouton d'épingle de la fenêtre contextuelle.</value>
@@ -2637,9 +2742,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   </data>
   <data name="Preview" xml:space="preserve">
     <value>Aperçu</value>
-  </data>
-  <data name="Purple" xml:space="preserve">
-    <value>Violet</value>
   </data>
   <data name="Recent results saved on this PC. Add notes to remember the exact place." xml:space="preserve">
     <value>Résultats récents enregistrés sur ce PC. Ajoutez des notes pour vous rappeler le lieu exact.</value>
@@ -2746,9 +2848,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Taskbar and widget layout" xml:space="preserve">
     <value>Disposition de la barre des tâches et du widget</value>
   </data>
-  <data name="Teal" xml:space="preserve">
-    <value>Bleu canard</value>
-  </data>
   <data name="Text size" xml:space="preserve">
     <value>Taille du texte</value>
   </data>
@@ -2809,9 +2908,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Top download and upload apps come from Windows&apos; own data usage records — the numbers behind Settings → Network &amp; internet → Data usage. It costs nothing to keep on, goes back to before NetFluss was installed, and is updated by Windows about once an hour." xml:space="preserve">
     <value>Les apps qui téléchargent et envoient le plus proviennent des relevés d'utilisation des données de Windows — les chiffres affichés dans Paramètres → Réseau et Internet → Utilisation des données. Cela ne coûte rien, remonte à avant l'installation de NetFluss, et Windows met ces chiffres à jour environ une fois par heure.</value>
   </data>
-  <data name="Totals" xml:space="preserve">
-    <value>Totaux</value>
-  </data>
   <data name="Turn on statistics" xml:space="preserve">
     <value>Activer les statistiques</value>
   </data>
@@ -2860,9 +2956,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Which public address to show. Looked up via ipify.org." xml:space="preserve">
     <value>L'adresse publique à afficher. Recherchée via ipify.org.</value>
   </data>
-  <data name="White" xml:space="preserve">
-    <value>Blanc</value>
-  </data>
   <data name="Who your PC is talking to right now." xml:space="preserve">
     <value>Avec qui votre PC communique en ce moment.</value>
   </data>
@@ -2886,9 +2979,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   </data>
   <data name="Write &apos;{0}&apos; as &apos;{1}&apos;." xml:space="preserve">
     <value>Écrivez « {0} » sous la forme « {1} ».</value>
-  </data>
-  <data name="Yellow" xml:space="preserve">
-    <value>Jaune</value>
   </data>
   <data name="Your taskbar is dark. Shown at each display scaling." xml:space="preserve">
     <value>Votre barre des tâches est sombre. Aperçu à chaque mise à l'échelle de l'affichage.</value>
@@ -2997,9 +3087,6 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   </data>
   <data name="Leave empty to use Windows&apos; own check. An address of your own is asked directly; a redirect counts as a login page." xml:space="preserve">
     <value>Laissez vide pour utiliser la vérification de Windows. Une adresse personnalisée est interrogée directement ; une redirection compte comme une page de connexion.</value>
-  </data>
-  <data name="Red" xml:space="preserve">
-    <value>Rouge</value>
   </data>
   <data name="Show active resolver on the taskbar" xml:space="preserve">
     <value>Afficher le résolveur actif sur la barre des tâches</value>

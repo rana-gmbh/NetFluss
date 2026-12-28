@@ -562,8 +562,8 @@ struct SpeedTestView: View {
         statisticsAccentColor(
             selectionKey: "downloadColor",
             customHexKey: "downloadColorHex",
-            defaultSelection: "blue",
-            fallback: .systemBlue
+            defaultSelection: automaticAccentID,
+            fallback: NSColor(AppTheme.current.downloadColor)
         )
     }
 
@@ -571,8 +571,8 @@ struct SpeedTestView: View {
         statisticsAccentColor(
             selectionKey: "uploadColor",
             customHexKey: "uploadColorHex",
-            defaultSelection: "green",
-            fallback: .systemOrange
+            defaultSelection: automaticAccentID,
+            fallback: NSColor(AppTheme.current.uploadColor)
         )
     }
 

@@ -29,7 +29,7 @@ enum AppLanguage: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 
-    var displayName: LocalizedStringKey {
+    var displayName: String {
         switch self {
         case .system:
             return "System Default"

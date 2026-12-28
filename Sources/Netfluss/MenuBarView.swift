@@ -32,9 +32,9 @@ struct MenuBarView: View {
     @AppStorage("showOtherAdapters") private var showOtherAdapters: Bool = false
     @AppStorage("useBits") private var useBits: Bool = false
     @AppStorage("showTopApps") private var showTopApps: Bool = false
-    @AppStorage("uploadColor") private var uploadColorName: String = "green"
+    @AppStorage("uploadColor") private var uploadColorName: String = automaticAccentID
     @AppStorage("uploadColorHex") private var uploadColorHex: String = ""
-    @AppStorage("downloadColor") private var downloadColorName: String = "blue"
+    @AppStorage("downloadColor") private var downloadColorName: String = automaticAccentID
     @AppStorage("downloadColorHex") private var downloadColorHex: String = ""
     @AppStorage("totalsOnlyVisibleAdapters") private var totalsOnlyVisibleAdapters: Bool = false
     @AppStorage("excludeTunnelAdaptersFromTotals") private var excludeTunnelAdaptersFromTotals: Bool = false
@@ -62,10 +62,7 @@ struct MenuBarView: View {
     // rebuild + statistics reconfigure). Persisted once on drag end. nil = idle.
     @State private var liveDragHeight: CGFloat?
     // Cached JSON decode — updated via notification, not every render
-    @State private var cachedCustomNames: [String: String] = {
-        (try? JSONDecoder().decode([String: String].self,
-            from: UserDefaults.standard.data(forKey: "adapterCustomNames") ?? Data())) ?? [:]
-    }()
+    @State private var cachedCustomNames = AdapterStatus.customNames()
 
     init(
         preferredWidth: CGFloat = 340,
@@ -83,16 +80,12 @@ struct MenuBarView: View {
 
     var body: some View {
         let theme = AppTheme.system
-        let hiddenAdapters = Set(UserDefaults.standard.stringArray(forKey: "hiddenAdapters") ?? [])
-        let adapters = filteredAdapters(hidden: hiddenAdapters)
-        let headerTotals = AdapterTotalsFilter.totals(
+        let adapters = AdapterTotalsFilter.displayedAdapters(
             from: monitor.adapters,
-            onlyVisible: totalsOnlyVisibleAdapters,
-            excludeTunnelAdapters: excludeTunnelAdaptersFromTotals,
-            showOtherAdapters: showOtherAdapters,
-            showInactive: showInactive,
-            graceEnabled: adapterGracePeriodEnabled,
-            hidden: hiddenAdapters,
+            graceDeadlines: monitor.adapterGraceDeadlines
+        )
+        let headerTotals = AdapterTotalsFilter.displayedTotals(
+            from: monitor.adapters,
             graceDeadlines: monitor.adapterGraceDeadlines
         )
         let customNames = cachedCustomNames
@@ -147,8 +140,7 @@ struct MenuBarView: View {
         .frame(width: preferredWidth)
         .environment(\.appTheme, theme)
         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification)) { _ in
-            cachedCustomNames = (try? JSONDecoder().decode([String: String].self,
-                from: UserDefaults.standard.data(forKey: "adapterCustomNames") ?? Data())) ?? [:]
+            cachedCustomNames = AdapterStatus.customNames()
         }
     }
 
@@ -163,25 +155,7 @@ struct MenuBarView: View {
     private var cardSpacing: CGFloat { Self.cardSpacing }
 
     private var orderedSections: [PopoverSection] {
-        PopoverSection.resolvedOrder(
-            from: UserDefaults.standard.stringArray(forKey: "popoverSectionOrder")
-        )
-    }
-
-    private func isSectionVisible(_ section: PopoverSection) -> Bool {
-        switch section {
-        case .totals: return showTotalsHeader
-        case .usage: return showUsageSummary && collectStatistics
-        case .adapters: return showAdapterList
-        case .connection: return connectionStatusMode != "none"
-        case .dns: return showDNSSwitcher
-        case .router:
-            return fritzBoxEnabled || unifiEnabled || openWRTEnabled || opnsenseEnabled
-        case .wifi: return showWifiSwitcher
-        case .vpn: return showVPN
-        case .topApps: return showTopApps
-        case .timer: return showTrafficTimer
-        }
+        MainWindowStyle.classic.sectionOrder()
     }
 
     @ViewBuilder
@@ -274,7 +248,7 @@ struct MenuBarView: View {
     }
 
     private func popoverContent(adapters: [AdapterStatus], customNames: [String: String], headerTotals: RateTotals) -> some View {
-        let visibleSections = orderedSections.filter(isSectionVisible)
+        let visibleSections = orderedSections.filter { $0.isEnabled() }
         return ScrollView {
             VStack(spacing: 0) {
                 ForEach(Array(visibleSections.enumerated()), id: \.element) { index, section in
@@ -297,28 +271,6 @@ struct MenuBarView: View {
             contentHeight = height
             Self.lastContentHeight = height
         }
-    }
-
-    private func filteredAdapters(hidden: Set<String>) -> [AdapterStatus] {
-        var filtered = AdapterTotalsFilter.visibleAdapters(
-            from: monitor.adapters,
-            showOtherAdapters: showOtherAdapters,
-            showInactive: showInactive,
-            graceEnabled: adapterGracePeriodEnabled,
-            hidden: hidden,
-            graceDeadlines: monitor.adapterGraceDeadlines
-        )
-        let order = UserDefaults.standard.stringArray(forKey: "adapterOrder") ?? []
-        if !order.isEmpty {
-            let orderIndex = Dictionary(order.enumerated().map { ($1, $0) }, uniquingKeysWith: { first, _ in first })
-            filtered.sort {
-                let ai = orderIndex[$0.id] ?? Int.max
-                let bi = orderIndex[$1.id] ?? Int.max
-                return ai != bi ? ai < bi
-                     : $0.displayName.localizedCaseInsensitiveCompare($1.displayName) == .orderedAscending
-            }
-        }
-        return filtered
     }
 }
 
@@ -401,11 +353,11 @@ struct AdapterCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(spacing: 6) {
-                Image(systemName: adapterIcon())
+                Image(systemName: adapter.systemImage)
                     .font(.system(size: 12))
                     .foregroundStyle(adapter.isUp ? Color.primary : Color.secondary)
                     .frame(width: 16)
-                Text(titleText())
+                Text(adapter.title(customName: customName))
                     .font(.system(size: 12, weight: .semibold))
                     .lineLimit(1)
                 Spacer()
@@ -440,7 +392,7 @@ struct AdapterCard: View {
                         )
                     }
                 }
-                let link = linkText()
+                let link = adapter.linkText
                 if !link.isEmpty {
                     Text(link)
                         .font(.system(size: 10))
@@ -469,7 +421,7 @@ struct AdapterCard: View {
                         .monospacedDigit()
                 }
                 Spacer()
-                let mode = modeText()
+                let mode = adapter.modeText
                 if !mode.isEmpty {
                     Text(mode)
                         .font(.system(size: 10))
@@ -485,45 +437,6 @@ struct AdapterCard: View {
             } else {
                 RoundedRectangle(cornerRadius: 8, style: .continuous).fill(.quinary)
             }
-        }
-    }
-
-    private func adapterIcon() -> String {
-        switch adapter.type {
-        case .wifi: return "wifi"
-        case .ethernet: return "cable.connector"
-        case .other: return "network"
-        }
-    }
-
-    private func titleText() -> String {
-        if let c = customName, !c.isEmpty { return c }
-        if adapter.type == .wifi, let ssid = adapter.wifiSSID, !ssid.isEmpty { return ssid }
-        return adapter.displayName
-    }
-
-    private func linkText() -> String {
-        if adapter.type == .wifi {
-            return RateFormatter.formatMbps(adapter.wifiTxRateMbps)
-        }
-        if adapter.type == .ethernet {
-            return RateFormatter.formatLinkSpeed(adapter.linkSpeedBps, useBits: true)
-        }
-        return ""
-    }
-
-    private func modeText() -> String {
-        switch adapter.type {
-        case .wifi:
-            guard let mode = adapter.wifiMode else { return "Wi-Fi" }
-            if mode.contains("6 GHz") { return "6 GHz" }
-            if mode.contains("5 GHz") { return "5 GHz" }
-            if mode.contains("2.4") { return "2.4 GHz" }
-            return "Wi-Fi"
-        case .ethernet:
-            return "Ethernet"
-        case .other:
-            return ""
         }
     }
 }
@@ -688,11 +601,7 @@ struct ConnectionStatusSection: View {
     let countryCode: String
 
     private var activeVPNs: [AdapterStatus] {
-        adapters.filter { adapter in
-            guard adapter.type == .other, adapter.isUp else { return false }
-            guard adapter.isTunnelInterface else { return false }
-            return vpnTunnels.contains(adapter.id)
-        }
+        AdapterStatus.activeVPNs(in: adapters, tunnels: vpnTunnels)
     }
 
     var body: some View {
@@ -728,16 +637,9 @@ private struct VPNRouteNode: View {
     var body: some View {
         let text = VPNRouteLabel.make(
             tunnels: tunnels.map { (id: $0.id, displayName: $0.displayName) },
-            own: ownTunnel
+            own: vpn.ownTunnel
         )
         ConnectionNode(icon: "lock.shield", label: text.label, detail: text.detail, color: .purple, flag: flag)
-    }
-
-    private var ownTunnel: (interface: String, name: String)? {
-        guard vpn.status.state == .connected,
-              let interface = vpn.status.tunnelInterface,
-              let profile = vpn.profiles.first(where: { $0.id == vpn.status.profileID }) else { return nil }
-        return (interface, profile.name)
     }
 }
 
@@ -918,7 +820,7 @@ struct AppTrafficRow: View {
     }
 }
 
-private struct ContentHeightKey: PreferenceKey {
+struct ContentHeightKey: PreferenceKey {
     static var defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
         value = max(value, nextValue())
@@ -929,12 +831,16 @@ private struct ContentHeightKey: PreferenceKey {
 
 struct PopoverResizeHandle: View {
     @Binding var liveHeight: CGFloat?
+    var heightKey = MainWindowStyle.classic.popoverHeightKey
+    /// The height a drag starts from; nil looks it up.
+    var currentHeight: CGFloat?
+    var showsDivider = true
     @State private var dragStartHeight: CGFloat = 0
     @State private var currentViewHeight: CGFloat = 0
 
     var body: some View {
         VStack(spacing: 0) {
-            Divider()
+            if showsDivider { Divider() }
             RoundedRectangle(cornerRadius: 1.5, style: .continuous)
                 .fill(.quaternary)
                 .frame(width: 36, height: 3)
@@ -959,8 +865,10 @@ struct PopoverResizeHandle: View {
             DragGesture()
                 .onChanged { value in
                     if dragStartHeight == 0 {
-                        let saved = UserDefaults.standard.double(forKey: "popoverHeight")
-                        if saved > 0 {
+                        let saved = UserDefaults.standard.double(forKey: heightKey)
+                        if let currentHeight {
+                            dragStartHeight = currentHeight
+                        } else if saved > 0 {
                             dragStartHeight = saved
                         } else {
                             // Find the popover window's current height
@@ -978,7 +886,7 @@ struct PopoverResizeHandle: View {
                 }
                 .onEnded { _ in
                     if let h = liveHeight {
-                        UserDefaults.standard.set(h, forKey: "popoverHeight")
+                        UserDefaults.standard.set(h, forKey: heightKey)
                     }
                     dragStartHeight = 0
                     liveHeight = nil
@@ -986,7 +894,7 @@ struct PopoverResizeHandle: View {
         )
         .onTapGesture(count: 2) {
             // Double-tap resets to auto (natural content size)
-            UserDefaults.standard.set(0.0, forKey: "popoverHeight")
+            UserDefaults.standard.set(0.0, forKey: heightKey)
         }
         .onHover { inside in
             if inside { NSCursor.resizeUpDown.push() } else { NSCursor.pop() }
@@ -1107,18 +1015,7 @@ struct FritzBoxRateRow: View {
     }
 
     private func formatMaxRate() -> String {
-        // maxRate is in bits/s from TR-064
-        let bps = Double(maxRate)
-        if useBits {
-            if bps >= 1_000_000_000 { return String(format: "%.0f Gb/s", bps / 1_000_000_000) }
-            if bps >= 1_000_000 { return String(format: "%.0f Mb/s", bps / 1_000_000) }
-            return String(format: "%.0f Kb/s", bps / 1_000)
-        } else {
-            let bytesPerSec = bps / 8.0
-            if bytesPerSec >= 1_000_000_000 { return String(format: "%.0f GB/s", bytesPerSec / 1_000_000_000) }
-            if bytesPerSec >= 1_000_000 { return String(format: "%.0f MB/s", bytesPerSec / 1_000_000) }
-            return String(format: "%.0f KB/s", bytesPerSec / 1_000)
-        }
+        RateFormatter.formatCapacity(bitsPerSecond: Double(maxRate), useBits: useBits)
     }
 }
 
@@ -1294,16 +1191,7 @@ struct RouterRateRow: View {
     }
 
     private func formatMaxRate() -> String {
-        // maxRateMbps is in Mbps
-        let mbps = Double(maxRateMbps)
-        if useBits {
-            if mbps >= 1_000 { return String(format: "%.0f Gb/s", mbps / 1_000) }
-            return String(format: "%.0f Mb/s", mbps)
-        } else {
-            let mbytesPerSec = mbps / 8.0
-            if mbytesPerSec >= 1_000 { return String(format: "%.0f GB/s", mbytesPerSec / 1_000) }
-            return String(format: "%.0f MB/s", mbytesPerSec)
-        }
+        RateFormatter.formatCapacity(bitsPerSecond: Double(maxRateMbps) * 1_000_000, useBits: useBits)
     }
 }
 
@@ -1493,22 +1381,8 @@ struct WifiSwitcherSection: View {
     @AppStorage("wifiLimitCount") private var limitCount: Int = 10
     @State private var detailNetworkID: String?
 
-    /// Applies the "show only X strongest" preference. Pinned and current rows
-    /// always show; the limit caps the rest.
     private var displayedNetworks: [WifiNetwork] {
-        guard limitEnabled else { return wifi.networks }
-        let cap = max(1, limitCount)
-        var kept: [WifiNetwork] = []
-        var capRemaining = cap
-        for net in wifi.networks {
-            if net.isPinned || net.isCurrent {
-                kept.append(net)
-            } else if capRemaining > 0 {
-                kept.append(net)
-                capRemaining -= 1
-            }
-        }
-        return kept
+        WifiNetwork.displayed(wifi.networks, limitEnabled: limitEnabled, limit: limitCount)
     }
 
     var body: some View {

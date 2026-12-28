@@ -37,20 +37,23 @@ enum PreferenceSearch {
     /// than collected from the views because a pane's views don't exist until it
     /// is opened. `PreferenceSearchTests` fails when a new setting is missing here.
     static let entries: [Entry] = [
-        Entry("Launch", .general),
+        Entry("Startup", .general),
+        Entry("Measurement", .general),
+        Entry("Updates and privacy", .general),
+        Entry("Location", .general),
+        Entry("Grant Location Access…", .general),
+        Entry("Open Location Settings…", .general),
+        Entry("Privileged helper", .general),
+        Entry("Install Privileged Helper…", .general),
         Entry("System access", .general),
         Entry("Language", .general),
         Entry("System Default follows the language selected in macOS.", .general),
         Entry("Display rates in bits per second", .general),
-        Entry("Units", .general),
         Entry("Refresh interval", .general),
-        Entry("Refresh", .general),
         Entry("Check for updates automatically", .general),
         Entry("Once a day, NetFluss looks for a new version on GitHub and asks whether to download and install it. You can also check any time from the menu bar icon's right-click menu or in About.", .general),
-        Entry("Update", .general),
         Entry("Look up public IP addresses and countries", .general),
         Entry("Asks ipify and ipwho.is for your public IP address and its country, and api.country.is for the countries in Network Slice. With this off, NetFluss shows no external IP, country or flag.", .general),
-        Entry("Privacy", .general),
         Entry("Transfer Settings", .general),
         Entry("Export Settings…", .general),
         Entry("Import Settings…", .general),
@@ -69,25 +72,38 @@ enum PreferenceSearch {
         Entry("No adapters match current filters.", .adapters),
         Entry("Only include visible adapters in totals", .adapters),
         Entry("Exclude VPN/tunnel adapters from totals", .adapters),
-        Entry("When enabled, the Download/Upload summary and menu bar use only adapters that are visible here.", .adapters),
-        Entry("When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list.", .adapters),
+        Entry("Totals", .adapters),
+        Entry("The Download and Upload summary and the menu bar use only the adapters switched on here.", .adapters),
+        Entry("Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic.", .adapters),
+        Entry("Drag to change the order in the main window.", .adapters),
         Entry("Adapters", .adapters),
         Entry("Collect historical statistics", .statistics),
-        Entry("Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis.", .statistics),
+        Entry("Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use.", .statistics),
         Entry("Display usage summary on popover", .statistics),
         Entry("Shows today's and this month's upload, download, and total data in the popover. Requires historical statistics collection.", .statistics),
         Entry("Collect app statistics", .statistics),
-        Entry("App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background.", .statistics),
+        Entry("Samples per-app network usage in the background, which may increase energy use.", .statistics),
         Entry("Collect proxy node statistics", .statistics),
         Entry("Records how much traffic each outbound node carried, for clients that expose the Clash API — sing-box, mihomo, Clash Verge and others. Useful with a metered subscription.", .statistics),
         Entry("Statistics", .statistics),
-        Entry("(default)", .statistics),
+        Entry("History", .statistics),
+        Entry("Proxy controller", .statistics),
         Entry("Controller address", .statistics),
         Entry("Configured", .statistics),
         Entry("None", .statistics),
         Entry("Controller secret", .statistics),
         Entry("Test connection", .statistics),
         Entry("The Clash API is off unless your client sets external-controller. In sing-box that is experimental.clash_api.external_controller in the config; most GUI clients enable it on 127.0.0.1:9090 already.", .statistics),
+        Entry("Main window view", .appearance),
+        Entry("Instrument", .appearance),
+        Entry("Everything in one wide view", .appearance),
+        Entry("Classic", .appearance),
+        Entry("One narrow column", .appearance),
+        Entry("Colors", .appearance),
+        Entry("Automatic uses the colors of the selected main window view.", .appearance),
+        Entry("Menu bar rates", .appearance),
+        Entry("Menu bar indicators", .appearance),
+        Entry("Menu bar preview", .appearance),
         Entry("Upload arrow ↑", .appearance),
         Entry("Download arrow ↓", .appearance),
         Entry("Upload number ↑", .appearance),
@@ -135,8 +151,13 @@ enum PreferenceSearch {
         Entry("IP display", .appearance),
         Entry("External IP", .appearance),
         Entry("IP addresses", .appearance),
-        Entry("Drag to reorder sections in the popover. Toggling a row mirrors the corresponding pref in DNS, Wi-Fi, Router, or Top Apps panels.", .appearance),
-        Entry("Popover sections", .appearance),
+        Entry("Main window sections", .appearance),
+        Entry("Download / Upload", .appearance),
+        Entry("Network flow", .appearance),
+        Entry("Network adapters", .appearance),
+        Entry("Data Usage", .appearance),
+        Entry("Traffic Timer", .appearance),
+        Entry("Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane.", .appearance),
         Entry("Connected", .appearance),
         Entry("No internet", .appearance),
         Entry("Not connected", .appearance),
@@ -150,9 +171,12 @@ enum PreferenceSearch {
         Entry("Exclude local network traffic", .topApps),
         Entry("Traffic to devices on your local network (NAS, home server, printer) is excluded from Top Apps and app statistics. Adapter totals and existing history are not changed; applies from now on.", .topApps),
         Entry("Top Apps", .topApps),
+        Entry("Apps that used bandwidth in the last 60 seconds", .topApps),
+        Entry("Hidden apps", .topApps),
         Entry("Show DNS switcher in popover", .dns),
         Entry("DNS changes and Ethernet reconnects install a privileged helper the first time. macOS may ask for administrator approval and, on some systems, additional approval in System Settings.", .dns),
         Entry("DNS Switcher", .dns),
+        Entry("Add Custom DNS…", .dns),
         Entry("Encrypted DNS", .dns),
         Entry("Open System Settings", .dns),
         Entry("Remove DNS Configuration", .dns),
@@ -162,6 +186,7 @@ enum PreferenceSearch {
         Entry("Add current network", .dns),
         Entry("No Wi-Fi network name is available. Join a Wi-Fi network, or allow Location access below — macOS withholds the network name without it.", .dns),
         Entry("Leave unchanged", .dns),
+        Entry("Only this access point", .dns),
         Entry("Any other network", .dns),
         Entry("Applied on networks without a rule of their own, including wired ones. This is what stops a public resolver following you home.", .dns),
         Entry("Show active resolver in menu bar", .dns),
@@ -190,8 +215,10 @@ enum PreferenceSearch {
         Entry("If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output.", .vpn),
         Entry("VPN Diagnostics", .vpn),
         Entry("Profiles", .vpn),
+        Entry("Reconnect automatically", .vpn),
+        Entry("Connect when NetFluss starts", .vpn),
+        Entry("Use custom DNS while connected", .vpn),
         Entry("Show Fritz!Box bandwidth in popover", .router),
-        Entry("(auto)", .router),
         Entry("Router address", .router),
         Entry("Queries your Fritz!Box via TR-064 (no authentication needed for bandwidth data). Auto uses the current default gateway. Set a fixed address if your Fritz!Box is reachable at a different IP. Port 49000 must be reachable.", .router),
         Entry("Fritz!Box Bandwidth", .router),
@@ -247,27 +274,41 @@ struct PreferenceSearchResults: View {
         Group {
             if results.isEmpty {
                 LText("No matching settings")
-                    .foregroundStyle(.secondary)
+                    .font(.system(size: 13))
+                    .foregroundStyle(Palette.secondary)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else {
-                List(results) { entry in
-                    Button {
-                        onSelect(entry.pane)
-                    } label: {
-                        HStack(alignment: .firstTextBaseline, spacing: 12) {
-                            Text(L10n.text(entry.key))
-                                .lineLimit(2)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                            Text(L10n.text(entry.pane.title))
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                ScrollView {
+                    SettingsCard {
+                        ForEach(results) { entry in
+                            Button { onSelect(entry.pane) } label: { row(entry) }
+                                .buttonStyle(QuietButtonStyle())
+                                .settingsDivider()
                         }
-                        .contentShape(Rectangle())
                     }
-                    .buttonStyle(.plain)
+                    .frame(maxWidth: 720)
+                    .frame(maxWidth: .infinity)
+                    .padding(EdgeInsets(top: 20, leading: 24, bottom: 28, trailing: 24))
                 }
             }
         }
-        .background(Color(nsColor: .windowBackgroundColor))
+        .background(Palette.window)
+    }
+
+    private func row(_ entry: PreferenceSearch.Entry) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 12) {
+            LText(entry.key)
+                .font(.system(size: 13))
+                .foregroundStyle(Palette.ink)
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            LText(entry.pane.title)
+                .font(.system(size: 11.5))
+                .foregroundStyle(Palette.secondary)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 9)
+        .contentShape(Rectangle())
     }
 }

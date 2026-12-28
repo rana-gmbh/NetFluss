@@ -49,7 +49,7 @@ final class SpeedTestWindowController: NSObject, NSWindowDelegate {
         let view = LocalizedRoot {
             SpeedTestView()
                 .environmentObject(manager)
-                .environment(\.appTheme, .system)
+                .environment(\.appTheme, .current)
         }
         let hosting = NSHostingController(rootView: view)
         hosting.sizingOptions = []

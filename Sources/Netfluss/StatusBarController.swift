@@ -741,10 +741,547 @@ private final class MenuBarRatesView: NSView {
     }
 }
 
+/// What the menu bar label shows: from the monitor, or made up for the preview
+/// in the settings window.
+private struct MenuBarLabelInput {
+    let metrics: MenuBarMetrics
+    let ringProgress: CGFloat
+    let vpnActive: Bool
+    let linkStatus: LinkStatus
+    let countryCode: String
+    let dnsPresetID: String?
+    let isDarkAppearance: Bool
+}
+
+private struct MenuBarRenderState: Equatable {
+    let mode: String
+    let upText: String
+    let downText: String
+    let referenceFullText: String
+    let compactUpText: String
+    let compactDownText: String
+    let referenceCompactText: String
+    let totalText: String
+    let referenceTotalText: String
+    let fontSize: Double
+    let fontDesign: String
+    let colorKey: String
+    let upTextColorKey: String
+    let downTextColorKey: String
+    let ringProgressBucket: Int
+    var accessoryKey: String = ""
+    var alignment: String = MenuBarRateAlignment.center.rawValue
+}
+
+/// Turns the menu bar settings plus an input into something to draw.
+@MainActor
+private final class MenuBarLabelBuilder {
+    private struct FontState: Hashable {
+        let fontSize: Double
+        let fontDesign: String
+        let weight: Double
+    }
+
+    private var cachedFonts: [FontState: NSFont] = [:]
+    /// Built symbol images, so a tick that changes nothing doesn't rebuild them
+    /// just to find that out. Cleared whenever a setting changes.
+    private var accessoryImages: [String: NSImage] = [:]
+    /// The resolver label, which otherwise decodes every preset on every tick.
+    private var resolverLabel: (presetID: String, name: String)?
+
+    /// The images and names depend on settings that may just have changed.
+    func forgetCaches() {
+        accessoryImages.removeAll()
+        resolverLabel = nil
+    }
+
+    /// Nil when nothing changed since `shown`.
+    func label(
+        style: MenuBarDisplayStyle,
+        input: MenuBarLabelInput,
+        unlessShowing shown: MenuBarRenderState?
+    ) -> (model: MenuBarDisplayModel, state: MenuBarRenderState)? {
+        let useBits = UserDefaults.standard.bool(forKey: "useBits")
+        let pinnedUnit = UserDefaults.standard.string(forKey: "menuBarPinnedUnit") ?? "auto"
+        let rawDecimals = UserDefaults.standard.integer(forKey: "menuBarDecimals")
+        let rawFontSize = UserDefaults.standard.double(forKey: "menuBarFontSize")
+        let fontSize = max(8, min(16, rawFontSize > 0 ? rawFontSize : 10))
+        let fontDesign = UserDefaults.standard.string(forKey: "menuBarFontDesign") ?? "monospaced"
+
+        let effectiveDecimals: Int
+        if rawDecimals == 0 {
+            effectiveDecimals = pinnedUnit == "auto" ? -1 : 2
+        } else if rawDecimals == 10 {
+            effectiveDecimals = 0
+        } else {
+            effectiveDecimals = rawDecimals
+        }
+
+        let metrics = input.metrics
+        let fullUpText = formatRate(metrics.txRateBps, useBits: useBits, pinnedUnit: pinnedUnit, decimals: effectiveDecimals)
+        let fullDownText = formatRate(metrics.rxRateBps, useBits: useBits, pinnedUnit: pinnedUnit, decimals: effectiveDecimals)
+        let referenceFullText = fullRateReferenceText(useBits: useBits, pinnedUnit: pinnedUnit, decimals: effectiveDecimals)
+
+        let compactTexts = compactMetricTexts(
+            for: metrics,
+            useBits: useBits,
+            pinnedUnit: pinnedUnit,
+            decimals: effectiveDecimals
+        )
+        let ringProgress = input.ringProgress
+        let theme = AppTheme.current
+        let uploadColorName = UserDefaults.standard.string(forKey: "uploadColor") ?? automaticAccentID
+        let downloadColorName = UserDefaults.standard.string(forKey: "downloadColor") ?? automaticAccentID
+        let uploadColorHex = UserDefaults.standard.string(forKey: "uploadColorHex") ?? ""
+        let downloadColorHex = UserDefaults.standard.string(forKey: "downloadColorHex") ?? ""
+        let menuBarUploadTextColorName = UserDefaults.standard.string(forKey: "menuBarUploadTextColor") ?? "system"
+        let menuBarDownloadTextColorName = UserDefaults.standard.string(forKey: "menuBarDownloadTextColor") ?? "system"
+        let menuBarUploadTextColorHex = UserDefaults.standard.string(forKey: "menuBarUploadTextColorHex") ?? ""
+        let menuBarDownloadTextColorHex = UserDefaults.standard.string(forKey: "menuBarDownloadTextColorHex") ?? ""
+        var upColor = resolvedAccentNSColor(
+            selection: uploadColorName,
+            customHex: uploadColorHex,
+            fallback: NSColor(theme.uploadColor)
+        )
+        var downColor = resolvedAccentNSColor(
+            selection: downloadColorName,
+            customHex: downloadColorHex,
+            fallback: NSColor(theme.downloadColor)
+        )
+        var upTextColor = resolvedAccentNSColor(
+            selection: menuBarUploadTextColorName,
+            customHex: menuBarUploadTextColorHex,
+            fallback: upColor
+        )
+        var downTextColor = resolvedAccentNSColor(
+            selection: menuBarDownloadTextColorName,
+            customHex: menuBarDownloadTextColorHex,
+            fallback: downColor
+        )
+
+        let defaultTextColor: NSColor
+        switch style {
+        case .dashboard, .dashboardBasic:
+            defaultTextColor = .white
+        case .stack, .unified:
+            defaultTextColor = .labelColor
+        }
+
+        // "System default" resolves to NSColor.labelColor, which is near-black on a
+        // light appearance. Dashboard styles draw a fixed dark capsule, so labelColor
+        // would be invisible there — substitute the dashboard text color instead.
+        switch style {
+        case .dashboard, .dashboardBasic:
+            if uploadColorName == "system" { upColor = defaultTextColor }
+            if downloadColorName == "system" { downColor = defaultTextColor }
+            if menuBarUploadTextColorName == "system" { upTextColor = defaultTextColor }
+            if menuBarDownloadTextColorName == "system" { downTextColor = defaultTextColor }
+            // Same for the theme's colours, which follow the appearance too.
+            if uploadColorName == automaticAccentID { upColor = upColor.darkVariant }
+            if downloadColorName == automaticAccentID { downColor = downColor.darkVariant }
+        case .stack, .unified:
+            break
+        }
+
+        let textColor = defaultTextColor
+        let secondaryTextColor: NSColor = {
+            switch style {
+            case .dashboard, .dashboardBasic:
+                return .white.withAlphaComponent(0.68)
+            case .stack, .unified:
+                return .secondaryLabelColor
+            }
+        }()
+
+        let isDarkAppearance = input.isDarkAppearance
+        let fillColor: NSColor = {
+            switch style {
+            case .stack:
+                return .clear
+            case .unified:
+                return isDarkAppearance
+                    ? NSColor(calibratedWhite: 1, alpha: 0.14)
+                    : NSColor(calibratedWhite: 0, alpha: 0.10)
+            case .dashboard, .dashboardBasic:
+                return NSColor(calibratedWhite: 0, alpha: 0.78)
+            }
+        }()
+        let strokeColor: NSColor = {
+            switch style {
+            case .stack:
+                return .clear
+            case .dashboard, .dashboardBasic:
+                return NSColor.white.withAlphaComponent(0.10)
+            case .unified:
+                return isDarkAppearance
+                    ? NSColor.white.withAlphaComponent(0.10)
+                    : NSColor.black.withAlphaComponent(0.10)
+            }
+        }()
+
+        let totalRate = max(metrics.totalRateBps, 0.0)
+        let ringBlend = totalRate > 0 ? CGFloat(metrics.txRateBps / totalRate) : 0.5
+        let ringColor = downColor.blended(withFraction: ringBlend, of: upColor) ?? downColor
+
+        let (accessories, accessoryKey) = menuBarAccessories(
+            style: style,
+            defaultTextColor: defaultTextColor,
+            secondaryTextColor: secondaryTextColor,
+            input: input
+        )
+
+        let colorKey = [
+            theme.id,
+            uploadColorName,
+            downloadColorName,
+            uploadColorHex,
+            downloadColorHex
+        ].joined(separator: ":")
+        let rateAlignment = MenuBarRateAlignment.current
+        let renderState = MenuBarRenderState(
+            mode: style.rawValue,
+            upText: fullUpText,
+            downText: fullDownText,
+            referenceFullText: referenceFullText,
+            compactUpText: compactTexts.up,
+            compactDownText: compactTexts.down,
+            referenceCompactText: compactTexts.reference,
+            totalText: compactTexts.total,
+            referenceTotalText: compactTexts.totalReference,
+            fontSize: fontSize,
+            fontDesign: fontDesign,
+            colorKey: colorKey,
+            upTextColorKey: [menuBarUploadTextColorName, menuBarUploadTextColorHex].joined(separator: ":"),
+            downTextColorKey: [menuBarDownloadTextColorName, menuBarDownloadTextColorHex].joined(separator: ":"),
+            ringProgressBucket: Int((ringProgress * 100).rounded()),
+            accessoryKey: accessoryKey,
+            alignment: rateAlignment.rawValue
+        )
+        if renderState == shown { return nil }
+
+        let font = menuBarFont(size: fontSize, design: fontDesign, weight: .medium)
+        let smallFont = menuBarFont(size: max(8, fontSize - 1), design: fontDesign, weight: .medium)
+        let emphasisFont = menuBarFont(size: min(18, fontSize + 1), design: fontDesign, weight: .semibold)
+        let model = MenuBarDisplayModel(
+            style: style,
+            font: font,
+            smallFont: smallFont,
+            emphasisFont: emphasisFont,
+            textColor: textColor,
+            secondaryTextColor: secondaryTextColor,
+            upColor: upColor,
+            downColor: downColor,
+            upTextColor: upTextColor,
+            downTextColor: downTextColor,
+            fillColor: fillColor,
+            strokeColor: strokeColor,
+            ringColor: ringColor,
+            fullUpText: fullUpText,
+            fullDownText: fullDownText,
+            referenceFullText: referenceFullText,
+            compactUpText: compactTexts.up,
+            compactDownText: compactTexts.down,
+            referenceCompactText: compactTexts.reference,
+            totalText: compactTexts.total,
+            referenceTotalText: compactTexts.totalReference,
+            ringProgress: ringProgress,
+            accessories: accessories,
+            alignment: rateAlignment
+        )
+        return (model, renderState)
+    }
+
+    /// Builds the optional VPN indicator + country flag shown right of the
+    /// rates, plus a key describing them for render-state deduplication.
+    /// The menu bar VPN indicator styles that draw something ("off" draws nothing).
+    static let vpnIndicatorStyles: Set<String> = ["dot", "shield", "globe", "bars"]
+
+    private func menuBarAccessories(
+        style: MenuBarDisplayStyle,
+        defaultTextColor: NSColor,
+        secondaryTextColor: NSColor,
+        input: MenuBarLabelInput
+    ) -> (MenuBarAccessories, String) {
+        let defaults = UserDefaults.standard
+        let indicator = defaults.string(forKey: "menuBarVPNIndicator") ?? "off"
+        let showWhenOff = defaults.bool(forKey: "menuBarVPNShowWhenOff")
+        let showFlag = defaults.bool(forKey: "menuBarShowCountryFlag")
+        let flagOnlyWithVPN = defaults.bool(forKey: "menuBarCountryFlagOnlyWithVPN")
+        let markSize = Self.indicatorSize(from: defaults)
+        let vpnActive = input.vpnActive
+        let isDarkAppearance = input.isDarkAppearance
+
+        var vpnMark: MenuBarAccessories.VPNMark?
+        var vpnKey = "none"
+        if Self.vpnIndicatorStyles.contains(indicator), vpnActive || showWhenOff {
+            let colorName = defaults.string(forKey: "menuBarVPNIndicatorColor") ?? "green"
+            let colorHex = defaults.string(forKey: "menuBarVPNIndicatorColorHex") ?? ""
+            var activeColor = resolvedAccentNSColor(selection: colorName, customHex: colorHex, fallback: .systemGreen)
+            // Same substitution as the rates: labelColor is unreadable on the
+            // fixed dark dashboard capsule.
+            if colorName == "system", style == .dashboard || style == .dashboardBasic {
+                activeColor = defaultTextColor
+            }
+            // The chosen colour applies in both states, dimmed while the tunnel
+            // is down: the slashed shield / hollow dot already carries "off",
+            // and tying the swatch to the active state alone made it look
+            // broken to anyone configuring it without a VPN up.
+            let color = vpnActive ? activeColor : activeColor.withAlphaComponent(0.45)
+
+            if indicator == "dot" {
+                let diameter = max(5, (markSize * 0.6).rounded())
+                vpnMark = .dot(active: vpnActive, color: color, diameter: diameter)
+            } else if indicator == "bars" {
+                let key = "bars|\(vpnActive)|\(colorName)|\(colorHex)|\(style.rawValue)|\(isDarkAppearance)|\(markSize)"
+                if let image = accessoryImage(key, build: {
+                    VPNBarsGlyph.image(height: markSize, color: color, active: vpnActive)
+                }) {
+                    vpnMark = .symbol(image)
+                }
+            } else {
+                // `shield.slash` is the shape from the issue's mockup; the lock
+                // inside `lock.shield.fill` turns to mush below ~16 pt, so the
+                // Shield style's active state is the plain filled shield. Globe
+                // is the network with a shield badge (issue #68).
+                let symbolName: String
+                if indicator == "globe" {
+                    symbolName = vpnActive ? "network.badge.shield.half.filled" : "network.slash"
+                } else {
+                    symbolName = vpnActive ? "shield.fill" : "shield.slash"
+                }
+                let key = "\(symbolName)|\(colorName)|\(colorHex)|\(style.rawValue)|\(isDarkAppearance)|\(markSize)"
+                let image = accessoryImage(key) {
+                    let configuration = NSImage.SymbolConfiguration(pointSize: markSize, weight: .semibold)
+                        .applying(NSImage.SymbolConfiguration(paletteColors: [color]))
+                    return NSImage(systemSymbolName: symbolName, accessibilityDescription: "VPN")?
+                        .withSymbolConfiguration(configuration)
+                }
+                if let image { vpnMark = .symbol(image) }
+            }
+            vpnKey = [indicator, vpnActive ? "on" : "off", colorName, colorHex, isDarkAppearance ? "dark" : "light"]
+                .joined(separator: ":")
+        }
+
+        var linkImage: NSImage?
+        var linkKey = "none"
+        if defaults.bool(forKey: "menuBarLinkIndicator") {
+            let status = input.linkStatus
+            let (colorName, colorHex, fallback) = Self.linkColorSetting(for: status.health, defaults: defaults)
+            var color = resolvedAccentNSColor(selection: colorName, customHex: colorHex, fallback: fallback)
+            if colorName == "system", style == .dashboard || style == .dashboardBasic {
+                color = defaultTextColor
+            }
+            let key = "\(status.medium)|\(status.health)|\(colorName)|\(colorHex)|\(style.rawValue)|\(isDarkAppearance)|\(markSize)"
+            linkImage = accessoryImage(key) {
+                LinkHealthGlyph.image(medium: status.medium, health: status.health, pointSize: markSize, color: color)
+            }
+            linkKey = [status.medium.rawValue, status.health.rawValue, colorName, colorHex].joined(separator: ":")
+        }
+
+        // The flag reads as the VPN's exit country, so it can be limited to the
+        // times a tunnel is actually up.
+        let wantsFlag = showFlag && (vpnActive || !flagOnlyWithVPN)
+        let flag = wantsFlag ? CountryFlag.emoji(for: input.countryCode) : nil
+        // The resolver name only appears when it is not the system default:
+        // quiet on the network you trust, informative on the one you don't.
+        var resolver: String?
+        var resolverColor = secondaryTextColor
+        if defaults.bool(forKey: "menuBarShowResolver"),
+           let presetID = input.dnsPresetID,
+           presetID != "system",
+           let name = resolverName(for: presetID) {
+            resolver = name
+            let colorName = defaults.string(forKey: "menuBarResolverColor") ?? "system"
+            let colorHex = defaults.string(forKey: "menuBarResolverColorHex") ?? ""
+            if colorName != "system" {
+                resolverColor = resolvedAccentNSColor(
+                    selection: colorName,
+                    customHex: colorHex,
+                    fallback: secondaryTextColor
+                )
+            }
+        }
+
+        let accessories = MenuBarAccessories(
+            link: linkImage,
+            vpn: vpnMark,
+            flag: flag,
+            // Emoji render a good bit smaller than their point size, so the flag
+            // needs a nudge to match the shield next to it.
+            flagFont: .systemFont(ofSize: markSize + 2),
+            resolver: resolver,
+            resolverFont: .systemFont(ofSize: max(9, markSize - 4), weight: .medium),
+            resolverColor: resolverColor
+        )
+        return (
+            accessories,
+            "\(linkKey)|\(vpnKey)|\(flag ?? "")|\(resolver ?? "")"
+                + "|\(defaults.string(forKey: "menuBarResolverColor") ?? "")"
+                + "|\(defaults.string(forKey: "menuBarResolverColorHex") ?? "")"
+                + "|\(String(format: "%.1f", markSize))"
+        )
+    }
+
+    private func accessoryImage(_ key: String, build: () -> NSImage?) -> NSImage? {
+        if let cached = accessoryImages[key] { return cached }
+        let image = build()
+        accessoryImages[key] = image
+        return image
+    }
+
+    private func resolverName(for presetID: String) -> String? {
+        if let resolverLabel, resolverLabel.presetID == presetID { return resolverLabel.name }
+        guard let preset = NetworkMonitor.allDNSPresets(includeHidden: true).first(where: { $0.id == presetID }) else { return nil }
+        resolverLabel = (presetID, preset.name)
+        return preset.name
+    }
+
+    /// Colour preference for one link state, with the traffic-light defaults.
+    private static func linkColorSetting(
+        for health: LinkHealth,
+        defaults: UserDefaults
+    ) -> (name: String, hex: String, fallback: NSColor) {
+        switch health {
+        case .online:
+            return (
+                defaults.string(forKey: "menuBarLinkColorOnline") ?? "green",
+                defaults.string(forKey: "menuBarLinkColorOnlineHex") ?? "",
+                .systemGreen
+            )
+        case .limited:
+            return (
+                defaults.string(forKey: "menuBarLinkColorLimited") ?? "orange",
+                defaults.string(forKey: "menuBarLinkColorLimitedHex") ?? "",
+                .systemOrange
+            )
+        case .offline:
+            return (
+                defaults.string(forKey: "menuBarLinkColorOffline") ?? "red",
+                defaults.string(forKey: "menuBarLinkColorOfflineHex") ?? "",
+                .systemRed
+            )
+        }
+    }
+
+    /// Menu bar VPN indicator / flag size, clamped to what fits the menu bar.
+    /// A symbol's image box runs about a third taller than its point size, so
+    /// 18 pt is the largest that still clears a 22 pt menu bar unclipped.
+    private static func indicatorSize(from defaults: UserDefaults) -> CGFloat {
+        let raw = defaults.double(forKey: "menuBarVPNIndicatorSize")
+        let size = CGFloat(raw > 0 ? raw : 14)
+        let maxSize = max(10, NSStatusBar.system.thickness - 4)
+        return min(max(size, 10), min(18, maxSize))
+    }
+
+    private func menuBarFont(size: Double, design: String, weight: NSFont.Weight) -> NSFont {
+        let state = FontState(fontSize: size, fontDesign: design, weight: Double(weight.rawValue))
+        if let cached = cachedFonts[state] {
+            return cached
+        }
+
+        let font: NSFont
+        switch design {
+        case "monospaced":
+            font = .monospacedSystemFont(ofSize: size, weight: weight)
+        case "rounded":
+            let base = NSFont.systemFont(ofSize: size, weight: weight)
+            let descriptor = base.fontDescriptor.withDesign(.rounded) ?? base.fontDescriptor
+            font = NSFont(descriptor: descriptor, size: size) ?? .systemFont(ofSize: size, weight: weight)
+        default:
+            font = .systemFont(ofSize: size, weight: weight)
+        }
+
+        cachedFonts[state] = font
+        return font
+    }
+
+    private func compactMetricTexts(
+        for metrics: MenuBarMetrics,
+        useBits: Bool,
+        pinnedUnit: String,
+        decimals: Int
+    ) -> CompactMetricTexts {
+        let referenceValue = max(metrics.totalRateBps, max(metrics.rxRateBps, metrics.txRateBps))
+        let scaleIndex = compactScaleIndex(for: referenceValue, useBits: useBits, pinnedUnit: pinnedUnit)
+
+        return CompactMetricTexts(
+            down: compactRateText(metrics.rxRateBps, useBits: useBits, scaleIndex: scaleIndex, decimals: decimals),
+            up: compactRateText(metrics.txRateBps, useBits: useBits, scaleIndex: scaleIndex, decimals: decimals),
+            total: compactRateText(metrics.totalRateBps, useBits: useBits, scaleIndex: scaleIndex, decimals: decimals),
+            reference: compactReferenceText(decimals: decimals, total: false),
+            totalReference: compactReferenceText(decimals: decimals, total: true)
+        )
+    }
+
+    private func compactScaleIndex(for bytesPerSecond: Double, useBits: Bool, pinnedUnit: String) -> Int {
+        if pinnedUnit != "auto" {
+            switch pinnedUnit {
+            case "K": return 1
+            case "M": return 2
+            case "G": return 3
+            default: return 0
+            }
+        }
+
+        var adjusted = max(0, useBits ? bytesPerSecond * 8.0 : bytesPerSecond)
+        var unitIndex = 0
+        while adjusted >= 1000.0 && unitIndex < 4 {
+            adjusted /= 1000.0
+            unitIndex += 1
+        }
+        return unitIndex
+    }
+
+    private func compactRateText(
+        _ bytesPerSecond: Double,
+        useBits: Bool,
+        scaleIndex: Int,
+        decimals: Int
+    ) -> String {
+        let base = max(0, useBits ? bytesPerSecond * 8.0 : bytesPerSecond)
+        let scaled = base / pow(1000.0, Double(scaleIndex))
+        let effectiveDecimals = compactDecimals(for: scaled, preference: decimals)
+        return String(format: "%.\(effectiveDecimals)f", scaled)
+    }
+
+    private func compactReferenceText(decimals: Int, total: Bool) -> String {
+        let effectiveDecimals = decimals >= 0 ? decimals : 1
+        let integerPart = total ? "1999" : "999"
+        let decimalPart = effectiveDecimals > 0 ? ".\(String(repeating: "9", count: effectiveDecimals))" : ""
+        return integerPart + decimalPart
+    }
+
+    private func compactDecimals(for scaledValue: Double, preference: Int) -> Int {
+        if preference >= 0 { return preference }
+        return scaledValue >= 100 ? 0 : 1
+    }
+
+    private func formatRate(_ bytesPerSecond: Double, useBits: Bool, pinnedUnit: String, decimals: Int) -> String {
+        if decimals >= 0 {
+            return RateFormatter.formatRate(bytesPerSecond, useBits: useBits, pinnedUnit: pinnedUnit, decimals: decimals)
+        }
+        return RateFormatter.formatRate(bytesPerSecond, useBits: useBits)
+    }
+
+    private func fullRateReferenceText(useBits: Bool, pinnedUnit: String, decimals: Int) -> String {
+        if pinnedUnit != "auto" {
+            let effectiveDecimals = max(0, decimals)
+            let decimalPart = effectiveDecimals > 0 ? ".\(String(repeating: "9", count: effectiveDecimals))" : ""
+            let unitSuffix: String
+            switch pinnedUnit {
+            case "K": unitSuffix = useBits ? "Kb/s" : "KB/s"
+            case "G": unitSuffix = useBits ? "Gb/s" : "GB/s"
+            default: unitSuffix = useBits ? "Mb/s" : "MB/s"
+            }
+            return "999\(decimalPart) \(unitSuffix)"
+        }
+        return useBits ? "9.99 Mb/s" : "9.99 MB/s"
+    }
+}
+
 @MainActor
 final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
     private enum PopoverLayout {
-        static let preferredWidth: CGFloat = 340
         static let horizontalScreenMargin: CGFloat = 12
         static let anchorScreenInset: CGFloat = 26
     }
@@ -752,6 +1289,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
 
     private struct PopoverPresentation {
         let contentWidth: CGFloat
+        let availableWidth: CGFloat
         let sourceRect: NSRect
         let visibleFrame: CGRect
     }
@@ -767,47 +1305,16 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
     private var cancellables: Set<AnyCancellable> = []
     private let ratesView = MenuBarRatesView()
     private var highlightPlaceholderImage: NSImage?
-    private var cachedFonts: [FontState: NSFont] = [:]
+    private let labelBuilder = MenuBarLabelBuilder()
     private var lastRenderState: MenuBarRenderState?
     private var lastStatusItemLength: CGFloat?
     private var currentMenuBarMode: String?
     private var dashboardPeakRateBps: Double = 0
     private var dashboardPeakSourceKey: String?
     private var dashboardPeakDate: Date?
-    /// Built symbol images, so a tick that changes nothing doesn't rebuild them
-    /// just to find that out. Cleared whenever a setting changes.
-    private var accessoryImages: [String: NSImage] = [:]
-    /// The resolver label, which otherwise decodes every preset on every tick.
-    private var resolverLabel: (presetID: String, name: String)?
     /// Closes the popover on a click in another app while it is open; see
     /// `watchOutsideClicks()`.
     private var outsideClickMonitor: Any?
-
-    private struct MenuBarRenderState: Equatable {
-        let mode: String
-        let upText: String
-        let downText: String
-        let referenceFullText: String
-        let compactUpText: String
-        let compactDownText: String
-        let referenceCompactText: String
-        let totalText: String
-        let referenceTotalText: String
-        let fontSize: Double
-        let fontDesign: String
-        let colorKey: String
-        let upTextColorKey: String
-        let downTextColorKey: String
-        let ringProgressBucket: Int
-        var accessoryKey: String = ""
-        var alignment: String = MenuBarRateAlignment.center.rawValue
-    }
-
-    private struct FontState: Hashable {
-        let fontSize: Double
-        let fontDesign: String
-        let weight: Double
-    }
 
     init(monitor: NetworkMonitor, statisticsManager: StatisticsManager, speedTestManager: SpeedTestManager, wifiManager: WifiManager) {
         self.monitor = monitor
@@ -1157,13 +1664,17 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         teardownPopover()
         let presentation = popoverPresentation(for: button)
         let contentView = menuBarRootView(
-            preferredWidth: presentation.contentWidth,
+            availableWidth: presentation.availableWidth,
             visibleFrame: presentation.visibleFrame,
             isPinned: false
         )
         let hosting = NSHostingController(rootView: contentView)
         hosting.sizingOptions = [.preferredContentSize]
         popover.contentViewController = hosting
+        if #available(macOS 14.0, *) {
+            // Lets the view's own background fill the arrow as well.
+            popover.hasFullSizeContent = MainWindowStyle.current == .instrument
+        }
 
         // Cap contentSize so the popover window never opens taller than the
         // current screen even if a transient SwiftUI layout pass reports a
@@ -1196,14 +1707,14 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         let presentation = popoverPresentation(for: button)
         let initialFrame = popover.contentViewController?.view.window?.frame
         let rootView = menuBarRootView(
-            preferredWidth: presentation.contentWidth,
+            availableWidth: presentation.availableWidth,
             visibleFrame: presentation.visibleFrame,
             isPinned: true
         )
 
         pinnedWindowController.show(
             rootView: rootView,
-            preferredWidth: presentation.contentWidth,
+            width: presentation.contentWidth,
             screenVisibleFrame: presentation.visibleFrame,
             initialFrame: initialFrame
         ) { [weak self] in
@@ -1217,20 +1728,22 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
     }
 
     private func menuBarRootView(
-        preferredWidth: CGFloat,
+        availableWidth: CGFloat,
         visibleFrame: CGRect,
         isPinned: Bool
     ) -> some View {
-        MenuBarView(
-            preferredWidth: preferredWidth,
+        MainWindowView(
+            availableWidth: availableWidth,
             screenVisibleFrame: visibleFrame,
             isPinned: isPinned,
-            onTogglePin: { [weak self] in
-                self?.togglePinnedWindow()
-            },
-            onShowMenu: { [weak self] in
-                self?.showContextMenu()
-            }
+            actions: MainWindowActions(
+                togglePin: { [weak self] in self?.togglePinnedWindow() },
+                showMenu: { [weak self] in self?.showContextMenu() },
+                showStatistics: { [weak self] in self?.showStatisticsFromContextMenu(nil) },
+                showSpeedTest: { [weak self] in self?.showSpeedTestFromContextMenu(nil) },
+                showNetworkSlice: { [weak self] in self?.showNetworkSliceFromContextMenu(nil) },
+                showPreferences: { [weak self] in self?.showPreferencesFromContextMenu(nil) }
+            )
         )
         .environmentObject(monitor)
         .environmentObject(statisticsManager)
@@ -1250,7 +1763,8 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         let fallbackVisibleFrame = NSScreen.main?.visibleFrame ?? CGRect(x: 0, y: 0, width: 1440, height: 900)
         guard let window = button.window else {
             return PopoverPresentation(
-                contentWidth: PopoverLayout.preferredWidth,
+                contentWidth: MainWindowView.contentWidth(availableWidth: .infinity),
+                availableWidth: .infinity,
                 sourceRect: button.bounds,
                 visibleFrame: fallbackVisibleFrame
             )
@@ -1258,9 +1772,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
 
         let visibleFrame = window.screen?.visibleFrame ?? fallbackVisibleFrame
         let availableWidth = max(visibleFrame.width - (PopoverLayout.horizontalScreenMargin * 2), 0)
-        let contentWidth = availableWidth > 0
-            ? min(PopoverLayout.preferredWidth, availableWidth)
-            : PopoverLayout.preferredWidth
+        let usableWidth = availableWidth > 0 ? availableWidth : .infinity
 
         let buttonFrameInWindow = button.convert(button.bounds, to: nil)
         let buttonFrameOnScreen = window.convertToScreen(buttonFrameInWindow)
@@ -1273,7 +1785,8 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         sourceRect.origin.x += clampedAnchorX - buttonFrameOnScreen.midX
 
         return PopoverPresentation(
-            contentWidth: contentWidth,
+            contentWidth: MainWindowView.contentWidth(availableWidth: usableWidth),
+            availableWidth: usableWidth,
             sourceRect: sourceRect,
             visibleFrame: visibleFrame
         )
@@ -1311,8 +1824,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         monitor.start(interval: effectiveInterval)
 
         popover.appearance = nil
-        accessoryImages.removeAll()
-        resolverLabel = nil
+        labelBuilder.forgetCaches()
         // The context menu only depends on the app language (its items are static,
         // just localized). Rebuilding it on every defaults write — e.g. each frame
         // of a color-picker/slider drag — was needless churn. Rebuild only when the
@@ -1374,193 +1886,18 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
             currentMenuBarMode = mode
         }
 
-        let useBits = UserDefaults.standard.bool(forKey: "useBits")
-        let pinnedUnit = UserDefaults.standard.string(forKey: "menuBarPinnedUnit") ?? "auto"
-        let rawDecimals = UserDefaults.standard.integer(forKey: "menuBarDecimals")
-        let rawFontSize = UserDefaults.standard.double(forKey: "menuBarFontSize")
-        let fontSize = max(8, min(16, rawFontSize > 0 ? rawFontSize : 10))
-        let fontDesign = UserDefaults.standard.string(forKey: "menuBarFontDesign") ?? "monospaced"
-
-        let effectiveDecimals: Int
-        if rawDecimals == 0 {
-            effectiveDecimals = pinnedUnit == "auto" ? -1 : 2
-        } else if rawDecimals == 10 {
-            effectiveDecimals = 0
-        } else {
-            effectiveDecimals = rawDecimals
-        }
-
         let metrics = metrics(for: style)
-        let fullUpText = formatRate(metrics.txRateBps, useBits: useBits, pinnedUnit: pinnedUnit, decimals: effectiveDecimals)
-        let fullDownText = formatRate(metrics.rxRateBps, useBits: useBits, pinnedUnit: pinnedUnit, decimals: effectiveDecimals)
-        let referenceFullText = fullRateReferenceText(useBits: useBits, pinnedUnit: pinnedUnit, decimals: effectiveDecimals)
-
-        let compactTexts = compactMetricTexts(
-            for: metrics,
-            useBits: useBits,
-            pinnedUnit: pinnedUnit,
-            decimals: effectiveDecimals
+        let input = MenuBarLabelInput(
+            metrics: metrics,
+            ringProgress: style == .dashboard ? ringProgress(for: metrics) : 0,
+            vpnActive: monitor.vpnActive,
+            linkStatus: monitor.linkStatus,
+            countryCode: monitor.externalIPCountryCode,
+            dnsPresetID: monitor.activeDNSPresetID,
+            isDarkAppearance: button.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
         )
-        let ringProgress = style == .dashboard
-            ? ringProgress(for: metrics)
-            : 0
-
-        let theme = AppTheme.system
-        let uploadColorName = UserDefaults.standard.string(forKey: "uploadColor") ?? "green"
-        let downloadColorName = UserDefaults.standard.string(forKey: "downloadColor") ?? "blue"
-        let uploadColorHex = UserDefaults.standard.string(forKey: "uploadColorHex") ?? ""
-        let downloadColorHex = UserDefaults.standard.string(forKey: "downloadColorHex") ?? ""
-        let menuBarUploadTextColorName = UserDefaults.standard.string(forKey: "menuBarUploadTextColor") ?? "green"
-        let menuBarDownloadTextColorName = UserDefaults.standard.string(forKey: "menuBarDownloadTextColor") ?? "blue"
-        let menuBarUploadTextColorHex = UserDefaults.standard.string(forKey: "menuBarUploadTextColorHex") ?? ""
-        let menuBarDownloadTextColorHex = UserDefaults.standard.string(forKey: "menuBarDownloadTextColorHex") ?? ""
-        var upColor = resolvedAccentNSColor(
-            selection: uploadColorName,
-            customHex: uploadColorHex,
-            fallback: NSColor(theme.uploadColor)
-        )
-        var downColor = resolvedAccentNSColor(
-            selection: downloadColorName,
-            customHex: downloadColorHex,
-            fallback: NSColor(theme.downloadColor)
-        )
-        var upTextColor = resolvedAccentNSColor(
-            selection: menuBarUploadTextColorName,
-            customHex: menuBarUploadTextColorHex,
-            fallback: upColor
-        )
-        var downTextColor = resolvedAccentNSColor(
-            selection: menuBarDownloadTextColorName,
-            customHex: menuBarDownloadTextColorHex,
-            fallback: downColor
-        )
-
-        let defaultTextColor: NSColor
-        switch style {
-        case .dashboard, .dashboardBasic:
-            defaultTextColor = .white
-        case .stack, .unified:
-            defaultTextColor = .labelColor
-        }
-
-        // "System default" resolves to NSColor.labelColor, which is near-black on a
-        // light appearance. Dashboard styles draw a fixed dark capsule, so labelColor
-        // would be invisible there — substitute the dashboard text color instead.
-        switch style {
-        case .dashboard, .dashboardBasic:
-            if uploadColorName == "system" { upColor = defaultTextColor }
-            if downloadColorName == "system" { downColor = defaultTextColor }
-            if menuBarUploadTextColorName == "system" { upTextColor = defaultTextColor }
-            if menuBarDownloadTextColorName == "system" { downTextColor = defaultTextColor }
-        case .stack, .unified:
-            break
-        }
-
-        let textColor = defaultTextColor
-        let secondaryTextColor: NSColor = {
-            switch style {
-            case .dashboard, .dashboardBasic:
-                return .white.withAlphaComponent(0.68)
-            case .stack, .unified:
-                return .secondaryLabelColor
-            }
-        }()
-
-        let isDarkAppearance = button.effectiveAppearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua
-        let fillColor: NSColor = {
-            switch style {
-            case .stack:
-                return .clear
-            case .unified:
-                return isDarkAppearance
-                    ? NSColor(calibratedWhite: 1, alpha: 0.14)
-                    : NSColor(calibratedWhite: 0, alpha: 0.10)
-            case .dashboard, .dashboardBasic:
-                return NSColor(calibratedWhite: 0, alpha: 0.78)
-            }
-        }()
-        let strokeColor: NSColor = {
-            switch style {
-            case .stack:
-                return .clear
-            case .dashboard, .dashboardBasic:
-                return NSColor.white.withAlphaComponent(0.10)
-            case .unified:
-                return isDarkAppearance
-                    ? NSColor.white.withAlphaComponent(0.10)
-                    : NSColor.black.withAlphaComponent(0.10)
-            }
-        }()
-
-        let totalRate = max(metrics.totalRateBps, 0.0)
-        let ringBlend = totalRate > 0 ? CGFloat(metrics.txRateBps / totalRate) : 0.5
-        let ringColor = downColor.blended(withFraction: ringBlend, of: upColor) ?? downColor
-
-        let (accessories, accessoryKey) = menuBarAccessories(
-            style: style,
-            defaultTextColor: defaultTextColor,
-            secondaryTextColor: secondaryTextColor,
-            isDarkAppearance: isDarkAppearance
-        )
-
-        let colorKey = [
-            uploadColorName,
-            downloadColorName,
-            uploadColorHex,
-            downloadColorHex
-        ].joined(separator: ":")
-        let rateAlignment = MenuBarRateAlignment.current
-        let renderState = MenuBarRenderState(
-            mode: mode,
-            upText: fullUpText,
-            downText: fullDownText,
-            referenceFullText: referenceFullText,
-            compactUpText: compactTexts.up,
-            compactDownText: compactTexts.down,
-            referenceCompactText: compactTexts.reference,
-            totalText: compactTexts.total,
-            referenceTotalText: compactTexts.totalReference,
-            fontSize: fontSize,
-            fontDesign: fontDesign,
-            colorKey: colorKey,
-            upTextColorKey: [menuBarUploadTextColorName, menuBarUploadTextColorHex].joined(separator: ":"),
-            downTextColorKey: [menuBarDownloadTextColorName, menuBarDownloadTextColorHex].joined(separator: ":"),
-            ringProgressBucket: Int((ringProgress * 100).rounded()),
-            accessoryKey: accessoryKey,
-            alignment: rateAlignment.rawValue
-        )
-        if lastRenderState == renderState { return }
-        lastRenderState = renderState
-
-        let font = menuBarFont(size: fontSize, design: fontDesign, weight: .medium)
-        let smallFont = menuBarFont(size: max(8, fontSize - 1), design: fontDesign, weight: .medium)
-        let emphasisFont = menuBarFont(size: min(18, fontSize + 1), design: fontDesign, weight: .semibold)
-        let model = MenuBarDisplayModel(
-            style: style,
-            font: font,
-            smallFont: smallFont,
-            emphasisFont: emphasisFont,
-            textColor: textColor,
-            secondaryTextColor: secondaryTextColor,
-            upColor: upColor,
-            downColor: downColor,
-            upTextColor: upTextColor,
-            downTextColor: downTextColor,
-            fillColor: fillColor,
-            strokeColor: strokeColor,
-            ringColor: ringColor,
-            fullUpText: fullUpText,
-            fullDownText: fullDownText,
-            referenceFullText: referenceFullText,
-            compactUpText: compactTexts.up,
-            compactDownText: compactTexts.down,
-            referenceCompactText: compactTexts.reference,
-            totalText: compactTexts.total,
-            referenceTotalText: compactTexts.totalReference,
-            ringProgress: ringProgress,
-            accessories: accessories,
-            alignment: rateAlignment
-        )
+        guard let (model, state) = labelBuilder.label(style: style, input: input, unlessShowing: lastRenderState) else { return }
+        lastRenderState = state
 
         let targetLength = MenuBarRatesView.preferredWidth(for: model)
         if lastStatusItemLength != targetLength {
@@ -1571,7 +1908,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         updateHighlightPlaceholder(width: targetLength, button: button)
         ratesView.update(model: model)
         layoutRatesView(in: button)
-        describeForAccessibility(button, up: fullUpText, down: fullDownText)
+        describeForAccessibility(button, up: model.fullUpText, down: model.fullDownText)
     }
 
     /// The rates are drawn, not text, so VoiceOver has nothing to read otherwise.
@@ -1594,209 +1931,6 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         }
         let name = status.ssid ?? status.interfaceName
         button.toolTip = name.isEmpty ? state : "\(name): \(state)"
-    }
-
-    /// Builds the optional VPN indicator + country flag shown right of the
-    /// rates, plus a key describing them for render-state deduplication.
-    /// The menu bar VPN indicator styles that draw something ("off" draws nothing).
-    static let vpnIndicatorStyles: Set<String> = ["dot", "shield", "globe", "bars"]
-
-    private func menuBarAccessories(
-        style: MenuBarDisplayStyle,
-        defaultTextColor: NSColor,
-        secondaryTextColor: NSColor,
-        isDarkAppearance: Bool
-    ) -> (MenuBarAccessories, String) {
-        let defaults = UserDefaults.standard
-        let indicator = defaults.string(forKey: "menuBarVPNIndicator") ?? "off"
-        let showWhenOff = defaults.bool(forKey: "menuBarVPNShowWhenOff")
-        let showFlag = defaults.bool(forKey: "menuBarShowCountryFlag")
-        let flagOnlyWithVPN = defaults.bool(forKey: "menuBarCountryFlagOnlyWithVPN")
-        let markSize = Self.indicatorSize(from: defaults)
-        let vpnActive = monitor.vpnActive
-
-        var vpnMark: MenuBarAccessories.VPNMark?
-        var vpnKey = "none"
-        if Self.vpnIndicatorStyles.contains(indicator), vpnActive || showWhenOff {
-            let colorName = defaults.string(forKey: "menuBarVPNIndicatorColor") ?? "green"
-            let colorHex = defaults.string(forKey: "menuBarVPNIndicatorColorHex") ?? ""
-            var activeColor = resolvedAccentNSColor(selection: colorName, customHex: colorHex, fallback: .systemGreen)
-            // Same substitution as the rates: labelColor is unreadable on the
-            // fixed dark dashboard capsule.
-            if colorName == "system", style == .dashboard || style == .dashboardBasic {
-                activeColor = defaultTextColor
-            }
-            // The chosen colour applies in both states, dimmed while the tunnel
-            // is down: the slashed shield / hollow dot already carries "off",
-            // and tying the swatch to the active state alone made it look
-            // broken to anyone configuring it without a VPN up.
-            let color = vpnActive ? activeColor : activeColor.withAlphaComponent(0.45)
-
-            if indicator == "dot" {
-                let diameter = max(5, (markSize * 0.6).rounded())
-                vpnMark = .dot(active: vpnActive, color: color, diameter: diameter)
-            } else if indicator == "bars" {
-                let key = "bars|\(vpnActive)|\(colorName)|\(colorHex)|\(style.rawValue)|\(isDarkAppearance)|\(markSize)"
-                if let image = accessoryImage(key, build: {
-                    VPNBarsGlyph.image(height: markSize, color: color, active: vpnActive)
-                }) {
-                    vpnMark = .symbol(image)
-                }
-            } else {
-                // `shield.slash` is the shape from the issue's mockup; the lock
-                // inside `lock.shield.fill` turns to mush below ~16 pt, so the
-                // Shield style's active state is the plain filled shield. Globe
-                // is the network with a shield badge (issue #68).
-                let symbolName: String
-                if indicator == "globe" {
-                    symbolName = vpnActive ? "network.badge.shield.half.filled" : "network.slash"
-                } else {
-                    symbolName = vpnActive ? "shield.fill" : "shield.slash"
-                }
-                let key = "\(symbolName)|\(colorName)|\(colorHex)|\(style.rawValue)|\(isDarkAppearance)|\(markSize)"
-                let image = accessoryImage(key) {
-                    let configuration = NSImage.SymbolConfiguration(pointSize: markSize, weight: .semibold)
-                        .applying(NSImage.SymbolConfiguration(paletteColors: [color]))
-                    return NSImage(systemSymbolName: symbolName, accessibilityDescription: "VPN")?
-                        .withSymbolConfiguration(configuration)
-                }
-                if let image { vpnMark = .symbol(image) }
-            }
-            vpnKey = [indicator, vpnActive ? "on" : "off", colorName, colorHex, isDarkAppearance ? "dark" : "light"]
-                .joined(separator: ":")
-        }
-
-        var linkImage: NSImage?
-        var linkKey = "none"
-        if defaults.bool(forKey: "menuBarLinkIndicator") {
-            let status = monitor.linkStatus
-            let (colorName, colorHex, fallback) = Self.linkColorSetting(for: status.health, defaults: defaults)
-            var color = resolvedAccentNSColor(selection: colorName, customHex: colorHex, fallback: fallback)
-            if colorName == "system", style == .dashboard || style == .dashboardBasic {
-                color = defaultTextColor
-            }
-            let key = "\(status.medium)|\(status.health)|\(colorName)|\(colorHex)|\(style.rawValue)|\(isDarkAppearance)|\(markSize)"
-            linkImage = accessoryImage(key) {
-                LinkHealthGlyph.image(medium: status.medium, health: status.health, pointSize: markSize, color: color)
-            }
-            linkKey = [status.medium.rawValue, status.health.rawValue, colorName, colorHex].joined(separator: ":")
-        }
-
-        // The flag reads as the VPN's exit country, so it can be limited to the
-        // times a tunnel is actually up.
-        let wantsFlag = showFlag && (vpnActive || !flagOnlyWithVPN)
-        let flag = wantsFlag ? CountryFlag.emoji(for: monitor.externalIPCountryCode) : nil
-        // The resolver name only appears when it is not the system default:
-        // quiet on the network you trust, informative on the one you don't.
-        var resolver: String?
-        var resolverColor = secondaryTextColor
-        if defaults.bool(forKey: "menuBarShowResolver"),
-           let presetID = monitor.activeDNSPresetID,
-           presetID != "system",
-           let name = resolverName(for: presetID) {
-            resolver = name
-            let colorName = defaults.string(forKey: "menuBarResolverColor") ?? "system"
-            let colorHex = defaults.string(forKey: "menuBarResolverColorHex") ?? ""
-            if colorName != "system" {
-                resolverColor = resolvedAccentNSColor(
-                    selection: colorName,
-                    customHex: colorHex,
-                    fallback: secondaryTextColor
-                )
-            }
-        }
-
-        let accessories = MenuBarAccessories(
-            link: linkImage,
-            vpn: vpnMark,
-            flag: flag,
-            // Emoji render a good bit smaller than their point size, so the flag
-            // needs a nudge to match the shield next to it.
-            flagFont: .systemFont(ofSize: markSize + 2),
-            resolver: resolver,
-            resolverFont: .systemFont(ofSize: max(9, markSize - 4), weight: .medium),
-            resolverColor: resolverColor
-        )
-        return (
-            accessories,
-            "\(linkKey)|\(vpnKey)|\(flag ?? "")|\(resolver ?? "")"
-                + "|\(defaults.string(forKey: "menuBarResolverColor") ?? "")"
-                + "|\(defaults.string(forKey: "menuBarResolverColorHex") ?? "")"
-                + "|\(String(format: "%.1f", markSize))"
-        )
-    }
-
-    private func accessoryImage(_ key: String, build: () -> NSImage?) -> NSImage? {
-        if let cached = accessoryImages[key] { return cached }
-        let image = build()
-        accessoryImages[key] = image
-        return image
-    }
-
-    private func resolverName(for presetID: String) -> String? {
-        if let resolverLabel, resolverLabel.presetID == presetID { return resolverLabel.name }
-        guard let preset = NetworkMonitor.allDNSPresets(includeHidden: true).first(where: { $0.id == presetID }) else { return nil }
-        resolverLabel = (presetID, preset.name)
-        return preset.name
-    }
-
-    /// Colour preference for one link state, with the traffic-light defaults.
-    private static func linkColorSetting(
-        for health: LinkHealth,
-        defaults: UserDefaults
-    ) -> (name: String, hex: String, fallback: NSColor) {
-        switch health {
-        case .online:
-            return (
-                defaults.string(forKey: "menuBarLinkColorOnline") ?? "green",
-                defaults.string(forKey: "menuBarLinkColorOnlineHex") ?? "",
-                .systemGreen
-            )
-        case .limited:
-            return (
-                defaults.string(forKey: "menuBarLinkColorLimited") ?? "orange",
-                defaults.string(forKey: "menuBarLinkColorLimitedHex") ?? "",
-                .systemOrange
-            )
-        case .offline:
-            return (
-                defaults.string(forKey: "menuBarLinkColorOffline") ?? "red",
-                defaults.string(forKey: "menuBarLinkColorOfflineHex") ?? "",
-                .systemRed
-            )
-        }
-    }
-
-    /// Menu bar VPN indicator / flag size, clamped to what fits the menu bar.
-    /// A symbol's image box runs about a third taller than its point size, so
-    /// 18 pt is the largest that still clears a 22 pt menu bar unclipped.
-    private static func indicatorSize(from defaults: UserDefaults) -> CGFloat {
-        let raw = defaults.double(forKey: "menuBarVPNIndicatorSize")
-        let size = CGFloat(raw > 0 ? raw : 14)
-        let maxSize = max(10, NSStatusBar.system.thickness - 4)
-        return min(max(size, 10), min(18, maxSize))
-    }
-
-    private func menuBarFont(size: Double, design: String, weight: NSFont.Weight) -> NSFont {
-        let state = FontState(fontSize: size, fontDesign: design, weight: Double(weight.rawValue))
-        if let cached = cachedFonts[state] {
-            return cached
-        }
-
-        let font: NSFont
-        switch design {
-        case "monospaced":
-            font = .monospacedSystemFont(ofSize: size, weight: weight)
-        case "rounded":
-            let base = NSFont.systemFont(ofSize: size, weight: weight)
-            let descriptor = base.fontDescriptor.withDesign(.rounded) ?? base.fontDescriptor
-            font = NSFont(descriptor: descriptor, size: size) ?? .systemFont(ofSize: size, weight: weight)
-        default:
-            font = .systemFont(ofSize: size, weight: weight)
-        }
-
-        cachedFonts[state] = font
-        return font
     }
 
     private func metrics(for style: MenuBarDisplayStyle) -> MenuBarMetrics {
@@ -1858,89 +1992,6 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         }
 
         return nil
-    }
-
-    private func compactMetricTexts(
-        for metrics: MenuBarMetrics,
-        useBits: Bool,
-        pinnedUnit: String,
-        decimals: Int
-    ) -> CompactMetricTexts {
-        let referenceValue = max(metrics.totalRateBps, max(metrics.rxRateBps, metrics.txRateBps))
-        let scaleIndex = compactScaleIndex(for: referenceValue, useBits: useBits, pinnedUnit: pinnedUnit)
-
-        return CompactMetricTexts(
-            down: compactRateText(metrics.rxRateBps, useBits: useBits, scaleIndex: scaleIndex, decimals: decimals),
-            up: compactRateText(metrics.txRateBps, useBits: useBits, scaleIndex: scaleIndex, decimals: decimals),
-            total: compactRateText(metrics.totalRateBps, useBits: useBits, scaleIndex: scaleIndex, decimals: decimals),
-            reference: compactReferenceText(decimals: decimals, total: false),
-            totalReference: compactReferenceText(decimals: decimals, total: true)
-        )
-    }
-
-    private func compactScaleIndex(for bytesPerSecond: Double, useBits: Bool, pinnedUnit: String) -> Int {
-        if pinnedUnit != "auto" {
-            switch pinnedUnit {
-            case "K": return 1
-            case "M": return 2
-            case "G": return 3
-            default: return 0
-            }
-        }
-
-        var adjusted = max(0, useBits ? bytesPerSecond * 8.0 : bytesPerSecond)
-        var unitIndex = 0
-        while adjusted >= 1000.0 && unitIndex < 4 {
-            adjusted /= 1000.0
-            unitIndex += 1
-        }
-        return unitIndex
-    }
-
-    private func compactRateText(
-        _ bytesPerSecond: Double,
-        useBits: Bool,
-        scaleIndex: Int,
-        decimals: Int
-    ) -> String {
-        let base = max(0, useBits ? bytesPerSecond * 8.0 : bytesPerSecond)
-        let scaled = base / pow(1000.0, Double(scaleIndex))
-        let effectiveDecimals = compactDecimals(for: scaled, preference: decimals)
-        return String(format: "%.\(effectiveDecimals)f", scaled)
-    }
-
-    private func compactReferenceText(decimals: Int, total: Bool) -> String {
-        let effectiveDecimals = decimals >= 0 ? decimals : 1
-        let integerPart = total ? "1999" : "999"
-        let decimalPart = effectiveDecimals > 0 ? ".\(String(repeating: "9", count: effectiveDecimals))" : ""
-        return integerPart + decimalPart
-    }
-
-    private func compactDecimals(for scaledValue: Double, preference: Int) -> Int {
-        if preference >= 0 { return preference }
-        return scaledValue >= 100 ? 0 : 1
-    }
-
-    private func formatRate(_ bytesPerSecond: Double, useBits: Bool, pinnedUnit: String, decimals: Int) -> String {
-        if decimals >= 0 {
-            return RateFormatter.formatRate(bytesPerSecond, useBits: useBits, pinnedUnit: pinnedUnit, decimals: decimals)
-        }
-        return RateFormatter.formatRate(bytesPerSecond, useBits: useBits)
-    }
-
-    private func fullRateReferenceText(useBits: Bool, pinnedUnit: String, decimals: Int) -> String {
-        if pinnedUnit != "auto" {
-            let effectiveDecimals = max(0, decimals)
-            let decimalPart = effectiveDecimals > 0 ? ".\(String(repeating: "9", count: effectiveDecimals))" : ""
-            let unitSuffix: String
-            switch pinnedUnit {
-            case "K": unitSuffix = useBits ? "Kb/s" : "KB/s"
-            case "G": unitSuffix = useBits ? "Gb/s" : "GB/s"
-            default: unitSuffix = useBits ? "Mb/s" : "MB/s"
-            }
-            return "999\(decimalPart) \(unitSuffix)"
-        }
-        return useBits ? "9.99 Mb/s" : "9.99 MB/s"
     }
 
     private func ringProgress(for metrics: MenuBarMetrics) -> CGFloat {
@@ -2097,5 +2148,83 @@ enum VPNBarsGlyph {
         }
         image.accessibilityDescription = "VPN"
         return image
+    }
+}
+
+// MARK: - Preview for the settings window
+
+/// The menu bar label with the current settings and made-up figures, drawn by
+/// the code that draws the real one. Every indicator shows its connected state.
+struct MenuBarPreview: View {
+    let isDark: Bool
+    /// Goes up with every settings change, so the label is built anew.
+    let revision: Int
+
+    var body: some View {
+        let defaults = UserDefaults.standard
+        Group {
+            if defaults.string(forKey: "menuBarMode") == "icon" {
+                let symbol = defaults.string(forKey: "menuBarIconSymbol") ?? ""
+                if let image = MenuBarIconLibrary.image(
+                    for: MenuBarIconLibrary.isSupported(symbol) ? symbol : "netfluss",
+                    pointSize: 14
+                ) {
+                    Image(nsImage: image).renderingMode(.template)
+                }
+            } else {
+                MenuBarPreviewLabel(isDark: isDark, revision: revision).fixedSize()
+            }
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L10n.text("Menu bar preview"))
+    }
+}
+
+private struct MenuBarPreviewLabel: NSViewRepresentable {
+    let isDark: Bool
+    let revision: Int
+
+    @MainActor
+    final class Coordinator {
+        let builder = MenuBarLabelBuilder()
+        var size = NSSize(width: 1, height: 22)
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
+    func makeNSView(context: Context) -> MenuBarRatesView {
+        let view = MenuBarRatesView()
+        view.appearance = NSAppearance(named: isDark ? .darkAqua : .aqua)
+        return view
+    }
+
+    func updateNSView(_ view: MenuBarRatesView, context: Context) {
+        let mode = UserDefaults.standard.string(forKey: "menuBarMode") ?? ""
+        let input = MenuBarLabelInput(
+            metrics: MenuBarMetrics(
+                rxRateBps: 3_420_000, txRateBps: 486_000, totalRateBps: 3_906_000,
+                maxTotalRateBps: nil, historySourceKey: "preview"
+            ),
+            ringProgress: 0.6,
+            vpnActive: true,
+            linkStatus: LinkStatus(health: .online, medium: .wifi, interfaceName: "", ssid: nil),
+            countryCode: Locale.current.region?.identifier ?? "US",
+            dnsPresetID: "cloudflare",
+            isDarkAppearance: isDark
+        )
+        context.coordinator.builder.forgetCaches()
+        guard let (model, _) = context.coordinator.builder.label(
+            style: MenuBarDisplayStyle(rawValue: mode) ?? .stack, input: input, unlessShowing: nil
+        ) else { return }
+        context.coordinator.size = NSSize(
+            width: MenuBarRatesView.preferredWidth(for: model),
+            height: max(22, NSStatusBar.system.thickness)
+        )
+        view.update(model: model)
+        view.invalidateIntrinsicContentSize()
+    }
+
+    func sizeThatFits(_ proposal: ProposedViewSize, nsView: MenuBarRatesView, context: Context) -> CGSize? {
+        context.coordinator.size
     }
 }

@@ -35,13 +35,13 @@ final class AppState {
             "useBits": false,
             "hiddenAdapters": [],
             "showTopApps": false,
-            "uploadColor": "green",
+            "uploadColor": automaticAccentID,
             "uploadColorHex": "",
-            "downloadColor": "blue",
+            "downloadColor": automaticAccentID,
             "downloadColorHex": "",
-            "menuBarUploadTextColor": "green",
+            "menuBarUploadTextColor": "system",
             "menuBarUploadTextColorHex": "",
-            "menuBarDownloadTextColor": "blue",
+            "menuBarDownloadTextColor": "system",
             "menuBarDownloadTextColorHex": "",
             "theme": "system",
             "menuBarFontSize": 10.0,
@@ -82,7 +82,9 @@ final class AppState {
             "showAdapterList": true,
             "showUsageSummary": false,
             "showTrafficTimer": false,
+            MainWindowStyle.defaultsKey: MainWindowStyle.instrument.rawValue,
             "popoverSectionOrder": PopoverSection.defaultOrder.map(\.rawValue),
+            "instrumentSectionOrder": MainWindowStyle.instrument.defaultSectionOrder.map(\.rawValue),
             "lastConnectionStatusMode": "flow",
             "customDNSPresets": Data(),
             "hiddenDNSPresets": [],
@@ -138,6 +140,7 @@ final class AppState {
             speedTestManager: speedTestManager
         )
         TrafficTimer.shared.attach(to: monitor)
+        RateHistory.shared.attach(to: monitor)
         // Undo any VPN DNS override left behind by a previous session that died
         // before restoring it, before we (maybe) connect on launch (issue #48).
         monitor.restoreStaleVPNDNSIfNeeded()

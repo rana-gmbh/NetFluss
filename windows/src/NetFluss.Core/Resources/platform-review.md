@@ -23,7 +23,6 @@ were left alone and want a human decision.
 | `en` | `No system VPNs found. Configure one in System Settings → VPN, or install a provider configuration profile below.` | auto-rewritten | No system VPNs found. Configure one in Settings → VPN, or install a provider configuration profile below. |
 | `en` | `Creates an IKEv2 profile NetFluss connects directly (username/password). The password is stored in your Keychain. If the server uses a private CA, trust its certificate in Keychain Access first.` | auto-rewritten | Creates an IKEv2 profile NetFluss connects directly (username/password). The password is stored in your Credential Manager. If the server uses a private CA, trust its certificate in Credential Manager Access first. |
 | `en` | `Reveal VPN log in Finder` | needs review | Reveal VPN log in Finder |
-| `en` | `When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list.` | needs review | When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list. |
 | `en` | `Who your Mac is talking to right now.` | needs review | Who your Mac is talking to right now. |
 | `en` | `Once a day, NetFluss looks for a new version on GitHub and asks whether to download and install it. You can also check any time from the menu bar icon's right-click menu or in About.` | needs review | Once a day, NetFluss looks for a new version on GitHub and asks whether to download and install it. You can also check any time from the menu bar icon's right-click menu or in About. |
 | `en` | `macOS blocks unencrypted HTTP to %@. Use the router's IP address or HTTPS.` | auto-rewritten | Windows blocks unencrypted HTTP to %@. Use the router's IP address or HTTPS. |
@@ -54,6 +53,25 @@ were left alone and want a human decision.
 | `en` | `macOS connects to the IP and checks the server name against its certificate.` | auto-rewritten | Windows connects to the IP and checks the server name against its certificate. |
 | `en` | `System Settings › Network › VPN & Filters` | auto-rewritten | Settings › Network › VPN & Filters |
 | `en` | `Export your settings to a file and import them on another computer, Mac or Windows.` | needs review | Export your settings to a file and import them on another computer, Mac or Windows. |
+| `en` | `Totals` | windows override | Totals |
+| `en` | `The Download and Upload summary and the menu bar use only the adapters switched on here.` | needs review | The Download and Upload summary and the menu bar use only the adapters switched on here. |
+| `en` | `Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic.` | needs review | Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic. |
+| `en` | `Default` | windows override | Default |
+| `en` | `Menu bar rates` | needs review | Menu bar rates |
+| `en` | `Menu bar indicators` | needs review | Menu bar indicators |
+| `en` | `Menu bar preview` | needs review | Menu bar preview |
+| `en` | `Drag to reorder` | windows override | Drag to reorder |
+| `en` | `Automatic` | windows override | Automatic |
+| `en` | `Green` | windows override | Green |
+| `en` | `Blue` | windows override | Blue |
+| `en` | `Orange` | windows override | Orange |
+| `en` | `Red` | windows override | Red |
+| `en` | `Yellow` | windows override | Yellow |
+| `en` | `Teal` | windows override | Teal |
+| `en` | `Purple` | windows override | Purple |
+| `en` | `Pink` | windows override | Pink |
+| `en` | `White` | windows override | White |
+| `en` | `Black` | windows override | Black |
 | `de` | `System Default follows the language selected in macOS.` | auto-rewritten | Systemsprache folgt der in Windows ausgewählten Sprache. |
 | `de` | `DNS changes and Ethernet reconnects install a privileged helper the first time. macOS may ask for administrator approval and, on some systems, additional approval in System Settings.` | auto-rewritten | DNS-Änderungen und Ethernet-Neuverbindungen installieren beim ersten Mal ein privilegiertes Hilfsprogramm. Windows kann nach Administratorfreigabe und auf manchen Systemen nach zusätzlicher Freigabe in den Systemeinstellungen fragen. |
 | `de` | `Recent results saved on this Mac. Add notes to remember the exact place.` | needs review | Aktuelle Ergebnisse, die auf diesem Mac gespeichert sind. Füge Notizen hinzu, um den genauen Ort festzuhalten. |
@@ -67,7 +85,6 @@ No network traffic is sent — only local counters from your machine are recorde
 Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werden aufgezeichnet. |
 | `de` | `%d snapshots were captured. Paste them into the GitHub issue (issue #31) so the developer can identify which interface accumulates download bytes on your Mac.` | needs review | %d Aufnahmen wurden erfasst. Fügen Sie sie in das GitHub-Issue (#31) ein, damit der Entwickler erkennen kann, welche Schnittstelle auf Ihrem Mac Download-Bytes ansammelt. |
 | `de` | `Reveal VPN log in Finder` | needs review | VPN-Protokoll im Finder zeigen |
-| `de` | `When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list.` | needs review | Wenn aktiviert, werden VPN-/Tunnel-Adapter (utun, tun, tap, ipsec, ppp) aus den Summen ausgeschlossen. Loopback und AirDrop werden immer ausgeschlossen, da sie keinen Internetverkehr führen. Alle Adapter bleiben in der Adapterliste sichtbar. |
 | `de` | `Who your Mac is talking to right now.` | needs review | Mit wem dein Mac gerade spricht. |
 | `de` | `macOS blocks unencrypted HTTP to %@. Use the router's IP address or HTTPS.` | auto-rewritten | Windows blockiert unverschlüsseltes HTTP zu %@. Verwende die IP-Adresse des Routers oder HTTPS. |
 | `de` | `Without this check the symbol only reports whether the interface is up. With it, NetFluss asks Apple's captive-portal address — the one macOS itself uses — often enough to notice a hotel login page or a dead upstream, and rarely enough to cost nothing.` | auto-rewritten | Ohne diese Prüfung zeigt das Symbol nur, ob die Schnittstelle aktiv ist. Mit ihr fragt NetFluss die Captive-Portal-Adresse von Apple ab — dieselbe, die Windows selbst verwendet — oft genug, um eine Hotel-Anmeldeseite oder eine tote Leitung zu bemerken, und selten genug, dass es nichts kostet. |
@@ -87,6 +104,21 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
 | `de` | `The IPs let macOS reach the server without looking up its name first.` | auto-rewritten | Mit den IPs erreicht Windows den Server, ohne erst seinen Namen nachzuschlagen. |
 | `de` | `macOS connects to the IP and checks the server name against its certificate.` | auto-rewritten | Windows verbindet sich mit der IP und prüft den Servernamen anhand des Zertifikats. |
 | `de` | `Export your settings to a file and import them on another computer, Mac or Windows.` | needs review | Exportiere deine Einstellungen in eine Datei und importiere sie auf einem anderen Computer, Mac oder Windows. |
+| `de` | `Totals` | windows override | Summen |
+| `de` | `Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic.` | needs review | Lässt utun, tun, tap, ipsec und ppp weg. Loopback und AirDrop zählen nie mit, da sie keinen Internetverkehr führen. |
+| `de` | `Default` | windows override | Standard |
+| `de` | `Drag to reorder` | windows override | Zum Umsortieren ziehen |
+| `de` | `Automatic` | windows override | Automatisch |
+| `de` | `Green` | windows override | Grün |
+| `de` | `Blue` | windows override | Blau |
+| `de` | `Orange` | windows override | Orange |
+| `de` | `Red` | windows override | Rot |
+| `de` | `Yellow` | windows override | Gelb |
+| `de` | `Teal` | windows override | Blaugrün |
+| `de` | `Purple` | windows override | Lila |
+| `de` | `Pink` | windows override | Pink |
+| `de` | `White` | windows override | Weiß |
+| `de` | `Black` | windows override | Schwarz |
 | `zh-Hans` | `System Default follows the language selected in macOS.` | auto-rewritten | 系统默认会跟随 Windows 中选择的语言。 |
 | `zh-Hans` | `DNS changes and Ethernet reconnects install a privileged helper the first time. macOS may ask for administrator approval and, on some systems, additional approval in System Settings.` | auto-rewritten | 首次更改 DNS 或重新连接以太网时会安装特权辅助工具。Windows 可能会要求管理员批准，在某些系统上还需要在系统设置中额外批准。 |
 | `zh-Hans` | `Recent results saved on this Mac. Add notes to remember the exact place.` | needs review | 保存在这台 Mac 上的最近结果。添加备注以记住具体地点。 |
@@ -94,7 +126,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
 | `zh-Hans` | `Required to list nearby Wi-Fi networks. macOS uses the same gate for its own Wi-Fi menu.` | auto-rewritten | 列出附近 Wi-Fi 网络所必需的权限。Windows 在其自身的 Wi-Fi 菜单中使用相同的权限关卡。 |
 | `zh-Hans` | `Used to change DNS servers and to persist new Wi-Fi credentials into macOS's Known Networks. macOS may show a "Background Items Added" approval prompt the first time.` | auto-rewritten | 用于更改 DNS 服务器并将新的 Wi-Fi 凭据保存到 Windows 的已知网络中。首次使用时，Windows 可能会显示「已添加后台项目」的批准提示。 |
 | `zh-Hans` | `%d snapshots were captured. Paste them into the GitHub issue (issue #31) so the developer can identify which interface accumulates download bytes on your Mac.` | needs review | 已捕获 %d 个快照。请将其粘贴到 GitHub Issue (#31)，以便开发者识别您 Mac 上哪个接口在累积下载字节。 |
-| `zh-Hans` | `When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list.` | needs review | 启用后，VPN/隧道适配器（utun、tun、tap、ipsec、ppp）将从总计中排除。回环和 AirDrop 始终被排除，因为它们不承载互联网流量。所有适配器仍会显示在适配器列表中。 |
 | `zh-Hans` | `Who your Mac is talking to right now.` | needs review | 你的 Mac 此刻正在与谁通信。 |
 | `zh-Hans` | `macOS blocks unencrypted HTTP to %@. Use the router's IP address or HTTPS.` | auto-rewritten | Windows 阻止了到 %@ 的未加密 HTTP 连接。请使用路由器的 IP 地址或 HTTPS。 |
 | `zh-Hans` | `Without this check the symbol only reports whether the interface is up. With it, NetFluss asks Apple's captive-portal address — the one macOS itself uses — often enough to notice a hotel login page or a dead upstream, and rarely enough to cost nothing.` | auto-rewritten | 不启用此检查时，图标仅表示接口是否启用。启用后，NetFluss 会访问 Apple 的强制门户地址（Windows 自身也使用该地址），频率足以发现酒店登录页或上游中断，又低到几乎没有开销。 |
@@ -114,6 +145,21 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
 | `zh-Hans` | `The IPs let macOS reach the server without looking up its name first.` | auto-rewritten | 有了这些 IP，Windows 无需先查询服务器名称即可连接服务器。 |
 | `zh-Hans` | `macOS connects to the IP and checks the server name against its certificate.` | auto-rewritten | Windows 会连接该 IP，并根据证书核对服务器名称。 |
 | `zh-Hans` | `Export your settings to a file and import them on another computer, Mac or Windows.` | needs review | 将设置导出到文件，然后在另一台电脑（Mac 或 Windows）上导入。 |
+| `zh-Hans` | `Totals` | windows override | 合计 |
+| `zh-Hans` | `Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic.` | needs review | 不计入 utun、tun、tap、ipsec 和 ppp。回环和 AirDrop 从不计入，因为它们不承载互联网流量。 |
+| `zh-Hans` | `Default` | windows override | 默认 |
+| `zh-Hans` | `Drag to reorder` | windows override | 拖动以重新排序 |
+| `zh-Hans` | `Automatic` | windows override | 自动 |
+| `zh-Hans` | `Green` | windows override | 绿色 |
+| `zh-Hans` | `Blue` | windows override | 蓝色 |
+| `zh-Hans` | `Orange` | windows override | 橙色 |
+| `zh-Hans` | `Red` | windows override | 红色 |
+| `zh-Hans` | `Yellow` | windows override | 黄色 |
+| `zh-Hans` | `Teal` | windows override | 青色 |
+| `zh-Hans` | `Purple` | windows override | 紫色 |
+| `zh-Hans` | `Pink` | windows override | 粉色 |
+| `zh-Hans` | `White` | windows override | 白色 |
+| `zh-Hans` | `Black` | windows override | 黑色 |
 | `zh-Hant` | `System Default follows the language selected in macOS.` | auto-rewritten | 系統預設會跟隨 Windows 中選擇的語言。 |
 | `zh-Hant` | `DNS changes and Ethernet reconnects install a privileged helper the first time. macOS may ask for administrator approval and, on some systems, additional approval in System Settings.` | auto-rewritten | 首次變更 DNS 或重新連接乙太網路時會安裝特權輔助工具。Windows 可能會要求管理員批准，在某些系統上還需要在系統設定中額外批准。 |
 | `zh-Hant` | `Recent results saved on this Mac. Add notes to remember the exact place.` | needs review | 保存在這台 Mac 上的最近結果。加入備註以記住具體地點。 |
@@ -122,7 +168,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
 | `zh-Hant` | `Used to change DNS servers and to persist new Wi-Fi credentials into macOS's Known Networks. macOS may show a "Background Items Added" approval prompt the first time.` | auto-rewritten | 用於變更 DNS 伺服器並將新的 Wi-Fi 認證儲存至 Windows 的已知網路。首次使用時，Windows 可能會顯示「已加入背景項目」的批准提示。 |
 | `zh-Hant` | `%d snapshots were captured. Paste them into the GitHub issue (issue #31) so the developer can identify which interface accumulates download bytes on your Mac.` | needs review | 已擷取 %d 個快照。請將其貼到 GitHub Issue (#31)，以便開發者判斷您 Mac 上哪個介面在累積下載位元組。 |
 | `zh-Hant` | `Reveal VPN log in Finder` | needs review | 在 Finder 中顯示 VPN 日誌 |
-| `zh-Hant` | `When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list.` | needs review | 啟用後，VPN/通道介面（utun、tun、tap、ipsec、ppp）將從總計中排除。回送與 AirDrop 一律排除，因為它們不承載網際網路流量。所有介面仍會顯示在介面清單中。 |
 | `zh-Hant` | `Who your Mac is talking to right now.` | needs review | 你的 Mac 此刻正在與誰通訊。 |
 | `zh-Hant` | `macOS blocks unencrypted HTTP to %@. Use the router's IP address or HTTPS.` | auto-rewritten | Windows 封鎖了到 %@ 的未加密 HTTP 連線。請使用路由器的 IP 位址或 HTTPS。 |
 | `zh-Hant` | `Without this check the symbol only reports whether the interface is up. With it, NetFluss asks Apple's captive-portal address — the one macOS itself uses — often enough to notice a hotel login page or a dead upstream, and rarely enough to cost nothing.` | auto-rewritten | 不啟用此檢查時，圖示僅表示介面是否啟用。啟用後，NetFluss 會存取 Apple 的強制網路門戶位址（Windows 本身也使用該位址），頻率足以發現飯店登入頁或上游中斷，又低到幾乎沒有開銷。 |
@@ -142,13 +187,27 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
 | `zh-Hant` | `The IPs let macOS reach the server without looking up its name first.` | auto-rewritten | 有了這些 IP，Windows 無需先查詢伺服器名稱即可連線伺服器。 |
 | `zh-Hant` | `macOS connects to the IP and checks the server name against its certificate.` | auto-rewritten | Windows 會連線到該 IP，並根據憑證核對伺服器名稱。 |
 | `zh-Hant` | `Export your settings to a file and import them on another computer, Mac or Windows.` | needs review | 將設定匯出到檔案，然後在另一台電腦（Mac 或 Windows）上匯入。 |
+| `zh-Hant` | `Totals` | windows override | 合計 |
+| `zh-Hant` | `Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic.` | needs review | 不計入 utun、tun、tap、ipsec 和 ppp。回送與 AirDrop 一律不計入，因為它們不承載網際網路流量。 |
+| `zh-Hant` | `Default` | windows override | 預設 |
+| `zh-Hant` | `Drag to reorder` | windows override | 拖曳以重新排序 |
+| `zh-Hant` | `Automatic` | windows override | 自動 |
+| `zh-Hant` | `Green` | windows override | 綠色 |
+| `zh-Hant` | `Blue` | windows override | 藍色 |
+| `zh-Hant` | `Orange` | windows override | 橘色 |
+| `zh-Hant` | `Red` | windows override | 紅色 |
+| `zh-Hant` | `Yellow` | windows override | 黃色 |
+| `zh-Hant` | `Teal` | windows override | 藍綠色 |
+| `zh-Hant` | `Purple` | windows override | 紫色 |
+| `zh-Hant` | `Pink` | windows override | 粉紅色 |
+| `zh-Hant` | `White` | windows override | 白色 |
+| `zh-Hant` | `Black` | windows override | 黑色 |
 | `fr` | `System Default follows the language selected in macOS.` | auto-rewritten | « Langue du système » suit la langue choisie dans Windows. |
 | `fr` | `DNS changes and Ethernet reconnects install a privileged helper the first time. macOS may ask for administrator approval and, on some systems, additional approval in System Settings.` | auto-rewritten | La première modification DNS ou reconnexion Ethernet installe un assistant privilégié. Windows peut demander l'autorisation d'un administrateur et, sur certains systèmes, une approbation supplémentaire dans Réglages Système. |
 | `fr` | `Location access is required to list nearby Wi-Fi networks. macOS uses the same restriction in System Settings → Wi-Fi.` | auto-rewritten | L'accès à la localisation est nécessaire pour lister les réseaux Wi-Fi à proximité. Windows applique la même restriction dans Réglages Système → Wi-Fi. |
 | `fr` | `Required to list nearby Wi-Fi networks. macOS uses the same gate for its own Wi-Fi menu.` | auto-rewritten | Nécessaire pour lister les réseaux Wi-Fi à proximité. Windows applique la même règle à son propre menu Wi-Fi. |
 | `fr` | `Used to change DNS servers and to persist new Wi-Fi credentials into macOS's Known Networks. macOS may show a "Background Items Added" approval prompt the first time.` | auto-rewritten | Sert à modifier les serveurs DNS et à enregistrer les nouveaux identifiants Wi-Fi dans les réseaux connus de Windows. La première fois, Windows peut afficher une demande d'approbation « Éléments d'arrière-plan ajoutés ». |
 | `fr` | `Reveal VPN log in Finder` | needs review | Afficher le journal VPN dans le Finder |
-| `fr` | `When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list.` | needs review | Si cette option est activée, les adaptateurs VPN/tunnel (utun, tun, tap, ipsec, ppp) sont exclus des totaux. Le bouclage et AirDrop sont toujours exclus, car ils ne transportent jamais de trafic Internet. Tous les adaptateurs restent visibles dans la liste des adaptateurs. |
 | `fr` | `Who your Mac is talking to right now.` | needs review | Avec qui votre Mac communique en ce moment. |
 | `fr` | `macOS blocks unencrypted HTTP to %@. Use the router's IP address or HTTPS.` | auto-rewritten | Windows bloque le HTTP non chiffré vers %@. Utilisez l'adresse IP du routeur ou HTTPS. |
 | `fr` | `Without this check the symbol only reports whether the interface is up. With it, NetFluss asks Apple's captive-portal address — the one macOS itself uses — often enough to notice a hotel login page or a dead upstream, and rarely enough to cost nothing.` | auto-rewritten | Sans cette vérification, le symbole indique seulement si l'interface est active. Avec elle, NetFluss interroge l'adresse de portail captif d'Apple — celle qu'utilise Windows lui-même — assez souvent pour remarquer une page de connexion d'hôtel ou une liaison montante coupée, et assez rarement pour ne rien coûter. |
@@ -168,13 +227,27 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
 | `fr` | `The IPs let macOS reach the server without looking up its name first.` | auto-rewritten | Les IP permettent à Windows de joindre le serveur sans devoir d'abord résoudre son nom. |
 | `fr` | `macOS connects to the IP and checks the server name against its certificate.` | auto-rewritten | Windows se connecte à l'IP et vérifie le nom du serveur par rapport à son certificat. |
 | `fr` | `Export your settings to a file and import them on another computer, Mac or Windows.` | needs review | Exportez vos réglages dans un fichier et importez-les sur un autre ordinateur, Mac ou Windows. |
+| `fr` | `Totals` | windows override | Totaux |
+| `fr` | `Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic.` | needs review | Ignore utun, tun, tap, ipsec et ppp. Le bouclage et AirDrop ne sont jamais comptés, car ils ne transportent pas de trafic Internet. |
+| `fr` | `Default` | windows override | Par défaut |
+| `fr` | `Drag to reorder` | windows override | Faites glisser pour réordonner |
+| `fr` | `Automatic` | windows override | Automatique |
+| `fr` | `Green` | windows override | Vert |
+| `fr` | `Blue` | windows override | Bleu |
+| `fr` | `Orange` | windows override | Orange |
+| `fr` | `Red` | windows override | Rouge |
+| `fr` | `Yellow` | windows override | Jaune |
+| `fr` | `Teal` | windows override | Bleu canard |
+| `fr` | `Purple` | windows override | Violet |
+| `fr` | `Pink` | windows override | Rose |
+| `fr` | `White` | windows override | Blanc |
+| `fr` | `Black` | windows override | Noir |
 | `es` | `System Default follows the language selected in macOS.` | auto-rewritten | “Idioma del sistema” sigue el idioma seleccionado en Windows. |
 | `es` | `DNS changes and Ethernet reconnects install a privileged helper the first time. macOS may ask for administrator approval and, on some systems, additional approval in System Settings.` | auto-rewritten | Los cambios de DNS y las reconexiones Ethernet instalan un asistente con privilegios la primera vez. Windows puede pedir la aprobación de un administrador y, en algunos sistemas, una aprobación adicional en Ajustes del Sistema. |
 | `es` | `Location access is required to list nearby Wi-Fi networks. macOS uses the same restriction in System Settings → Wi-Fi.` | auto-rewritten | Se necesita acceso a la ubicación para mostrar las redes Wi-Fi cercanas. Windows aplica la misma restricción en Ajustes del Sistema → Wi-Fi. |
 | `es` | `Required to list nearby Wi-Fi networks. macOS uses the same gate for its own Wi-Fi menu.` | auto-rewritten | Necesario para mostrar las redes Wi-Fi cercanas. Windows usa la misma restricción para su propio menú Wi-Fi. |
 | `es` | `Used to change DNS servers and to persist new Wi-Fi credentials into macOS's Known Networks. macOS may show a "Background Items Added" approval prompt the first time.` | auto-rewritten | Se usa para cambiar los servidores DNS y guardar las credenciales de nuevas redes Wi-Fi en las Redes conocidas de Windows. La primera vez, Windows puede mostrar un aviso de aprobación “Ítems en segundo plano añadidos”. |
 | `es` | `Reveal VPN log in Finder` | needs review | Mostrar registro de VPN en el Finder |
-| `es` | `When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list.` | needs review | Si está activado, los adaptadores VPN/túnel (utun, tun, tap, ipsec, ppp) se excluyen de los totales. Loopback y AirDrop siempre se excluyen, ya que nunca transportan tráfico de Internet. Todos los adaptadores siguen visibles en la lista de adaptadores. |
 | `es` | `Who your Mac is talking to right now.` | needs review | Con quién está hablando tu Mac ahora mismo. |
 | `es` | `macOS blocks unencrypted HTTP to %@. Use the router's IP address or HTTPS.` | auto-rewritten | Windows bloquea HTTP sin cifrar hacia %@. Usa la dirección IP del router o HTTPS. |
 | `es` | `Without this check the symbol only reports whether the interface is up. With it, NetFluss asks Apple's captive-portal address — the one macOS itself uses — often enough to notice a hotel login page or a dead upstream, and rarely enough to cost nothing.` | auto-rewritten | Sin esta comprobación, el símbolo solo indica si la interfaz está activa. Con ella, NetFluss consulta la dirección de portal cautivo de Apple — la misma que usa Windows — con la frecuencia justa para detectar una página de inicio de sesión de hotel o una conexión caída, y tan pocas veces que no cuesta nada. |
@@ -194,3 +267,18 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
 | `es` | `The IPs let macOS reach the server without looking up its name first.` | auto-rewritten | Las IP permiten a Windows acceder al servidor sin buscar antes su nombre. |
 | `es` | `macOS connects to the IP and checks the server name against its certificate.` | auto-rewritten | Windows se conecta a la IP y comprueba el nombre del servidor con su certificado. |
 | `es` | `Export your settings to a file and import them on another computer, Mac or Windows.` | needs review | Exporta tus ajustes a un archivo e impórtalos en otro ordenador, Mac o Windows. |
+| `es` | `Totals` | windows override | Totales |
+| `es` | `Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic.` | needs review | Omite utun, tun, tap, ipsec y ppp. Loopback y AirDrop nunca cuentan, ya que no transportan tráfico de Internet. |
+| `es` | `Default` | windows override | Predeterminado |
+| `es` | `Drag to reorder` | windows override | Arrastra para reordenar |
+| `es` | `Automatic` | windows override | Automático |
+| `es` | `Green` | windows override | Verde |
+| `es` | `Blue` | windows override | Azul |
+| `es` | `Orange` | windows override | Naranja |
+| `es` | `Red` | windows override | Rojo |
+| `es` | `Yellow` | windows override | Amarillo |
+| `es` | `Teal` | windows override | Verde azulado |
+| `es` | `Purple` | windows override | Morado |
+| `es` | `Pink` | windows override | Rosa |
+| `es` | `White` | windows override | Blanco |
+| `es` | `Black` | windows override | Negro |
