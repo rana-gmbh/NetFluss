@@ -819,3 +819,12 @@
 "White" = "Weiß";
 "Black" = "Schwarz";
 "Rename “%@”" = "„%@“ umbenennen";
+"Quiet" = "Ruhig";
+"Tiles" = "Kacheln";
+"One column, details fold away" = "Eine Spalte, Details klappen ein";
+"Glance first, open what you need" = "Erst der Überblick, Details auf Klick";
+"of %@" = "von %@";
+"%ld nearby" = "%ld in der Nähe";
+"Month" = "Monat";
+"Profile" = "Profil";
+"Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." = "Ziehen, um die Reihenfolge zu ändern. „Kacheln“ setzt kleine Abschnitte nebeneinander, daher kann einer nach oben rücken, um eine Reihe zu füllen. Jede Ansicht behält ihre eigene Reihenfolge. Ein hier umgeschalteter Abschnitt wird auch in seinem eigenen Bereich umgeschaltet.";

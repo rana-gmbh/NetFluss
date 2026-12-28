@@ -119,7 +119,9 @@ struct ProfileSettingKey: Sendable {
         .init("menuBarDownloadTextColor", .string(colors)),
         .init("menuBarDownloadTextColorHex", .hexColor),
         .init(MainWindowStyle.defaultsKey, .string(Set(MainWindowStyle.allCases.map(\.rawValue)))),
-        .init("instrumentSectionOrder", .stringArray)
+        .init("instrumentSectionOrder", .stringArray),
+        .init("quietSectionOrder", .stringArray),
+        .init("tilesSectionOrder", .stringArray)
     ]
 
     func read(from defaults: UserDefaults) -> ProfileValue {

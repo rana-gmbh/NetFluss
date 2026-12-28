@@ -85,6 +85,8 @@ final class AppState {
             MainWindowStyle.defaultsKey: MainWindowStyle.instrument.rawValue,
             "popoverSectionOrder": PopoverSection.defaultOrder.map(\.rawValue),
             "instrumentSectionOrder": MainWindowStyle.instrument.defaultSectionOrder.map(\.rawValue),
+            "quietSectionOrder": MainWindowStyle.quiet.defaultSectionOrder.map(\.rawValue),
+            "tilesSectionOrder": MainWindowStyle.tiles.defaultSectionOrder.map(\.rawValue),
             "lastConnectionStatusMode": "flow",
             "customDNSPresets": Data(),
             "hiddenDNSPresets": [],

@@ -125,13 +125,14 @@ value doesn't fit (wrong type, out of range, unknown enum value).
 
 `macos` holds the Mac-only keys under their `UserDefaults` names: `menuBarMode`, `menuBarFontDesign`,
 `menuBarPinnedUnit`, `menuBarDecimals`, `menuBarUploadTextColor(Hex)`, `menuBarDownloadTextColor(Hex)`,
-`mainWindowStyle` (`instrument` `classic`), `instrumentSectionOrder` (section ids, as in `popoverSectionOrder`).
+`mainWindowStyle` (`instrument` `quiet` `tiles` `classic`), and `instrumentSectionOrder`, `quietSectionOrder` and
+`tilesSectionOrder` (section ids, as in `popoverSectionOrder`).
 `windows` holds the Windows-only `AppSettings` properties under their own names: `MeterStyle`, `ShowArrows`,
 `EnforceContrast`, `MeterSurface`, `ReadoutStyle`, `ShowFloatingWidget`, `HideTrayIcon`, `PopoverWidth`,
 `ThemeId`, `AutomaticallyInstallUpdates`. Each app applies only its own block.
 
 **Never exported** (machine state, consent, or trust decisions): window positions and sizes
-(`popoverHeight`, `instrumentPopoverHeight`, `PopoverHeight`, `PinnedLeft/Top`, floating widget position), `speedTestMLabConsentAccepted` /
+(`popoverHeight`, `instrumentPopoverHeight`, `quietPopoverHeight`, `tilesPopoverHeight`, `PopoverHeight`, `PinnedLeft/Top`, floating widget position), `speedTestMLabConsentAccepted` /
 `SpeedTestMLabConsent`, router TLS pins, `trafficTimerSession`, `dnsManualOverrideNetwork`, VPN DNS backups,
 helper registration, update-check bookkeeping, first-launch flags, launch at login, `DnsAdapterId`.
 

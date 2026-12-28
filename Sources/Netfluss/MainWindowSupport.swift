@@ -52,6 +52,20 @@ struct MainWindowView: View {
                 isPinned: isPinned,
                 actions: actions
             )
+        case .quiet:
+            QuietView(
+                width: min(QuietView.width, availableWidth),
+                screenVisibleFrame: screenVisibleFrame,
+                isPinned: isPinned,
+                actions: actions
+            )
+        case .tiles:
+            TilesView(
+                width: min(TilesView.width, availableWidth),
+                screenVisibleFrame: screenVisibleFrame,
+                isPinned: isPinned,
+                actions: actions
+            )
         case .classic:
             MenuBarView(
                 preferredWidth: min(Self.classicWidth, availableWidth),
@@ -68,6 +82,8 @@ struct MainWindowView: View {
     static func contentWidth(availableWidth: CGFloat) -> CGFloat {
         switch MainWindowStyle.current {
         case .instrument: return InstrumentLayout.current(availableWidth: availableWidth).width
+        case .quiet: return min(QuietView.width, availableWidth)
+        case .tiles: return min(TilesView.width, availableWidth)
         case .classic: return min(classicWidth, availableWidth)
         }
     }

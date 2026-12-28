@@ -62,6 +62,51 @@ final class WindowSnapshotTests: XCTestCase {
         try renderMainWindow("instrument-low-screen", settings: SampleData.everything, screenHeight: 560, appearances: [.darkAqua])
     }
 
+    func testQuiet() throws {
+        let quiet: [String: Any] = [MainWindowStyle.defaultsKey: "quiet", "quietOpenSection": "dns"]
+        let full = SampleData.everything.merging(quiet) { $1 }
+        try renderMainWindow("quiet-full", settings: full, screenHeight: 1400)
+        try renderMainWindow("quiet-first-run", settings: [MainWindowStyle.defaultsKey: "quiet"])
+        try renderMainWindow("quiet-wifi", settings: full.merging(["quietOpenSection": "wifi"]) { $1 }, screenHeight: 1400, appearances: [.darkAqua])
+        try renderMainWindow("quiet-bits-list", settings: full.merging([
+            "useBits": true, "connectionStatusMode": "list", "appLanguage": "de", "quietOpenSection": "vpn"
+        ]) { $1 }, screenHeight: 1400, appearances: [.aqua])
+        try renderMainWindow("quiet-low-screen", settings: full, screenHeight: 700, appearances: [.aqua])
+    }
+
+    func testTiles() throws {
+        let full = SampleData.everything.merging([MainWindowStyle.defaultsKey: "tiles"]) { $1 }
+        try renderMainWindow("tiles-full", settings: full, screenHeight: 1400)
+        try renderMainWindow("tiles-first-run", settings: [MainWindowStyle.defaultsKey: "tiles"])
+        try renderMainWindow("tiles-bits-list", settings: full.merging([
+            "useBits": true, "connectionStatusMode": "list", "appLanguage": "de"
+        ]) { $1 }, screenHeight: 1400, appearances: [.aqua])
+        for language in ["fr", "es", "zh-Hans"] {
+            try renderMainWindow("tiles-\(language)", settings: full.merging(["appLanguage": language]) { $1 }, screenHeight: 1400, appearances: [.aqua])
+        }
+        try renderMainWindow("tiles-low-screen", settings: full, screenHeight: 700, appearances: [.darkAqua])
+    }
+
+    func testTilesPages() throws {
+        let full = SampleData.everything.merging([MainWindowStyle.defaultsKey: "tiles"]) { $1 }
+        for page in [PopoverSection.dns, .wifi, .vpn] {
+            try renderMainWindow("tiles-page-\(page.rawValue)", settings: full, tilesPage: page)
+        }
+    }
+
+    /// Nothing works: no router, a failed VPN and DNS change, no networks in range.
+    func testTrouble() throws {
+        for (style, page) in [("quiet", PopoverSection.vpn), ("tiles", .vpn), ("tiles", nil), ("instrument", nil)] as [(String, PopoverSection?)] {
+            try renderMainWindow(
+                "trouble-\(style)\(page.map { "-\($0.rawValue)" } ?? "")",
+                settings: SampleData.everything.merging([MainWindowStyle.defaultsKey: style, "quietOpenSection": "vpn"]) { $1 },
+                tilesPage: style == "tiles" ? page : nil,
+                screenHeight: 1400,
+                appearances: [.aqua]
+            ) { $0.breakEverything() }
+        }
+    }
+
     func testClassic() throws {
         try renderMainWindow("classic", settings: SampleData.everything.merging([
             MainWindowStyle.defaultsKey: "classic"
@@ -71,9 +116,11 @@ final class WindowSnapshotTests: XCTestCase {
     private func renderMainWindow(
         _ name: String,
         settings: [String: Any],
+        tilesPage: PopoverSection? = nil,
         availableWidth: CGFloat = 1400,
         screenHeight: CGFloat = 1000,
-        appearances: [NSAppearance.Name] = [.darkAqua, .aqua]
+        appearances: [NSAppearance.Name] = [.darkAqua, .aqua],
+        change: (SampleData) -> Void = { _ in }
     ) throws {
         apply(settings)
         let sample = SampleData(temporary: temporary)
@@ -81,12 +128,28 @@ final class WindowSnapshotTests: XCTestCase {
         // sample back over what they found.
         RunLoop.main.run(until: Date().addingTimeInterval(0.2))
         sample.fill()
-        let view = MainWindowView(
-            availableWidth: availableWidth,
-            screenVisibleFrame: CGRect(x: 0, y: 0, width: availableWidth + 24, height: screenHeight),
-            isPinned: false,
-            actions: MainWindowActions()
-        )
+        change(sample)
+        let view = mainWindow(sample, tilesPage: tilesPage, availableWidth: availableWidth, screenHeight: screenHeight)
+        for appearance in appearances {
+            try render(view, name: "\(name)-\(appearance == .aqua ? "light" : "dark")", appearance: appearance)
+        }
+    }
+
+    private func mainWindow(
+        _ sample: SampleData,
+        tilesPage: PopoverSection? = nil,
+        availableWidth: CGFloat = 1400,
+        screenHeight: CGFloat = 1400,
+        actions: MainWindowActions = MainWindowActions()
+    ) -> some View {
+        let screen = CGRect(x: 0, y: 0, width: availableWidth + 24, height: screenHeight)
+        return Group {
+            if let tilesPage {
+                TilesView(width: TilesView.width, screenVisibleFrame: screen, isPinned: false, actions: actions, openPage: tilesPage)
+            } else {
+                MainWindowView(availableWidth: availableWidth, screenVisibleFrame: screen, isPinned: false, actions: actions)
+            }
+        }
         .environmentObject(sample.monitor)
         .environmentObject(sample.statistics)
         .environmentObject(sample.wifi)
@@ -94,10 +157,80 @@ final class WindowSnapshotTests: XCTestCase {
         .environment(\.locale, AppLanguage.selected.locale)
         // Classic relies on the popover's material.
         .background(Color(nsColor: .windowBackgroundColor))
+    }
 
-        for appearance in appearances {
-            try render(view, name: "\(name)-\(appearance == .aqua ? "light" : "dark")", appearance: appearance)
+    /// Clicks where a person would: a picture can look right while something
+    /// invisible lies on top of a button.
+    func testClicks() throws {
+        // Quiet: a line folds its list out and in again.
+        try withMainWindow("quiet") { window, height in
+            let closed = height()
+            window.click(x: 100, y: 372)   // DNS
+            XCTAssertGreaterThan(height(), closed + 100, "DNS folds out")
+            window.click(x: 100, y: 372)
+            XCTAssertEqual(height(), closed, accuracy: 1, "and in again")
         }
+        // Tiles: a tile opens its page, the round button leads back.
+        try withMainWindow("tiles") { window, height in
+            let home = height()
+            for (name, x, y) in [("DNS", 100.0, 389.0), ("Wi-Fi", 100, 452), ("VPN", 260, 389)] {
+                window.click(x: x, y: y)
+                XCTAssertLessThan(height(), home - 100, "\(name) opens")
+                window.click(x: 35, y: 197)
+                XCTAssertEqual(height(), home, accuracy: 1, "Back from \(name)")
+            }
+        }
+        // The buttons on top and at the bottom of every view.
+        for style in [MainWindowStyle.instrument, .quiet, .tiles] {
+            var clicked: [String] = []
+            let actions = MainWindowActions(
+                togglePin: { clicked.append("pin") }, showMenu: { clicked.append("menu") },
+                showStatistics: { clicked.append("statistics") }, showSpeedTest: { clicked.append("speed") },
+                showNetworkSlice: { clicked.append("slice") }, showPreferences: { clicked.append("preferences") }
+            )
+            try withMainWindow(style.rawValue, actions: actions) { window, height in
+                let width = MainWindowView.contentWidth(availableWidth: 1400)
+                window.click(x: width - 54, y: 24)
+                window.click(x: width - 24, y: 24)
+                let bottom = height() - (style == .instrument ? 20 : 34)
+                let xs = style == .instrument ? [50, 150, 270, width - 50] : (0..<4).map { width * (CGFloat($0) + 0.5) / 4 }
+                for x in xs { window.click(x: x, y: bottom) }
+            }
+            XCTAssertEqual(clicked, ["menu", "pin", "statistics", "speed", "slice", "preferences"], style.rawValue)
+        }
+    }
+
+    private func withMainWindow(
+        _ style: String,
+        actions: MainWindowActions = MainWindowActions(),
+        _ body: (NSWindow, () -> CGFloat) throws -> Void
+    ) throws {
+        apply(SampleData.everything.merging([MainWindowStyle.defaultsKey: style]) { $1 })
+        // What a click saves goes to the test's own domain, and is taken out again.
+        defer { UserDefaults.standard.removeObject(forKey: "quietOpenSection") }
+        let sample = SampleData(temporary: temporary)
+        RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+        sample.fill()
+        let hosting = NSHostingView(rootView: mainWindow(sample, actions: actions))
+        let window = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 900, height: 700), styleMask: [.borderless], backing: .buffered, defer: false)
+        window.isReleasedWhenClosed = false
+        window.contentView = hosting
+        // Buttons only react in a window that is on screen; this one is far off it.
+        NSApplication.shared.setActivationPolicy(.accessory)
+        window.setFrameOrigin(NSPoint(x: -9000, y: -9000))
+        window.orderFrontRegardless()
+        let height: () -> CGFloat = {
+            for _ in 0..<3 {
+                window.setContentSize(hosting.fittingSize)
+                hosting.layoutSubtreeIfNeeded()
+                RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+            }
+            return hosting.bounds.height
+        }
+        _ = height()
+        try body(window, height)
+        window.contentView = nil
+        window.close()
     }
 
     // MARK: - Settings
@@ -184,6 +317,21 @@ final class WindowSnapshotTests: XCTestCase {
         print("snapshot \(name): \(Int(bounds.width)) × \(Int(bounds.height))")
         window.contentView = nil
         window.close()
+    }
+}
+
+private extension NSWindow {
+    /// A click at a point counted from the top left.
+    func click(x: CGFloat, y: CGFloat) {
+        let point = NSPoint(x: x, y: frame.height - y)
+        for type in [NSEvent.EventType.leftMouseDown, .leftMouseUp] {
+            guard let event = NSEvent.mouseEvent(
+                with: type, location: point, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
+                windowNumber: windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1
+            ) else { continue }
+            sendEvent(event)
+            RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+        }
     }
 }
 
@@ -281,6 +429,34 @@ private struct SampleData {
             startedAt: Date(timeIntervalSince1970: 1_798_470_000)
         )
 
+        fillHistory()
+    }
+
+    func breakEverything() {
+        monitor.adapters[1] = AdapterStatus(
+            id: "en0", displayName: "Wi-Fi", type: .wifi, isTunnelInterface: false, isUp: false,
+            linkSpeedBps: nil, wifiMode: nil, wifiTxRateMbps: nil, wifiSSID: nil, wifiDetail: nil,
+            rxBytes: 0, txBytes: 0, rxRateBps: 0, txRateBps: 0
+        )
+        monitor.adapters[2] = AdapterStatus(
+            id: "en9", displayName: "USB 10/100/1000 LAN with a rather long name", type: .ethernet, isTunnelInterface: false, isUp: true,
+            linkSpeedBps: 1_000_000_000, wifiMode: nil, wifiTxRateMbps: nil, wifiSSID: nil, wifiDetail: nil,
+            rxBytes: 0, txBytes: 0, rxRateBps: 1_240, txRateBps: 0
+        )
+        monitor.externalIP = "—"
+        monitor.externalIPCountryCode = ""
+        monitor.vpnTunnels = []
+        monitor.topApps = []
+        monitor.dnsError = "The DNS servers could not be changed."
+        monitor.unifi = nil
+        monitor.unifiError = "UniFi: the certificate changed. Check it in Preferences → Router."
+        wifi.show(networks: [])
+        let office = VPNProfile(name: "Office with a long profile name", kind: .openVPN, configFileName: "office.ovpn", servers: [VPNServerEndpoint(label: "Amsterdam", host: "vpn.example.com")])
+        vpn.show(profiles: [office], status: VPNRuntimeStatus(state: .failed("The server did not answer within 30 seconds."), profileID: office.id))
+        TrafficTimer.shared.show(state: .paused, elapsed: 36_785, download: 0, upload: 0, startedAt: Date(timeIntervalSince1970: 1_798_470_000))
+    }
+
+    private func fillHistory() {
         // A plausible minute: slow swells plus a few bursts, the same every time.
         let now = Date()
         for second in 0...60 {

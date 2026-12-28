@@ -2404,6 +2404,33 @@ No network traffic is sent — only local counters from your machine are recorde
   <data name="Rename “{0}”" xml:space="preserve">
     <value>Rename “{0}”</value>
   </data>
+  <data name="Quiet" xml:space="preserve">
+    <value>Quiet</value>
+  </data>
+  <data name="Tiles" xml:space="preserve">
+    <value>Tiles</value>
+  </data>
+  <data name="One column, details fold away" xml:space="preserve">
+    <value>One column, details fold away</value>
+  </data>
+  <data name="Glance first, open what you need" xml:space="preserve">
+    <value>Glance first, open what you need</value>
+  </data>
+  <data name="of {0}" xml:space="preserve">
+    <value>of {0}</value>
+  </data>
+  <data name="{0} nearby" xml:space="preserve">
+    <value>{0} nearby</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Month</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane.</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>'{0}' already exists.</value>
   </data>

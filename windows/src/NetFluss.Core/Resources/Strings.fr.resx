@@ -2404,6 +2404,33 @@ Aucun trafic réseau n'est envoyé — seuls des compteurs locaux de votre machi
   <data name="Rename “{0}”" xml:space="preserve">
     <value>Renommer « {0} »</value>
   </data>
+  <data name="Quiet" xml:space="preserve">
+    <value>Calme</value>
+  </data>
+  <data name="Tiles" xml:space="preserve">
+    <value>Tuiles</value>
+  </data>
+  <data name="One column, details fold away" xml:space="preserve">
+    <value>Une colonne, détails repliables</value>
+  </data>
+  <data name="Glance first, open what you need" xml:space="preserve">
+    <value>L'essentiel d'abord, le détail à la demande</value>
+  </data>
+  <data name="of {0}" xml:space="preserve">
+    <value>sur {0}</value>
+  </data>
+  <data name="{0} nearby" xml:space="preserve">
+    <value>{0} à proximité</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Mois</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>Faites glisser pour réordonner. « Tuiles » place les petites sections côte à côte ; l'une d'elles peut donc remonter pour compléter une ligne. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>« {0} » existe déjà.</value>
   </data>

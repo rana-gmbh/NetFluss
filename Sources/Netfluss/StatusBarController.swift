@@ -1673,7 +1673,7 @@ final class StatusBarController: NSObject, NSPopoverDelegate, NSMenuDelegate {
         popover.contentViewController = hosting
         if #available(macOS 14.0, *) {
             // Lets the view's own background fill the arrow as well.
-            popover.hasFullSizeContent = MainWindowStyle.current == .instrument
+            popover.hasFullSizeContent = MainWindowStyle.current != .classic
         }
 
         // Cap contentSize so the popover window never opens taller than the

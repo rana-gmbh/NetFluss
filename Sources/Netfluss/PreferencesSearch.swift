@@ -97,6 +97,10 @@ enum PreferenceSearch {
         Entry("Main window view", .appearance),
         Entry("Instrument", .appearance),
         Entry("Everything in one wide view", .appearance),
+        Entry("Quiet", .appearance),
+        Entry("One column, details fold away", .appearance),
+        Entry("Tiles", .appearance),
+        Entry("Glance first, open what you need", .appearance),
         Entry("Classic", .appearance),
         Entry("One narrow column", .appearance),
         Entry("Colors", .appearance),
@@ -282,7 +286,7 @@ struct PreferenceSearchResults: View {
                     SettingsCard {
                         ForEach(results) { entry in
                             Button { onSelect(entry.pane) } label: { row(entry) }
-                                .buttonStyle(QuietButtonStyle())
+                                .buttonStyle(BareButtonStyle())
                                 .settingsDivider()
                         }
                     }

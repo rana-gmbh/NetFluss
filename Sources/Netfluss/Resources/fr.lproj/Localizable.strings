@@ -819,3 +819,12 @@
 "White" = "Blanc";
 "Black" = "Noir";
 "Rename “%@”" = "Renommer « %@ »";
+"Quiet" = "Calme";
+"Tiles" = "Tuiles";
+"One column, details fold away" = "Une colonne, détails repliables";
+"Glance first, open what you need" = "L'essentiel d'abord, le détail à la demande";
+"of %@" = "sur %@";
+"%ld nearby" = "%ld à proximité";
+"Month" = "Mois";
+"Profile" = "Profil";
+"Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." = "Faites glisser pour réordonner. « Tuiles » place les petites sections côte à côte ; l'une d'elles peut donc remonter pour compléter une ligne. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.";

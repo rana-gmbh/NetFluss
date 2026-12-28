@@ -307,7 +307,7 @@ struct SettingsChoice<Value: Hashable>: View {
                         }
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(QuietButtonStyle())
+                .buttonStyle(BareButtonStyle())
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
             }
         }
@@ -375,7 +375,7 @@ struct SettingsStepper: View {
                 .frame(width: 28, height: 26)
                 .contentShape(Rectangle())
         }
-        .buttonStyle(QuietButtonStyle())
+        .buttonStyle(BareButtonStyle())
         .disabled(!enabled)
     }
 }
@@ -448,7 +448,7 @@ struct SettingsSwitch: View {
                 }
                 .contentShape(Capsule())
         }
-        .buttonStyle(QuietButtonStyle())
+        .buttonStyle(BareButtonStyle())
         .animation(reduceMotion ? nil : .easeOut(duration: 0.15), value: isOn)
         .opacity(isEnabled ? 1 : 0.5)
         .accessibilityRepresentation {
@@ -485,7 +485,7 @@ struct SettingsCheckboxStyle: ToggleStyle {
             .frame(minHeight: 24)
             .contentShape(Rectangle())
         }
-        .buttonStyle(QuietButtonStyle())
+        .buttonStyle(BareButtonStyle())
         .opacity(isEnabled ? 1 : 0.5)
         .accessibilityRepresentation {
             Toggle(isOn: configuration.$isOn) { configuration.label }

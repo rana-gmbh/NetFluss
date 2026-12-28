@@ -21,6 +21,10 @@ import Foundation
 enum MainWindowStyle: String, CaseIterable, Identifiable, Sendable {
     /// Everything in one wide view: graph on top, the sections in columns.
     case instrument
+    /// One calm column whose lists fold away.
+    case quiet
+    /// Everything at a glance on tiles; lists open on a page of their own.
+    case tiles
     /// The single 340 pt column NetFluss had up to 2.9.
     case classic
 
@@ -39,6 +43,8 @@ enum MainWindowStyle: String, CaseIterable, Identifiable, Sendable {
     var displayName: String {
         switch self {
         case .instrument: return "Instrument"
+        case .quiet: return "Quiet"
+        case .tiles: return "Tiles"
         case .classic: return "Classic"
         }
     }
@@ -46,6 +52,8 @@ enum MainWindowStyle: String, CaseIterable, Identifiable, Sendable {
     var summary: String {
         switch self {
         case .instrument: return "Everything in one wide view"
+        case .quiet: return "One column, details fold away"
+        case .tiles: return "Glance first, open what you need"
         case .classic: return "One narrow column"
         }
     }
@@ -55,6 +63,8 @@ enum MainWindowStyle: String, CaseIterable, Identifiable, Sendable {
     var sectionOrderKey: String {
         switch self {
         case .instrument: return "instrumentSectionOrder"
+        case .quiet: return "quietSectionOrder"
+        case .tiles: return "tilesSectionOrder"
         case .classic: return "popoverSectionOrder"
         }
     }
@@ -63,6 +73,8 @@ enum MainWindowStyle: String, CaseIterable, Identifiable, Sendable {
     var popoverHeightKey: String {
         switch self {
         case .instrument: return "instrumentPopoverHeight"
+        case .quiet: return "quietPopoverHeight"
+        case .tiles: return "tilesPopoverHeight"
         case .classic: return "popoverHeight"
         }
     }
@@ -71,6 +83,10 @@ enum MainWindowStyle: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .instrument:
             return [.totals, .connection, .adapters, .router, .topApps, .dns, .wifi, .vpn, .usage, .timer]
+        case .quiet:
+            return [.totals, .adapters, .connection, .dns, .wifi, .vpn, .router, .topApps, .usage, .timer]
+        case .tiles:
+            return [.totals, .adapters, .connection, .dns, .vpn, .wifi, .router, .topApps, .usage, .timer]
         case .classic:
             return PopoverSection.defaultOrder
         }
@@ -79,7 +95,11 @@ enum MainWindowStyle: String, CaseIterable, Identifiable, Sendable {
     /// Sections with a fixed place at the top of the window, so they can be
     /// switched off but not dragged.
     var fixedSections: [PopoverSection] {
-        self == .instrument ? InstrumentLayout.wideSections : []
+        switch self {
+        case .instrument: return InstrumentLayout.wideSections
+        case .quiet, .tiles: return [.totals]
+        case .classic: return []
+        }
     }
 
     func sectionOrder(from defaults: UserDefaults = .standard) -> [PopoverSection] {
@@ -271,5 +291,55 @@ struct InstrumentLayout: Equatable {
             }
         }
         return best?.columns ?? [sections]
+    }
+}
+
+/// How the Tiles view arranges its sections: wide ones take a whole row, small
+/// ones share one.
+struct TilesLayout: Equatable {
+    enum Tile: Hashable {
+        case section(PopoverSection)
+        /// Each router has a tile of its own.
+        case router(RouterKind)
+
+        fileprivate enum Size { case wide, tall, small }
+
+        /// Only tiles of about the same height go side by side.
+        fileprivate var size: Size {
+            switch self {
+            case .section(.usage), .section(.timer): return .tall
+            case .section(.dns), .section(.wifi), .section(.vpn), .router: return .small
+            case .section: return .wide
+            }
+        }
+    }
+
+    struct Row: Equatable, Identifiable {
+        var tiles: [Tile]
+        var id: Tile { tiles[0] }
+    }
+
+    private(set) var rows: [Row] = []
+
+    /// Keeps the user's order, except that a tile moves up when a row above still
+    /// has room for it. One that finds no partner gets the whole row.
+    init(sections: [PopoverSection], routers: [RouterKind]) {
+        var openRow: [Tile.Size: Int] = [:]
+        for tile in sections.flatMap({ $0 == .router ? routers.map(Tile.router) : [.section($0)] }) {
+            if let index = openRow.removeValue(forKey: tile.size) {
+                rows[index].tiles.append(tile)
+            } else {
+                if tile.size != .wide { openRow[tile.size] = rows.count }
+                rows.append(Row(tiles: [tile]))
+            }
+        }
+    }
+
+    /// Layout for the current settings.
+    static func current(from defaults: UserDefaults = .standard) -> TilesLayout {
+        TilesLayout(
+            sections: MainWindowStyle.tiles.sectionOrder(from: defaults).filter { $0 != .totals && $0.isEnabled(in: defaults) },
+            routers: RouterKind.enabled(in: defaults)
+        )
     }
 }

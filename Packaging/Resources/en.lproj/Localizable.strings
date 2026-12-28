@@ -819,3 +819,12 @@
 "White" = "White";
 "Black" = "Black";
 "Rename “%@”" = "Rename “%@”";
+"Quiet" = "Quiet";
+"Tiles" = "Tiles";
+"One column, details fold away" = "One column, details fold away";
+"Glance first, open what you need" = "Glance first, open what you need";
+"of %@" = "of %@";
+"%ld nearby" = "%ld nearby";
+"Month" = "Month";
+"Profile" = "Profile";
+"Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." = "Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane.";

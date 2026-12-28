@@ -2404,6 +2404,33 @@ No se envía tráfico de red — solo se registran contadores locales de tu equi
   <data name="Rename “{0}”" xml:space="preserve">
     <value>Renombrar «{0}»</value>
   </data>
+  <data name="Quiet" xml:space="preserve">
+    <value>Tranquila</value>
+  </data>
+  <data name="Tiles" xml:space="preserve">
+    <value>Mosaico</value>
+  </data>
+  <data name="One column, details fold away" xml:space="preserve">
+    <value>Una columna, detalles plegables</value>
+  </data>
+  <data name="Glance first, open what you need" xml:space="preserve">
+    <value>Primero lo esencial, el detalle al abrir</value>
+  </data>
+  <data name="of {0}" xml:space="preserve">
+    <value>de {0}</value>
+  </data>
+  <data name="{0} nearby" xml:space="preserve">
+    <value>{0} cercanas</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Mes</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Perfil</value>
+  </data>
+  <data name="Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>Arrastra para reordenar. «Mosaico» coloca las secciones pequeñas una al lado de otra, así que una puede subir para completar una fila. Cada vista conserva su propio orden. Una sección activada o desactivada aquí también cambia en su propio panel.</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>“{0}” ya existe.</value>
   </data>

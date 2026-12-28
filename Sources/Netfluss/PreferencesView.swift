@@ -159,7 +159,7 @@ struct PreferencesHeader: View {
                         }
                         .contentShape(Rectangle())
                 }
-                .buttonStyle(QuietButtonStyle())
+                .buttonStyle(BareButtonStyle())
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
                 .id(pane)
             }

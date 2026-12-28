@@ -819,3 +819,12 @@
 "White" = "Blanco";
 "Black" = "Negro";
 "Rename “%@”" = "Renombrar «%@»";
+"Quiet" = "Tranquila";
+"Tiles" = "Mosaico";
+"One column, details fold away" = "Una columna, detalles plegables";
+"Glance first, open what you need" = "Primero lo esencial, el detalle al abrir";
+"of %@" = "de %@";
+"%ld nearby" = "%ld cercanas";
+"Month" = "Mes";
+"Profile" = "Perfil";
+"Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." = "Arrastra para reordenar. «Mosaico» coloca las secciones pequeñas una al lado de otra, así que una puede subir para completar una fila. Cada vista conserva su propio orden. Una sección activada o desactivada aquí también cambia en su propio panel.";

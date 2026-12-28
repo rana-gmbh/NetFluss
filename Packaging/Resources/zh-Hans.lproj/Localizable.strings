@@ -819,3 +819,12 @@
 "White" = "白色";
 "Black" = "黑色";
 "Rename “%@”" = "重命名“%@”";
+"Quiet" = "简洁";
+"Tiles" = "磁贴";
+"One column, details fold away" = "单列，详情可折叠";
+"Glance first, open what you need" = "先看概览，按需展开";
+"of %@" = "共 %@";
+"%ld nearby" = "附近 %ld 个";
+"Month" = "本月";
+"Profile" = "配置文件";
+"Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." = "拖动以重新排序。“磁贴”会并排放置小分区，因此某个分区可能上移以填满一行。每个视图保留自己的顺序。在此切换的分区也会在其所属面板中切换。";

@@ -56,6 +56,31 @@ final class MainWindowStyleTests: XCTestCase {
         XCTAssertFalse(defaults.bool(forKey: "unifiEnabled"))
     }
 
+    func testEveryViewSavesUnderItsOwnKeys() {
+        let styles = MainWindowStyle.allCases
+        XCTAssertEqual(Set(styles.map(\.sectionOrderKey)).count, styles.count)
+        XCTAssertEqual(Set(styles.map(\.popoverHeightKey)).count, styles.count)
+    }
+
+    func testTilesPutsSmallTilesSideBySide() {
+        let rows = TilesLayout(
+            sections: [.adapters, .connection, .dns, .vpn, .wifi, .router, .topApps, .usage, .timer],
+            routers: [.unifi]
+        ).rows.map(\.tiles)
+        XCTAssertEqual(rows, [
+            [.section(.adapters)], [.section(.connection)],
+            [.section(.dns), .section(.vpn)], [.section(.wifi), .router(.unifi)],
+            [.section(.topApps)], [.section(.usage), .section(.timer)]
+        ])
+    }
+
+    func testATileMovesUpIntoARowWithRoomAndALoneOneGetsAllOfIt() {
+        // Top Apps between two small tiles; the timer is too high for either.
+        let rows = TilesLayout(sections: [.dns, .topApps, .timer, .vpn, .router], routers: []).rows.map(\.tiles)
+        XCTAssertEqual(rows, [[.section(.dns), .section(.vpn)], [.section(.topApps)], [.section(.timer)]])
+        XCTAssertTrue(TilesLayout(sections: [], routers: [.unifi]).rows.isEmpty)
+    }
+
     private struct Row: Identifiable { let id: String }
 
     @MainActor

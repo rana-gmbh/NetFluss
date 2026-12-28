@@ -2404,6 +2404,33 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Rename “{0}”" xml:space="preserve">
     <value>„{0}“ umbenennen</value>
   </data>
+  <data name="Quiet" xml:space="preserve">
+    <value>Ruhig</value>
+  </data>
+  <data name="Tiles" xml:space="preserve">
+    <value>Kacheln</value>
+  </data>
+  <data name="One column, details fold away" xml:space="preserve">
+    <value>Eine Spalte, Details klappen ein</value>
+  </data>
+  <data name="Glance first, open what you need" xml:space="preserve">
+    <value>Erst der Überblick, Details auf Klick</value>
+  </data>
+  <data name="of {0}" xml:space="preserve">
+    <value>von {0}</value>
+  </data>
+  <data name="{0} nearby" xml:space="preserve">
+    <value>{0} in der Nähe</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Monat</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>Ziehen, um die Reihenfolge zu ändern. „Kacheln“ setzt kleine Abschnitte nebeneinander, daher kann einer nach oben rücken, um eine Reihe zu füllen. Jede Ansicht behält ihre eigene Reihenfolge. Ein hier umgeschalteter Abschnitt wird auch in seinem eigenen Bereich umgeschaltet.</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>„{0}“ ist bereits vorhanden.</value>
   </data>

@@ -59,7 +59,8 @@ private struct MainWindowStylePicker: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             SettingsHeading("Main window view")
-            HStack(alignment: .top, spacing: 12) {
+            // Four in a row, or two by two in a narrow window.
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 220), spacing: 12, alignment: .top)], spacing: 12) {
                 ForEach(MainWindowStyle.allCases) { option in
                     card(option, isSelected: option == (MainWindowStyle(rawValue: style) ?? .instrument))
                 }
@@ -97,7 +98,7 @@ private struct MainWindowStylePicker: View {
             .overlay(shape.strokeBorder(isSelected ? Palette.accent : Palette.line, lineWidth: isSelected ? 2 : 1))
             .contentShape(shape)
         }
-        .buttonStyle(QuietButtonStyle())
+        .buttonStyle(BareButtonStyle())
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
@@ -115,6 +116,8 @@ private struct MainWindowThumbnail: View {
             context.scaleBy(x: scale, y: scale)
             switch style {
             case .instrument: drawInstrument(in: context)
+            case .quiet: drawQuiet(in: context)
+            case .tiles: drawTiles(in: context)
             case .classic: drawClassic(in: context)
             }
         }
@@ -152,6 +155,52 @@ private struct MainWindowThumbnail: View {
         for x: CGFloat in [47, 121, 196] {
             for (y, width) in [(72, 40), (81, 54), (90, 46), (99, 52)] as [(CGFloat, CGFloat)] {
                 bar(context, x, y, width)
+            }
+        }
+    }
+
+    /// The graph's line, starting at `x`, `y` and `width` wide.
+    private func wave(_ context: GraphicsContext, _ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ color: Color) {
+        let path = Path { path in
+            path.move(to: CGPoint(x: x, y: y))
+            var last = CGPoint(x: x, y: y)
+            for (dx, dy) in [(0.26, -11.0), (0.24, 7.0), (0.25, -12.0), (0.25, 3.0)] {
+                let next = CGPoint(x: last.x + width * dx, y: last.y + dy)
+                let middle = (last.x + next.x) / 2
+                path.addCurve(to: next, control1: CGPoint(x: middle, y: last.y), control2: CGPoint(x: middle, y: next.y))
+                last = next
+            }
+        }
+        context.stroke(path, with: .color(color), lineWidth: 1.8)
+    }
+
+    private func drawQuiet(in context: GraphicsContext) {
+        context.fill(Path(roundedRect: CGRect(x: 116, y: 8, width: 68, height: 108), cornerRadius: 6), with: .color(Palette.card))
+        bar(context, 123, 16, 20, 5, Palette.accent)
+        bar(context, 152, 16, 16, 5, Palette.ink)
+        wave(context, 116, 42, 68, Palette.accent)
+        for y: CGFloat in [46, 66, 88] {
+            line(context, CGPoint(x: 116, y: y), CGPoint(x: 184, y: y))
+        }
+        for (y, width) in [(52, 26), (59, 20), (72, 24), (80, 30), (94, 22), (101, 28), (108, 18)] as [(CGFloat, CGFloat)] {
+            bar(context, 123, y, width)
+            bar(context, 166, y, 11)
+        }
+    }
+
+    private func drawTiles(in context: GraphicsContext) {
+        func box(_ x: CGFloat, _ y: CGFloat, _ width: CGFloat, _ height: CGFloat, _ radius: CGFloat, _ color: Color) {
+            context.fill(Path(roundedRect: CGRect(x: x, y: y, width: width, height: height), cornerRadius: radius), with: .color(color))
+        }
+        box(106, 8, 88, 108, 10, Palette.Tiles.background)
+        box(111, 13, 78, 30, 6, Palette.Tiles.header)
+        bar(context, 117, 18, 18, 4, .white)
+        wave(context, 111, 38, 78, Palette.Tiles.mint)
+        for x: CGFloat in [111, 152] {
+            for (y, height) in [(47, 17), (68, 17), (89, 22)] as [(CGFloat, CGFloat)] {
+                box(x, y, 37, height, 5, Palette.Tiles.tile)
+                context.fill(Path(ellipseIn: CGRect(x: x + 4.5, y: y + 4.5, width: 7, height: 7)), with: .color(Palette.accent))
+                bar(context, x + 15, y + 6.5, 14)
             }
         }
     }
@@ -431,10 +480,7 @@ private struct MainWindowSectionsGroup: View {
     var body: some View {
         let _ = revision
         let fixed = style.fixedSections
-        SettingsGroup("Main window sections", footer: style == .instrument
-            ? "Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane."
-            : "Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane."
-        ) {
+        SettingsGroup("Main window sections", footer: footer) {
             ForEach(fixed) { section in
                 HStack(spacing: 10) {
                     // Where the others have their handle.
@@ -461,6 +507,17 @@ private struct MainWindowSectionsGroup: View {
         .onReceive(NotificationCenter.default.publisher(for: .settingsProfileImported)) { _ in order = style.sectionOrder() }
         .onReceive(NotificationCenter.default.publisher(for: UserDefaults.didChangeNotification).receive(on: DispatchQueue.main)) { _ in
             revision &+= 1
+        }
+    }
+
+    private var footer: String {
+        switch style {
+        case .instrument:
+            return "Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane."
+        case .tiles:
+            return "Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane."
+        case .quiet, .classic:
+            return "Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane."
         }
     }
 

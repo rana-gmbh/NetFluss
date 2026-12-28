@@ -183,6 +183,8 @@ final class SettingsProfileTests: XCTestCase {
         source.defaults.set(3, forKey: "menuBarDecimals")
         source.defaults.set("classic", forKey: "mainWindowStyle")
         source.defaults.set(["dns", "vpn"], forKey: "instrumentSectionOrder")
+        source.defaults.set(["vpn", "timer"], forKey: "quietSectionOrder")
+        source.defaults.set(["timer", "dns"], forKey: "tilesSectionOrder")
         source.defaults.set("automatic", forKey: "uploadColor")
         source.defaults.set(700, forKey: "instrumentPopoverHeight")
         let payload = await SettingsProfileExporter.makePayload(sections: [.settings], context: source).payload
@@ -201,6 +203,8 @@ final class SettingsProfileTests: XCTestCase {
         XCTAssertEqual(target.defaults.integer(forKey: "menuBarDecimals"), 3)
         XCTAssertEqual(target.defaults.string(forKey: "mainWindowStyle"), "classic")
         XCTAssertEqual(target.defaults.stringArray(forKey: "instrumentSectionOrder"), ["dns", "vpn"])
+        XCTAssertEqual(target.defaults.stringArray(forKey: "quietSectionOrder"), ["vpn", "timer"])
+        XCTAssertEqual(target.defaults.stringArray(forKey: "tilesSectionOrder"), ["timer", "dns"])
         XCTAssertEqual(target.defaults.string(forKey: "uploadColor"), "automatic")
 
         var bad = SettingsProfilePayload()

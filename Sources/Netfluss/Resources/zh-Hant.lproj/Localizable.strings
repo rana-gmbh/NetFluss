@@ -819,3 +819,12 @@
 "White" = "白色";
 "Black" = "黑色";
 "Rename “%@”" = "重新命名「%@」";
+"Quiet" = "簡潔";
+"Tiles" = "圖磚";
+"One column, details fold away" = "單欄，詳細資訊可收合";
+"Glance first, open what you need" = "先看概覽，按需展開";
+"of %@" = "共 %@";
+"%ld nearby" = "附近 %ld 個";
+"Month" = "本月";
+"Profile" = "設定檔";
+"Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." = "拖動以重新排序。「圖磚」會並排放置小區段，因此某個區段可能上移以填滿一列。每個檢視保留自己的順序。在此切換的區段也會在其所屬面板中切換。";

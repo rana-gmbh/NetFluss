@@ -87,14 +87,17 @@ Netfluss is a pure-SwiftPM macOS menu bar app. Its only third-party dependency i
 | `AppState.swift` | Owns `NetworkMonitor` + `StatusBarController`; registers all `UserDefaults` defaults |
 | `NetworkMonitor.swift` | `@MainActor ObservableObject`; drives a `DispatchSourceTimer`; publishes `adapters`, `totals`, `topApps`, IP addresses, DNS state |
 | `StatusBarController.swift` | Owns `NSStatusItem` + `NSPopover`; subscribes to `monitor.$totals` via Combine; handles menu bar label vs icon mode |
-| `MainWindowStyle.swift` | The main window views (`mainWindowStyle`: `instrument`, the default, or `classic`), and per view: section order key, default order, popover height key. `PopoverSection.isEnabled` / `setEnabled` map a section to its preference |
+| `MainWindowStyle.swift` | The main window views (`mainWindowStyle`: `instrument`, the default, `quiet`, `tiles` or `classic`), and per view: section order key, default order, popover height key. Also the pure layouts `InstrumentLayout` and `TilesLayout`. `PopoverSection.isEnabled` / `setEnabled` map a section to its preference |
+| `MainWindowParts.swift`, `MainWindowSections.swift`, `RateGraph.swift` | What Instrument, Quiet and Tiles share: window scaffold (height, scrolling, resize grip), `MainWindowLook` (number font, track and line colours), and per section what it shows, when it warns and what a click does. The views only arrange these; Classic has its own |
 | `InstrumentView.swift`, `InstrumentSections.swift` | The Instrument view: rates and 60 s graph on top, network flow, then the sections in up to three columns |
+| `QuietView.swift` | The Quiet view: one 360 pt column; DNS, Wi-Fi and VPN fold away, one open at a time (`quietOpenSection`) |
+| `TilesView.swift` | The Tiles view: 404 pt wide, tiles in one or two columns; DNS, Wi-Fi and VPN open a page in place of the tiles |
 | `MenuBarView.swift` | The Classic view: one 340 pt column (header totals, adapter cards in a ScrollView capped at 6, IP section, DNS switcher, Top Apps) |
 | `RateHistory.swift` | The last 60 s of total rates for the graph, filled while no window is open |
 | `PreferencesView.swift` | Settings window: tabs in the title bar plus search; one `Preferences…Pane.swift` per tab. The `NSWindow` is made by `PreferencesWindowController` |
 | `SettingsControls.swift` | The rows, switches, segments, colour menus and reorder list all panes are built from. A new setting also needs an entry in `PreferencesSearch.swift` (a test checks) |
 | `Models.swift` | Value types: `AdapterStatus`, `RateTotals`, `AppTraffic`, `InterfaceSample`, `DNSPreset` |
-| `Themes.swift` | `AppTheme` struct + Dracula/Nord/Solarized presets; `Palette` (colours of Instrument and the settings window, light and dark); `Color(hex:)` extension |
+| `Themes.swift` | `AppTheme` struct + Dracula/Nord/Solarized presets; `Palette` (colours of Instrument, Quiet, Tiles and the settings window, light and dark); `Color(hex:)` extension |
 | `Formatters.swift` | `RateFormatter.formatRate()` — bits vs bytes, auto-scaling |
 | `EncryptedDNS.swift` | DoH/DoT via `NEDNSSettingsManager` (no helper, no proxy): one per-app system config; switching to plain DNS *pauses* it by limiting it to the dummy match domain `paused.netfluss.invalid` instead of removing it, so the user's approval survives (an on-demand Disconnect rule does NOT stop a running config). The user must switch it on in System Settings › Network › VPN & Filters — apps can't. Needs the `dns-settings` entitlement (raw builds report it unavailable). No DNS-over-QUIC: macOS has no native support |
 | `AppUpdater.swift` | Sparkle 2 wrapper: feed = `appcast.xml` on the latest GitHub release (`SUFeedURL`), EdDSA key `SUPublicEDKey` in `Info.plist`; only starts inside a bundled `.app` with that key, otherwise "Check for Updates" opens the releases page |
@@ -132,7 +135,7 @@ Stored in `UserDefaults`:
 - `"adapterOrder"` — `[String]` of BSD names in user-defined order
 - `"adapterCustomNames"` — JSON-encoded `[String: String]` BSD name → custom label
 
-Both are read in `MenuBarView.filteredAdapters()`, the Instrument view and `PreferencesAdaptersPane.swift`.
+Both are read in `MenuBarView.filteredAdapters()`, `NetworkMonitor.listedAdapters` (the other views) and `PreferencesAdaptersPane.swift`.
 
 ### Pictures of the windows
 

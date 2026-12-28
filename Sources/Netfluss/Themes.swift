@@ -113,8 +113,9 @@ private func accentNSColor(named name: String) -> NSColor? {
 
 // MARK: - Palette
 
-/// The colours of the Instrument view and the settings window. Each one follows
-/// the light or dark appearance of whatever it is drawn into.
+/// The colours of the main window views, except Classic, and of the settings
+/// window. Each one follows the light or dark appearance of whatever it is drawn
+/// into.
 enum Palette {
     static let background = dynamic(light: 0xFAFCFC, dark: 0x12181A)
     static let ink = dynamic(light: 0x162024, dark: 0xEAF0F0)
@@ -145,6 +146,23 @@ enum Palette {
     static let grip = dynamic(light: 0x7C8A8C, dark: 0x7F9094)
     /// Text and symbols on top of `accent`.
     static let onAccent = dynamic(light: 0xFFFFFF, dark: 0x0E1415)
+
+    /// The Tiles view: raised tiles on a darker ground, and a deep green header
+    /// that is the same in light and dark.
+    enum Tiles {
+        static let background = dynamic(light: 0xE6EDEE, dark: 0x121819)
+        static let tile = dynamic(light: 0xFFFFFF, dark: 0x1F292C)
+        static let line = dynamic(light: 0xE3EAEB, dark: 0x2E3A3D)
+        static let selection = dynamic(light: 0xDFF0EF, dark: 0x1E3B3C)
+        static let button = dynamic(light: 0xE6EDEE, dark: 0x2E3A3D)
+        static let chipOff = dynamic(light: 0xDCE5E6, dark: 0x334145)
+        static let route = dynamic(light: 0x9CC9C7, dark: 0x35696A)
+        static let header = dynamic(light: 0x0D4B4F, dark: 0x0D4B4F)
+        static let headerButton = dynamic(light: 0x1F5C60, dark: 0x1F5C60)
+        static let headerSecondary = dynamic(light: 0xC5DEDD, dark: 0xC5DEDD)
+        static let headerLine = dynamic(light: 0x3B7478, dark: 0x3B7478)
+        static let mint = dynamic(light: 0x86E3DB, dark: 0x86E3DB)
+    }
 
     static func dynamic(light: UInt32, dark: UInt32) -> Color {
         Color(nsColor: dynamicNSColor(light: light, dark: dark))
@@ -217,12 +235,39 @@ struct AppTheme: Identifiable, Equatable {
         isDark: false
     )
 
+    /// Quiet and Tiles: colour for download only.
+    static let quiet = AppTheme(
+        id: "quiet",
+        displayName: "Quiet",
+        downloadColor: Palette.accent,
+        uploadColor: Palette.ink,
+        backgroundColor: Palette.background,
+        cardColor: nil,
+        textPrimary: Palette.ink,
+        textSecondary: Palette.secondary,
+        isDark: false
+    )
+
+    /// On the dark header of Tiles.
+    static let tilesHeader = AppTheme(
+        id: "tilesHeader",
+        displayName: "Tiles",
+        downloadColor: Palette.Tiles.mint,
+        uploadColor: .white,
+        backgroundColor: Palette.Tiles.header,
+        cardColor: nil,
+        textPrimary: .white,
+        textSecondary: Palette.Tiles.headerSecondary,
+        isDark: true
+    )
+
     /// The theme of the selected main window view.
     static var current: AppTheme { forStyle(.current) }
 
     static func forStyle(_ style: MainWindowStyle) -> AppTheme {
         switch style {
         case .instrument: return .instrument
+        case .quiet, .tiles: return .quiet
         case .classic: return .system
         }
     }
