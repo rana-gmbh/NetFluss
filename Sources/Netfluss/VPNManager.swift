@@ -1193,11 +1193,13 @@ final class VPNManager: ObservableObject {
 /// under Application Support. Secrets are NOT stored here (Keychain, next phase).
 struct VPNProfileStore {
     private let fileManager = FileManager.default
+    private let baseDirectory: URL
 
-    private var baseDirectory: URL {
-        let appSupport = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+    /// `baseDirectory` is for tests, which must not see the user's profiles.
+    init(baseDirectory: URL? = nil) {
+        let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
             ?? URL(fileURLWithPath: NSHomeDirectory()).appendingPathComponent("Library/Application Support", isDirectory: true)
-        return appSupport.appendingPathComponent("Netfluss/VPN", isDirectory: true)
+        self.baseDirectory = baseDirectory ?? appSupport.appendingPathComponent("Netfluss/VPN", isDirectory: true)
     }
 
     private var profilesFile: URL { baseDirectory.appendingPathComponent("profiles.json") }
@@ -1276,3 +1278,13 @@ struct VPNProfileStore {
         return files.sorted { $0.name < $1.name }
     }
 }
+
+#if DEBUG
+extension VPNManager {
+    /// Puts sample data on screen for the window snapshots.
+    func show(profiles: [VPNProfile], status: VPNRuntimeStatus) {
+        self.profiles = profiles
+        self.status = status
+    }
+}
+#endif

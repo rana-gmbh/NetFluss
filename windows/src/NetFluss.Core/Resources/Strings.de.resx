@@ -122,14 +122,8 @@
   <data name="Collect historical statistics" xml:space="preserve">
     <value>Historische Statistiken erfassen</value>
   </data>
-  <data name="Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." xml:space="preserve">
-    <value>Standardmäßig deaktiviert, um zusätzliche Hintergrundarbeit und Energieverbrauch zu vermeiden. Wenn aktiviert, speichert NetFluss stündliche und tägliche Zusammenfassungen für Adapter und optional App-Datenverkehr.</value>
-  </data>
   <data name="Collect app statistics" xml:space="preserve">
     <value>App-Statistiken erfassen</value>
-  </data>
-  <data name="App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." xml:space="preserve">
-    <value>App-Statistiken sind standardmäßig aktiviert und können den Energieverbrauch erhöhen, da NetFluss regelmäßig die Netzwerknutzung pro App im Hintergrund misst.</value>
   </data>
   <data name="Appearance" xml:space="preserve">
     <value>Darstellung</value>
@@ -353,9 +347,6 @@
   <data name="Apply" xml:space="preserve">
     <value>Anwenden</value>
   </data>
-  <data name="Change" xml:space="preserve">
-    <value>Ändern</value>
-  </data>
   <data name="Done" xml:space="preserve">
     <value>Fertig</value>
   </data>
@@ -527,9 +518,6 @@
   <data name="Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller." xml:space="preserve">
     <value>Fragt dein UniFi-Gateway über dessen lokale API (HTTPS) ab. Erfordert ein lokales Admin-Konto auf dem UniFi-Controller.</value>
   </data>
-  <data name="Recent results saved on this Mac. Add notes to remember the exact place." xml:space="preserve">
-    <value>Aktuelle Ergebnisse, die auf diesem Mac gespeichert sind. Füge Notizen hinzu, um den genauen Ort festzuhalten.</value>
-  </data>
   <data name="Release Notes ↗" xml:space="preserve">
     <value>Versionshinweise ↗</value>
   </data>
@@ -623,9 +611,6 @@
   <data name="Previewing generated sample statistics for the last year. Live collection continues with your current preferences." xml:space="preserve">
     <value>Vorschau generierter Beispielstatistiken für das letzte Jahr. Die Live-Erfassung läuft mit deinen aktuellen Einstellungen weiter.</value>
   </data>
-  <data name="Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every {0}." xml:space="preserve">
-    <value>Adapter-Statistiken werden kontinuierlich erfasst, während NetFluss läuft. App-Statistiken werden alle {0} erfasst.</value>
-  </data>
   <data name="Adapter statistics are being collected. App statistics are currently disabled." xml:space="preserve">
     <value>Adapter-Statistiken werden erfasst. App-Statistiken sind derzeit deaktiviert.</value>
   </data>
@@ -643,9 +628,6 @@
   </data>
   <data name="Last adapter update {0}" xml:space="preserve">
     <value>Letztes Adapter-Update {0}</value>
-  </data>
-  <data name="Last app update {0}" xml:space="preserve">
-    <value>Letztes App-Update {0}</value>
   </data>
   <data name="Peak" xml:space="preserve">
     <value>Spitze</value>
@@ -716,17 +698,11 @@
   <data name="Started" xml:space="preserve">
     <value>Gestartet</value>
   </data>
-  <data name="Started {0}" xml:space="preserve">
-    <value>Gestartet {0}</value>
-  </data>
   <data name="Not started" xml:space="preserve">
     <value>Nicht gestartet</value>
   </data>
   <data name="Finished" xml:space="preserve">
     <value>Beendet</value>
-  </data>
-  <data name="Finished {0}" xml:space="preserve">
-    <value>Beendet {0}</value>
   </data>
   <data name="In progress" xml:space="preserve">
     <value>Läuft</value>
@@ -1036,12 +1012,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Clear custom date range" xml:space="preserve">
     <value>Benutzerdefinierten Zeitraum löschen</value>
   </data>
-  <data name="Apps to Hide…" xml:space="preserve">
-    <value>Auszublendende Apps…</value>
-  </data>
-  <data name="Apps to Hide ({0})…" xml:space="preserve">
-    <value>Auszublendende Apps ({0})…</value>
-  </data>
   <data name="VPN" xml:space="preserve">
     <value>VPN</value>
   </data>
@@ -1144,14 +1114,8 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool&apos;s full output." xml:space="preserve">
     <value>Wenn eine VPN-Verbindung fehlschlägt, kopiere dieses Protokoll und sende es — es erfasst die mitgelieferten Programme, ihre Architektur und die vollständige Ausgabe des Verbindungswerkzeugs.</value>
   </data>
-  <data name="When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." xml:space="preserve">
-    <value>Wenn aktiviert, werden VPN-/Tunnel-Adapter (utun, tun, tap, ipsec, ppp) aus den Summen ausgeschlossen. Loopback und AirDrop werden immer ausgeschlossen, da sie keinen Internetverkehr führen. Alle Adapter bleiben in der Adapterliste sichtbar.</value>
-  </data>
   <data name="Network Slice" xml:space="preserve">
     <value>Network Slice</value>
-  </data>
-  <data name="Who your Mac is talking to right now." xml:space="preserve">
-    <value>Mit wem dein Mac gerade spricht.</value>
   </data>
   <data name="Traffic Rate" xml:space="preserve">
     <value>Datenrate</value>
@@ -1197,9 +1161,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   </data>
   <data name="Back" xml:space="preserve">
     <value>Zurück</value>
-  </data>
-  <data name="{0} connections" xml:space="preserve">
-    <value>{0} Verbindungen</value>
   </data>
   <data name="Live view — traffic from the last few seconds." xml:space="preserve">
     <value>Live-Ansicht — Datenverkehr der letzten Sekunden.</value>
@@ -2275,6 +2236,294 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Disconnect it first, then import again." xml:space="preserve">
     <value>Trenne die Verbindung zuerst und importiere dann erneut.</value>
   </data>
+  <data name="Instrument" xml:space="preserve">
+    <value>Instrument</value>
+  </data>
+  <data name="Classic" xml:space="preserve">
+    <value>Klassisch</value>
+  </data>
+  <data name="Everything in one wide view" xml:space="preserve">
+    <value>Alles in einer breiten Ansicht</value>
+  </data>
+  <data name="One narrow column" xml:space="preserve">
+    <value>Eine schmale Spalte</value>
+  </data>
+  <data name="Last 60 seconds" xml:space="preserve">
+    <value>Letzte 60 Sekunden</value>
+  </data>
+  <data name="Last 60 seconds, peak ↓ {0} ↑ {1}" xml:space="preserve">
+    <value>Letzte 60 Sekunden, Spitze ↓ {0} ↑ {1}</value>
+  </data>
+  <data name="Since {0}" xml:space="preserve">
+    <value>Seit {0}</value>
+  </data>
+  <data name="Show all {0} networks" xml:space="preserve">
+    <value>Alle {0} Netzwerke anzeigen</value>
+  </data>
+  <data name="Show fewer" xml:space="preserve">
+    <value>Weniger anzeigen</value>
+  </data>
+  <data name="Close" xml:space="preserve">
+    <value>Schließen</value>
+  </data>
+  <data name="Startup" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Measurement" xml:space="preserve">
+    <value>Messung</value>
+  </data>
+  <data name="Updates and privacy" xml:space="preserve">
+    <value>Updates und Datenschutz</value>
+  </data>
+  <data name="Location" xml:space="preserve">
+    <value>Standort</value>
+  </data>
+  <data name="Privileged helper" xml:space="preserve">
+    <value>Privilegierter Helfer</value>
+  </data>
+  <data name="Totals" xml:space="preserve">
+    <value>Summen</value>
+  </data>
+  <data name="Drag to change the order in the main window." xml:space="preserve">
+    <value>Ziehen, um die Reihenfolge im Hauptfenster zu ändern.</value>
+  </data>
+  <data name="The Download and Upload summary and the menu bar use only the adapters switched on here." xml:space="preserve">
+    <value>Download- und Upload-Summe sowie die Menüleiste verwenden nur die hier eingeschalteten Adapter.</value>
+  </data>
+  <data name="Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." xml:space="preserve">
+    <value>Lässt utun, tun, tap, ipsec und ppp weg. Loopback und AirDrop zählen nie mit, da sie keinen Internetverkehr führen.</value>
+  </data>
+  <data name="Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." xml:space="preserve">
+    <value>Speichert stündliche und tägliche Summen für jeden Adapter. Standardmäßig aus, um zusätzliche Hintergrundarbeit und Energieverbrauch zu vermeiden.</value>
+  </data>
+  <data name="Samples per-app network usage in the background, which may increase energy use." xml:space="preserve">
+    <value>Misst die Netzwerknutzung pro App im Hintergrund, was den Energieverbrauch erhöhen kann.</value>
+  </data>
+  <data name="Proxy controller" xml:space="preserve">
+    <value>Proxy-Controller</value>
+  </data>
+  <data name="Apps that used bandwidth in the last 60 seconds" xml:space="preserve">
+    <value>Apps, die in den letzten 60 Sekunden Bandbreite genutzt haben</value>
+  </data>
+  <data name="Hidden apps" xml:space="preserve">
+    <value>Ausgeblendete Apps</value>
+  </data>
+  <data name="Main window view" xml:space="preserve">
+    <value>Ansicht des Hauptfensters</value>
+  </data>
+  <data name="Default" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Menu bar rates" xml:space="preserve">
+    <value>Raten in der Menüleiste</value>
+  </data>
+  <data name="Colors" xml:space="preserve">
+    <value>Farben</value>
+  </data>
+  <data name="Automatic uses the colors of the selected main window view." xml:space="preserve">
+    <value>„Automatisch“ verwendet die Farben der gewählten Hauptfenster-Ansicht.</value>
+  </data>
+  <data name="Menu bar indicators" xml:space="preserve">
+    <value>Anzeigen in der Menüleiste</value>
+  </data>
+  <data name="Menu bar preview" xml:space="preserve">
+    <value>Vorschau der Menüleiste</value>
+  </data>
+  <data name="Main window sections" xml:space="preserve">
+    <value>Abschnitte des Hauptfensters</value>
+  </data>
+  <data name="Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>Ziehen, um die Reihenfolge zu ändern. „Instrument“ füllt seine Spalten von oben nach unten. Jede Ansicht behält ihre eigene Reihenfolge. Ein hier umgeschalteter Abschnitt wird auch in seinem eigenen Bereich umgeschaltet.</value>
+  </data>
+  <data name="Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>Ziehen, um die Reihenfolge zu ändern. Jede Ansicht behält ihre eigene Reihenfolge. Ein hier umgeschalteter Abschnitt wird auch in seinem eigenen Bereich umgeschaltet.</value>
+  </data>
+  <data name="Drag to reorder" xml:space="preserve">
+    <value>Zum Umsortieren ziehen</value>
+  </data>
+  <data name="Automatic" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="Custom" xml:space="preserve">
+    <value>Eigene</value>
+  </data>
+  <data name="Green" xml:space="preserve">
+    <value>Grün</value>
+  </data>
+  <data name="Blue" xml:space="preserve">
+    <value>Blau</value>
+  </data>
+  <data name="Orange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="Red" xml:space="preserve">
+    <value>Rot</value>
+  </data>
+  <data name="Yellow" xml:space="preserve">
+    <value>Gelb</value>
+  </data>
+  <data name="Teal" xml:space="preserve">
+    <value>Blaugrün</value>
+  </data>
+  <data name="Purple" xml:space="preserve">
+    <value>Lila</value>
+  </data>
+  <data name="Pink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="White" xml:space="preserve">
+    <value>Weiß</value>
+  </data>
+  <data name="Black" xml:space="preserve">
+    <value>Schwarz</value>
+  </data>
+  <data name="Rename “{0}”" xml:space="preserve">
+    <value>„{0}“ umbenennen</value>
+  </data>
+  <data name="Quiet" xml:space="preserve">
+    <value>Ruhig</value>
+  </data>
+  <data name="Tiles" xml:space="preserve">
+    <value>Kacheln</value>
+  </data>
+  <data name="One column, details fold away" xml:space="preserve">
+    <value>Eine Spalte, Details klappen ein</value>
+  </data>
+  <data name="Glance first, open what you need" xml:space="preserve">
+    <value>Erst der Überblick, Details auf Klick</value>
+  </data>
+  <data name="of {0}" xml:space="preserve">
+    <value>von {0}</value>
+  </data>
+  <data name="{0} nearby" xml:space="preserve">
+    <value>{0} in der Nähe</value>
+  </data>
+  <data name="Month" xml:space="preserve">
+    <value>Monat</value>
+  </data>
+  <data name="Profile" xml:space="preserve">
+    <value>Profil</value>
+  </data>
+  <data name="Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." xml:space="preserve">
+    <value>Ziehen, um die Reihenfolge zu ändern. „Kacheln“ setzt kleine Abschnitte nebeneinander, daher kann einer nach oben rücken, um eine Reihe zu füllen. Jede Ansicht behält ihre eigene Reihenfolge. Ein hier umgeschalteter Abschnitt wird auch in seinem eigenen Bereich umgeschaltet.</value>
+  </data>
+  <data name="Down" xml:space="preserve">
+    <value>Download</value>
+  </data>
+  <data name="Up" xml:space="preserve">
+    <value>Upload</value>
+  </data>
+  <data name="Sort by {0}" xml:space="preserve">
+    <value>Nach {0} sortieren</value>
+  </data>
+  <data name="at {0}" xml:space="preserve">
+    <value>um {0}</value>
+  </data>
+  <data name="on {0}" xml:space="preserve">
+    <value>am {0}</value>
+  </data>
+  <data name="in {0}" xml:space="preserve">
+    <value>im {0}</value>
+  </data>
+  <data name="Last app update {0}, sampled every {1}" xml:space="preserve">
+    <value>Letztes App-Update {0}, erfasst alle {1}</value>
+  </data>
+  <data name="{0} more" xml:space="preserve">
+    <value>{0} weitere</value>
+  </data>
+  <data name="Average {0} per minute" xml:space="preserve">
+    <value>Durchschnitt {0} pro Minute</value>
+  </data>
+  <data name="Average {0} per hour" xml:space="preserve">
+    <value>Durchschnitt {0} pro Stunde</value>
+  </data>
+  <data name="Average {0} per day" xml:space="preserve">
+    <value>Durchschnitt {0} pro Tag</value>
+  </data>
+  <data name="Average {0} per month" xml:space="preserve">
+    <value>Durchschnitt {0} pro Monat</value>
+  </data>
+  <data name="Traffic rate, last 4 minutes" xml:space="preserve">
+    <value>Datenrate, letzte 4 Minuten</value>
+  </data>
+  <data name="Now" xml:space="preserve">
+    <value>Jetzt</value>
+  </data>
+  <data name="Connections" xml:space="preserve">
+    <value>Verbindungen</value>
+  </data>
+  <data name="{0} more hosts" xml:space="preserve">
+    <value>{0} weitere Hosts</value>
+  </data>
+  <data name="{0} more services" xml:space="preserve">
+    <value>{0} weitere Dienste</value>
+  </data>
+  <data name="{0} more apps" xml:space="preserve">
+    <value>{0} weitere Apps</value>
+  </data>
+  <data name="Click a host, service or app to see only its connections" xml:space="preserve">
+    <value>Host, Dienst oder App anklicken, um nur deren Verbindungen zu sehen</value>
+  </data>
+  <data name="Show all connections" xml:space="preserve">
+    <value>Alle Verbindungen anzeigen</value>
+  </data>
+  <data name="Show all" xml:space="preserve">
+    <value>Alle anzeigen</value>
+  </data>
+  <data name="Show lists" xml:space="preserve">
+    <value>Listen anzeigen</value>
+  </data>
+  <data name="1 connection" xml:space="preserve">
+    <value>1 Verbindung</value>
+  </data>
+  <data name="{0} connections" xml:space="preserve">
+    <value>{0} Verbindungen</value>
+  </data>
+  <data name="1 connection of this host" xml:space="preserve">
+    <value>1 Verbindung dieses Hosts</value>
+  </data>
+  <data name="{0} connections of this host" xml:space="preserve">
+    <value>{0} Verbindungen dieses Hosts</value>
+  </data>
+  <data name="1 connection of this service" xml:space="preserve">
+    <value>1 Verbindung dieses Dienstes</value>
+  </data>
+  <data name="{0} connections of this service" xml:space="preserve">
+    <value>{0} Verbindungen dieses Dienstes</value>
+  </data>
+  <data name="1 connection of this app" xml:space="preserve">
+    <value>1 Verbindung dieser App</value>
+  </data>
+  <data name="{0} connections of this app" xml:space="preserve">
+    <value>{0} Verbindungen dieser App</value>
+  </data>
+  <data name="Since opening {0}" xml:space="preserve">
+    <value>Seit dem Öffnen {0}</value>
+  </data>
+  <data name="Paused at {0}" xml:space="preserve">
+    <value>Angehalten um {0}</value>
+  </data>
+  <data name="Measuring since {0} ({1})" xml:space="preserve">
+    <value>Messung seit {0} ({1})</value>
+  </data>
+  <data name="This test, {0}" xml:space="preserve">
+    <value>Dieser Test, {0}</value>
+  </data>
+  <data name="Last test" xml:space="preserve">
+    <value>Letzter Test</value>
+  </data>
+  <data name="Last {0} tests" xml:space="preserve">
+    <value>Letzte {0} Tests</value>
+  </data>
+  <data name="Average {0}" xml:space="preserve">
+    <value>Schnitt {0}</value>
+  </data>
+  <data name="Best {0}" xml:space="preserve">
+    <value>Bestwert {0}</value>
+  </data>
+  <data name="Duration" xml:space="preserve">
+    <value>Dauer</value>
+  </data>
   <data name="&apos;{0}&apos; already exists." xml:space="preserve">
     <value>„{0}“ ist bereits vorhanden.</value>
   </data>
@@ -2338,20 +2587,11 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="At most {0} servers." xml:space="preserve">
     <value>Höchstens {0} Server.</value>
   </data>
-  <data name="Automatic" xml:space="preserve">
-    <value>Automatisch</value>
-  </data>
   <data name="Beside the clock, with room for full units. Windows offers no supported way to do this, so it is best effort — NetFluss falls back to the notification area if the taskbar moves out from under it." xml:space="preserve">
     <value>Neben der Uhr, mit Platz für vollständige Einheiten. Windows bietet dafür keinen offiziellen Weg, daher geschieht dies nach bestem Bemühen — NetFluss weicht in den Infobereich aus, wenn sich die Taskleiste verändert.</value>
   </data>
-  <data name="Black" xml:space="preserve">
-    <value>Schwarz</value>
-  </data>
   <data name="Blank server address." xml:space="preserve">
     <value>Leere Serveradresse.</value>
-  </data>
-  <data name="Blue" xml:space="preserve">
-    <value>Blau</value>
   </data>
   <data name="Buy me a coffee" xml:space="preserve">
     <value>Spendier mir einen Kaffee</value>
@@ -2410,9 +2650,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Dashboard Basic" xml:space="preserve">
     <value>Dashboard Basis</value>
   </data>
-  <data name="Default" xml:space="preserve">
-    <value>Standard</value>
-  </data>
   <data name="Delete history" xml:space="preserve">
     <value>Verlauf löschen</value>
   </data>
@@ -2440,9 +2677,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Download…" xml:space="preserve">
     <value>Herunterladen…</value>
   </data>
-  <data name="Drag to reorder" xml:space="preserve">
-    <value>Zum Umsortieren ziehen</value>
-  </data>
   <data name="Drag to reorder sections in the popover. Toggling a row mirrors the corresponding setting on the DNS, Wi-Fi, Top Apps and Statistics pages." xml:space="preserve">
     <value>Ziehe die Abschnitte, um sie im Popover umzusortieren. Das Ein- und Ausschalten einer Zeile entspricht der jeweiligen Einstellung auf den Seiten DNS, WLAN, Top-Apps und Statistiken.</value>
   </data>
@@ -2469,9 +2703,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   </data>
   <data name="Give the preset at least one server." xml:space="preserve">
     <value>Gib der Vorlage mindestens einen Server.</value>
-  </data>
-  <data name="Green" xml:space="preserve">
-    <value>Grün</value>
   </data>
   <data name="Hidden apps stay out of Top Apps and the statistics lists. Pick one that used the network in the last minute, or type its name." xml:space="preserve">
     <value>Ausgeblendete Apps erscheinen weder in den Top-Apps noch in den Statistiklisten. Wähle eine App, die in der letzten Minute das Netzwerk genutzt hat, oder gib ihren Namen ein.</value>
@@ -2617,14 +2848,8 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Open…" xml:space="preserve">
     <value>Öffnen…</value>
   </data>
-  <data name="Orange" xml:space="preserve">
-    <value>Orange</value>
-  </data>
   <data name="Password for “{0}”" xml:space="preserve">
     <value>Passwort für „{0}“</value>
-  </data>
-  <data name="Pink" xml:space="preserve">
-    <value>Pink</value>
   </data>
   <data name="Pinned networks stay at the top of the list, and stay listed as “Not available” while out of range. Pin one with the pin button in the popover." xml:space="preserve">
     <value>Angeheftete Netzwerke stehen oben in der Liste und bleiben als „Nicht verfügbar“ gelistet, wenn sie außer Reichweite sind. Hefte eines mit der Stecknadel im Popover an.</value>
@@ -2637,9 +2862,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   </data>
   <data name="Preview" xml:space="preserve">
     <value>Vorschau</value>
-  </data>
-  <data name="Purple" xml:space="preserve">
-    <value>Lila</value>
   </data>
   <data name="Recent results saved on this PC. Add notes to remember the exact place." xml:space="preserve">
     <value>Letzte Ergebnisse, auf diesem PC gespeichert. Füge Notizen hinzu, um dir den genauen Ort zu merken.</value>
@@ -2746,9 +2968,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Taskbar and widget layout" xml:space="preserve">
     <value>Layout von Taskleiste und Widget</value>
   </data>
-  <data name="Teal" xml:space="preserve">
-    <value>Blaugrün</value>
-  </data>
   <data name="Text size" xml:space="preserve">
     <value>Textgröße</value>
   </data>
@@ -2809,9 +3028,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Top download and upload apps come from Windows&apos; own data usage records — the numbers behind Settings → Network &amp; internet → Data usage. It costs nothing to keep on, goes back to before NetFluss was installed, and is updated by Windows about once an hour." xml:space="preserve">
     <value>Die Top-Download- und -Upload-Apps stammen aus der Datennutzungserfassung von Windows — den Zahlen hinter Einstellungen → Netzwerk und Internet → Datennutzung. Das kostet nichts, reicht bis vor die Installation von NetFluss zurück und wird von Windows etwa stündlich aktualisiert.</value>
   </data>
-  <data name="Totals" xml:space="preserve">
-    <value>Summen</value>
-  </data>
   <data name="Turn on statistics" xml:space="preserve">
     <value>Statistiken einschalten</value>
   </data>
@@ -2860,9 +3076,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   <data name="Which public address to show. Looked up via ipify.org." xml:space="preserve">
     <value>Welche öffentliche Adresse angezeigt wird. Ermittelt über ipify.org.</value>
   </data>
-  <data name="White" xml:space="preserve">
-    <value>Weiß</value>
-  </data>
   <data name="Who your PC is talking to right now." xml:space="preserve">
     <value>Mit wem dein PC gerade kommuniziert.</value>
   </data>
@@ -2886,9 +3099,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   </data>
   <data name="Write &apos;{0}&apos; as &apos;{1}&apos;." xml:space="preserve">
     <value>Schreibe „{0}“ als „{1}“.</value>
-  </data>
-  <data name="Yellow" xml:space="preserve">
-    <value>Gelb</value>
   </data>
   <data name="Your taskbar is dark. Shown at each display scaling." xml:space="preserve">
     <value>Deine Taskleiste ist dunkel. Dargestellt in jeder Anzeigeskalierung.</value>
@@ -2997,9 +3207,6 @@ Es wird kein Netzwerkverkehr gesendet — nur lokale Zähler von Ihrem Mac werde
   </data>
   <data name="Leave empty to use Windows&apos; own check. An address of your own is asked directly; a redirect counts as a login page." xml:space="preserve">
     <value>Leer lassen, um die Prüfung von Windows zu verwenden. Eine eigene Adresse wird direkt abgefragt; eine Weiterleitung gilt als Anmeldeseite.</value>
-  </data>
-  <data name="Red" xml:space="preserve">
-    <value>Rot</value>
   </data>
   <data name="Show active resolver on the taskbar" xml:space="preserve">
     <value>Aktiven DNS-Resolver in der Taskleiste anzeigen</value>

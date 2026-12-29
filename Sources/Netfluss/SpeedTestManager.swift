@@ -35,7 +35,11 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
     @Published private(set) var startedAt: Date?
     @Published private(set) var finishedAt: Date?
     @Published private(set) var history: [SpeedTestResult]
-    @Published var isHistoryPresented = false
+    /// Of the running test. Cloudflare's switches between download and upload, but
+    /// what is done stays done.
+    @Published private(set) var progress = 0.0
+    /// Of the running test, or of the last one.
+    @Published private(set) var samples: [SpeedTestSample] = []
 
     private struct PendingRun {
         let runID: Int
@@ -52,16 +56,19 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
     }
 
     private let monitor: NetworkMonitor
+    private let defaults: UserDefaults
     private let webView: WKWebView
     private let resourceServer: SpeedTestResourceServer?
     private var pendingRun: PendingRun?
-    private var activeRunID = 0
+    private(set) var activeRunID = 0
     private let bridgeName = "speedTestBridge"
     private let maxHistoryCount = 30
 
-    init(monitor: NetworkMonitor) {
+    /// `defaults`: where the history is kept.
+    init(monitor: NetworkMonitor, defaults: UserDefaults = .standard) {
         self.monitor = monitor
-        self.history = Self.loadHistory(from: .standard, key: Self.historyKey)
+        self.defaults = defaults
+        self.history = Self.loadHistory(from: defaults, key: Self.historyKey)
 
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = .nonPersistent()
@@ -84,16 +91,7 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
     }
 
     func startWithSelectedProvider() {
-        isHistoryPresented = false
         start(provider: selectedProvider, bypassConsent: false)
-    }
-
-    func presentHistory() {
-        isHistoryPresented = true
-    }
-
-    func dismissHistory() {
-        isHistoryPresented = false
     }
 
     func note(for resultID: UUID) -> String {
@@ -133,31 +131,7 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
     }
 
     private func start(provider: SpeedTestProvider, bypassConsent: Bool) {
-        activeProvider = provider
-        lastErrorMessage = nil
-        result = nil
-        currentDownloadMbps = nil
-        currentUploadMbps = nil
-        currentLatencyMs = nil
-        currentJitterMs = nil
-        serverName = nil
-        serverLocation = nil
-        startedAt = nil
-        finishedAt = nil
-
-        if provider == .mlab && !bypassConsent && !UserDefaults.standard.bool(forKey: "speedTestMLabConsentAccepted") {
-            isAwaitingMLabConsent = true
-            phase = .consentRequired
-            phaseDetail = "M-Lab publishes measurement data publicly, so NetFluss asks for consent before the first test."
-            return
-        }
-
-        isAwaitingMLabConsent = false
-        phase = .preparing
-        phaseDetail = provider == .mlab ? "Preparing the M-Lab test..." : "Preparing the Cloudflare test..."
-        startedAt = Date()
-        finishedAt = nil
-        activeRunID += 1
+        guard prepare(provider: provider, bypassConsent: bypassConsent) else { return }
 
         let requestURL: URL
         do {
@@ -181,6 +155,37 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
 
         webView.stopLoading()
         webView.load(URLRequest(url: requestURL))
+    }
+
+    /// Clears what the last test left. `false` if M-Lab's consent is needed first.
+    func prepare(provider: SpeedTestProvider, bypassConsent: Bool, at date: Date = Date()) -> Bool {
+        activeProvider = provider
+        lastErrorMessage = nil
+        result = nil
+        currentDownloadMbps = nil
+        currentUploadMbps = nil
+        currentLatencyMs = nil
+        currentJitterMs = nil
+        serverName = nil
+        serverLocation = nil
+        startedAt = nil
+        finishedAt = nil
+        samples = []
+
+        if provider == .mlab && !bypassConsent && !UserDefaults.standard.bool(forKey: "speedTestMLabConsentAccepted") {
+            isAwaitingMLabConsent = true
+            phase = .consentRequired
+            phaseDetail = "M-Lab publishes measurement data publicly, so NetFluss asks for consent before the first test."
+            return false
+        }
+
+        isAwaitingMLabConsent = false
+        phase = .preparing
+        phaseDetail = provider == .mlab ? "Preparing the M-Lab test..." : "Preparing the Cloudflare test..."
+        progress = phase.progress
+        startedAt = date
+        activeRunID += 1
+        return true
     }
 
     private func makeLaunchScript(runID: Int) -> String? {
@@ -230,6 +235,15 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
         }
     }
 
+    /// The speed of the direction that is being tested.
+    private func recordSample(at date: Date) {
+        let isDownload = phase == .testingDownload
+        guard isDownload || phase == .testingUpload, let startedAt,
+              let mbps = isDownload ? currentDownloadMbps : currentUploadMbps
+        else { return }
+        samples.append(SpeedTestSample(seconds: date.timeIntervalSince(startedAt), isDownload: isDownload, mbps: mbps))
+    }
+
     private func applyPhase(_ rawValue: String?, detail: String?) {
         switch rawValue {
         case "discoveringServer":
@@ -245,6 +259,8 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
         default:
             break
         }
+
+        progress = max(progress, phase.progress)
 
         if let detail, !detail.isEmpty {
             phaseDetail = detail
@@ -364,7 +380,7 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
         let encoder = JSONEncoder()
         encoder.dateEncodingStrategy = .iso8601
         guard let data = try? encoder.encode(history) else { return }
-        UserDefaults.standard.set(data, forKey: Self.historyKey)
+        defaults.set(data, forKey: Self.historyKey)
     }
 
     private static func loadHistory(from defaults: UserDefaults, key: String) -> [SpeedTestResult] {
@@ -380,9 +396,13 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
     }
 
     func userContentController(_ userContentController: WKUserContentController, didReceive message: WKScriptMessage) {
+        guard message.name == bridgeName, let payload = message.body as? [String: Any] else { return }
+        receive(payload, at: Date())
+    }
+
+    /// What the test page reports.
+    func receive(_ payload: [String: Any], at date: Date) {
         guard
-            message.name == bridgeName,
-            let payload = message.body as? [String: Any],
             let runID = doubleValue(payload["runId"]).map(Int.init),
             runID == activeRunID,
             let messageType = BridgeMessage(rawValue: payload["type"] as? String ?? "")
@@ -398,6 +418,7 @@ final class SpeedTestManager: NSObject, ObservableObject, WKNavigationDelegate, 
             updateServer(from: payload)
             updateMetrics(from: payload)
             applyPhase(payload["phase"] as? String, detail: payload["detail"] as? String)
+            recordSample(at: date)
         case .result:
             handleResult(payload)
         case .error:

@@ -74,9 +74,13 @@ func resolvedAccentNSColor(selection: String, customHex: String, fallback: NSCol
     return accentNSColor(named: selection) ?? fallback
 }
 
+/// Colour setting that takes the colour of the selected main window view. Any
+/// name `accentNSColor` doesn't know falls back to the theme the same way.
+let automaticAccentID = "automatic"
+
 func downloadAccentColor(for theme: AppTheme) -> Color {
     resolvedAccentColor(
-        selection: UserDefaults.standard.string(forKey: "downloadColor") ?? "blue",
+        selection: UserDefaults.standard.string(forKey: "downloadColor") ?? automaticAccentID,
         customHex: UserDefaults.standard.string(forKey: "downloadColorHex") ?? "",
         fallback: theme.downloadColor
     )
@@ -84,10 +88,26 @@ func downloadAccentColor(for theme: AppTheme) -> Color {
 
 func uploadAccentColor(for theme: AppTheme) -> Color {
     resolvedAccentColor(
-        selection: UserDefaults.standard.string(forKey: "uploadColor") ?? "green",
+        selection: UserDefaults.standard.string(forKey: "uploadColor") ?? automaticAccentID,
         customHex: UserDefaults.standard.string(forKey: "uploadColorHex") ?? "",
         fallback: theme.uploadColor
     )
+}
+
+/// For the statistics and the Network Slice: white and black are choices for the
+/// menu bar and would vanish in a window.
+func legibleDownloadColor() -> Color {
+    legible(downloadAccentColor(for: .current), fallback: AppTheme.current.downloadColor)
+}
+
+func legibleUploadColor() -> Color {
+    legible(uploadAccentColor(for: .current), fallback: AppTheme.current.uploadColor)
+}
+
+private func legible(_ color: Color, fallback: Color) -> Color {
+    guard let rgb = NSColor(color).usingColorSpace(.deviceRGB) else { return fallback }
+    let luminance = 0.2126 * rgb.redComponent + 0.7152 * rgb.greenComponent + 0.0722 * rgb.blueComponent
+    return luminance > 0.92 || luminance < 0.10 ? fallback : color
 }
 
 private func accentNSColor(named name: String) -> NSColor? {
@@ -95,6 +115,7 @@ private func accentNSColor(named name: String) -> NSColor? {
     case "green":  return .systemGreen
     case "blue":   return .systemBlue
     case "orange": return .systemOrange
+    case "red":    return .systemRed
     case "yellow": return .systemYellow
     case "teal":   return .systemTeal
     case "purple": return .systemPurple
@@ -103,6 +124,93 @@ private func accentNSColor(named name: String) -> NSColor? {
     case "black":  return .black
     case "system": return .labelColor
     default:       return nil
+    }
+}
+
+// MARK: - Palette
+
+/// The colours of the main window views, except Classic, and of the settings
+/// window. Each one follows the light or dark appearance of whatever it is drawn
+/// into.
+enum Palette {
+    static let background = dynamic(light: 0xFAFCFC, dark: 0x12181A)
+    static let ink = dynamic(light: 0x162024, dark: 0xEAF0F0)
+    static let secondary = dynamic(light: 0x55666A, dark: 0x9AA9AC)
+    static let line = dynamic(light: 0xE0E7E9, dark: 0x242F32)
+    static let graphLine = dynamic(light: 0xD0DBDD, dark: 0x33424A)
+    static let accent = dynamic(light: 0x0B7A7B, dark: 0x45C4BE)
+    static let amber = dynamic(light: 0xA85B08, dark: 0xF0A94B)
+    static let red = dynamic(light: 0xB4362C, dark: 0xEE8A80)
+    static let track = dynamic(light: 0xDFE7E9, dark: 0x263236)
+    static let bar = dynamic(light: 0xF1F5F5, dark: 0x171F22)
+    static let control = dynamic(light: 0xFFFFFF, dark: 0x1D272A)
+    static let controlBorder = dynamic(light: 0xD0DADC, dark: 0x364448)
+    static let iconButton = dynamic(light: 0xE8EFF0, dark: 0x1E292C)
+    static let selection = dynamic(light: 0xE1F0EF, dark: 0x1B2F31)
+    static let route = dynamic(light: 0x9CC9C7, dark: 0x35575A)
+    static let faint = dynamic(light: 0xC6D2D4, dark: 0x3A494D)
+    static let marker = dynamic(light: 0x8C999B, dark: 0x6F8286)
+    // The settings window
+    static let window = dynamic(light: 0xF5F8F8, dark: 0x12181A)
+    static let card = dynamic(light: 0xFFFFFF, dark: 0x171F22)
+    static let field = dynamic(light: 0xEDF2F3, dark: 0x1F2A2D)
+    static let segments = dynamic(light: 0xE6ECEE, dark: 0x0F1517)
+    static let selectedSegment = dynamic(light: 0xFFFFFF, dark: 0x34454A)
+    static let switchOn = dynamic(light: 0x0B7A7B, dark: 0x2FA8A2)
+    static let switchOff = dynamic(light: 0xAEBBBE, dark: 0x4A595D)
+    static let knob = dynamic(light: 0xFFFFFF, dark: 0xF6FAFA)
+    static let grip = dynamic(light: 0x7C8A8C, dark: 0x7F9094)
+    /// Text and symbols on top of `accent`.
+    static let onAccent = dynamic(light: 0xFFFFFF, dark: 0x0E1415)
+
+    /// The Tiles view: raised tiles on a darker ground, and a deep green header
+    /// that is the same in light and dark.
+    enum Tiles {
+        static let background = dynamic(light: 0xE6EDEE, dark: 0x121819)
+        static let tile = dynamic(light: 0xFFFFFF, dark: 0x1F292C)
+        static let line = dynamic(light: 0xE3EAEB, dark: 0x2E3A3D)
+        static let selection = dynamic(light: 0xDFF0EF, dark: 0x1E3B3C)
+        static let button = dynamic(light: 0xE6EDEE, dark: 0x2E3A3D)
+        static let chipOff = dynamic(light: 0xDCE5E6, dark: 0x334145)
+        static let route = dynamic(light: 0x9CC9C7, dark: 0x35696A)
+        static let header = dynamic(light: 0x0D4B4F, dark: 0x0D4B4F)
+        static let headerButton = dynamic(light: 0x1F5C60, dark: 0x1F5C60)
+        static let headerSecondary = dynamic(light: 0xC5DEDD, dark: 0xC5DEDD)
+        static let headerLine = dynamic(light: 0x3B7478, dark: 0x3B7478)
+        static let mint = dynamic(light: 0x86E3DB, dark: 0x86E3DB)
+    }
+
+    static func dynamic(light: UInt32, dark: UInt32) -> Color {
+        Color(nsColor: dynamicNSColor(light: light, dark: dark))
+    }
+
+    static func dynamicNSColor(light: UInt32, dark: UInt32) -> NSColor {
+        let lightColor = NSColor(rgb: light)
+        let darkColor = NSColor(rgb: dark)
+        return NSColor(name: nil) { appearance in
+            appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? darkColor : lightColor
+        }
+    }
+}
+
+extension NSColor {
+    convenience init(rgb: UInt32) {
+        self.init(
+            srgbRed: CGFloat((rgb >> 16) & 0xFF) / 255,
+            green: CGFloat((rgb >> 8) & 0xFF) / 255,
+            blue: CGFloat(rgb & 0xFF) / 255,
+            alpha: 1
+        )
+    }
+
+    /// The fixed colour this one shows in dark mode, for the menu bar styles that
+    /// draw on a dark capsule whatever the appearance is.
+    var darkVariant: NSColor {
+        var resolved = self
+        NSAppearance(named: .darkAqua)?.performAsCurrentDrawingAppearance {
+            resolved = usingColorSpace(.sRGB) ?? self
+        }
+        return resolved
     }
 }
 
@@ -130,6 +238,55 @@ struct AppTheme: Identifiable, Equatable {
         textSecondary: nil,
         isDark: false
     )
+
+    static let instrument = AppTheme(
+        id: "instrument",
+        displayName: "Instrument",
+        downloadColor: Palette.accent,
+        uploadColor: Palette.amber,
+        backgroundColor: Palette.background,
+        cardColor: nil,
+        textPrimary: Palette.ink,
+        textSecondary: Palette.secondary,
+        isDark: false
+    )
+
+    /// Quiet and Tiles: colour for download only.
+    static let quiet = AppTheme(
+        id: "quiet",
+        displayName: "Quiet",
+        downloadColor: Palette.accent,
+        uploadColor: Palette.ink,
+        backgroundColor: Palette.background,
+        cardColor: nil,
+        textPrimary: Palette.ink,
+        textSecondary: Palette.secondary,
+        isDark: false
+    )
+
+    /// On the dark header of Tiles.
+    static let tilesHeader = AppTheme(
+        id: "tilesHeader",
+        displayName: "Tiles",
+        downloadColor: Palette.Tiles.mint,
+        uploadColor: .white,
+        backgroundColor: Palette.Tiles.header,
+        cardColor: nil,
+        textPrimary: .white,
+        textSecondary: Palette.Tiles.headerSecondary,
+        isDark: true
+    )
+
+    /// The theme of the selected main window view.
+    static var current: AppTheme { forStyle(.current) }
+
+    static func forStyle(_ style: MainWindowStyle) -> AppTheme {
+        switch style {
+        case .instrument: return .instrument
+        case .quiet, .tiles: return .quiet
+        case .classic: return .system
+        }
+    }
 
     static let dracula = AppTheme(
         id: "dracula",

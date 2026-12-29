@@ -78,10 +78,12 @@ final class StatisticsManager: ObservableObject {
     private var currentRange: StatisticsRange = .last24Hours
     private var currentCustomStart: Date?
     private var currentCustomEnd: Date?
+    private var reportToken = 0
 
-    init(monitor: NetworkMonitor) {
+    /// `archiveURL` is for tests, which must not open the user's statistics.
+    init(monitor: NetworkMonitor, archiveURL: URL? = nil) {
         self.monitor = monitor
-        self.store = StatisticsStore(url: Self.storageURL())
+        self.store = StatisticsStore(url: archiveURL ?? Self.storageURL())
 
         monitor.$adapters
             .receive(on: DispatchQueue.main)
@@ -157,6 +159,8 @@ final class StatisticsManager: ObservableObject {
         currentCustomStart = nil
         currentCustomEnd = nil
         isLoading = true
+        reportToken &+= 1
+        let token = reportToken
 
         let customAdapterNames = Self.loadAdapterNames()
         let hiddenApps = Set(UserDefaults.standard.stringArray(forKey: "hiddenApps") ?? [])
@@ -172,6 +176,8 @@ final class StatisticsManager: ObservableObject {
                 excludeTunnels: excludeTunnels
             )
             await MainActor.run {
+                // Another range may have been chosen meanwhile.
+                guard token == self.reportToken else { return }
                 self.report = report
                 self.isLoading = false
             }
@@ -182,6 +188,8 @@ final class StatisticsManager: ObservableObject {
         currentCustomStart = customStart
         currentCustomEnd = customEnd
         isLoading = true
+        reportToken &+= 1
+        let token = reportToken
 
         let customAdapterNames = Self.loadAdapterNames()
         let hiddenApps = Set(UserDefaults.standard.stringArray(forKey: "hiddenApps") ?? [])
@@ -198,6 +206,8 @@ final class StatisticsManager: ObservableObject {
                 excludeTunnels: excludeTunnels
             )
             await MainActor.run {
+                // Another range may have been chosen meanwhile.
+                guard token == self.reportToken else { return }
                 self.report = report
                 self.isLoading = false
             }
@@ -621,3 +631,12 @@ final class StatisticsManager: ObservableObject {
         ProcessInfo.processInfo.environment["NETFLUSS_SAMPLE_STATISTICS"] == "1"
     }
 }
+
+#if DEBUG
+extension StatisticsManager {
+    /// Puts sample data on screen for the window snapshots.
+    func show(usageSummary: StatisticsUsageSummary) {
+        self.usageSummary = usageSummary
+    }
+}
+#endif

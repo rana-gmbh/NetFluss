@@ -15,26 +15,18 @@ struct SettingsTransferControls: View {
     }
 
     var body: some View {
-        HStack(spacing: 8) {
-            Button {
-                exporting = true
-            } label: {
-                LText("Export Settings…")
-            }
-            Button(action: chooseImportFile) {
-                LText("Import Settings…")
-            }
+        SettingsNote("Export your settings to a file and import them on another computer, Mac or Windows.")
+        SettingsButtons {
+            Button { exporting = true } label: { LText("Export Settings…") }
+            Button(action: chooseImportFile) { LText("Import Settings…") }
         }
-        Text(L10n.text("Export your settings to a file and import them on another computer, Mac or Windows."))
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
-            .sheet(isPresented: $exporting) {
-                SettingsExportSheet { exporting = false }
-            }
-            .sheet(item: $importing) { request in
-                SettingsImportSheet(request: request) { importing = nil }
-            }
+        .buttonStyle(SettingsButtonStyle())
+        .sheet(isPresented: $exporting) {
+            SettingsExportSheet { exporting = false }
+        }
+        .sheet(item: $importing) { request in
+            SettingsImportSheet(request: request) { importing = nil }
+        }
     }
 
     static var fileType: UTType {

@@ -25,9 +25,7 @@
 "Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list." = "utun、tun、tap、ipsec、ppp 等隧道适配器会从总计中排除，但仍显示在适配器列表中。";
 "Statistics" = "统计";
 "Collect historical statistics" = "收集历史统计";
-"Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." = "默认关闭，以避免额外后台工作和耗电。启用后，NetFluss 会保存适配器的小时和每日汇总，并可选择分析 App 流量。";
 "Collect app statistics" = "收集 App 统计";
-"App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." = "App 统计默认开启，可能会增加耗电，因为 NetFluss 会在后台定期采样每个 App 的网络使用量。";
 "Appearance" = "外观";
 "Upload arrow ↑" = "上传箭头 ↑";
 "Download arrow ↓" = "下载箭头 ↓";
@@ -102,7 +100,6 @@
 "To" = "到";
 "Cancel" = "取消";
 "Apply" = "应用";
-"Change" = "更改";
 "Done" = "完成";
 "Save" = "保存";
 "Clear" = "清除";
@@ -160,7 +157,6 @@
 "Queries your OPNsense router via its REST API over HTTPS. Auto uses the current default gateway. If the web interface uses plain HTTP or a different port, enter the full URL (e.g. http://192.168.1.1 or https://192.168.1.1:8443). Requires an API key and secret configured in OPNsense." = "通过 HTTPS 调用 REST API 查询你的 OPNsense 路由器。自动模式使用当前默认网关。如果网页界面仅使用 HTTP 或其他端口，请输入完整 URL（例如 http://192.168.1.1 或 https://192.168.1.1:8443）。需要在 OPNsense 中配置 API 密钥和密文。";
 "Queries your OpenWRT router via ubus JSON-RPC over HTTPS. Auto uses the current default gateway, which may be the wrong router on dual-router setups. Set a fixed OpenWRT IP or URL if needed — for plain HTTP, enter http://<IP>. Requires the router's admin credentials and the uhttpd-mod-ubus package." = "通过 HTTPS 使用 ubus JSON-RPC 查询你的 OpenWRT 路由器。自动模式使用当前默认网关，在双路由器环境中可能不是正确的路由器。如有需要，请设置固定的 OpenWRT IP 或 URL；如需纯 HTTP，请输入 http://<IP>。需要路由器的管理员凭据以及 uhttpd-mod-ubus 软件包。";
 "Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller." = "通过本地 API（HTTPS）查询 UniFi 网关。需要 UniFi 控制器上的本地管理员账户。";
-"Recent results saved on this Mac. Add notes to remember the exact place." = "保存在这台 Mac 上的最近结果。添加备注以记住具体地点。";
 "Release Notes ↗" = "发布说明 ↗";
 "Release Page ↗" = "发布页面 ↗";
 "Released under the" = "遵循";
@@ -192,14 +188,12 @@
 "Not enough statistics yet" = "统计数据还不够";
 "Statistics collection is off" = "统计收集已关闭";
 "Previewing generated sample statistics for the last year. Live collection continues with your current preferences." = "正在预览过去一年的生成示例统计数据。实时收集会继续使用当前偏好设置。";
-"Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every %@." = "NetFluss 运行时会持续收集适配器统计数据。应用统计数据每 %@ 采样一次。";
 "Adapter statistics are being collected. App statistics are currently disabled." = "正在收集适配器统计数据。应用统计当前已禁用。";
 "Statistics collection is disabled in Preferences." = "统计收集已在偏好设置中禁用。";
 "Keep NetFluss running for a while and this view will fill in with adapter and app history." = "让 NetFluss 运行一段时间，此视图会显示适配器和应用历史记录。";
 "Enable statistics in Preferences to start collecting preset and custom date range network history." = "在偏好设置中启用统计，以开始收集预设和自定义日期范围的网络历史。";
 "Collecting since %@" = "自 %@ 起收集";
 "Last adapter update %@" = "上次适配器更新 %@";
-"Last app update %@" = "上次应用更新 %@";
 "Peak" = "峰值";
 "Avg" = "平均";
 "Last Hour" = "最近 1 小时";
@@ -223,10 +217,8 @@
 "Server" = "服务器";
 "Waiting for a server selection" = "正在等待选择服务器";
 "Started" = "已开始";
-"Started %@" = "已开始 %@";
 "Not started" = "未开始";
 "Finished" = "已完成";
-"Finished %@" = "已完成 %@";
 "In progress" = "进行中";
 "Notes" = "备注";
 "Error" = "错误";
@@ -334,8 +326,6 @@
 "Dashboard (basic)" = "仪表盘（基本）";
 "Clear custom date range" = "清除自定义日期范围";
 
-"Apps to Hide…" = "要隐藏的应用…";
-"Apps to Hide (%d)…" = "要隐藏的应用 (%d)…";
 
 
 /* VPN (v2.4) */
@@ -375,11 +365,9 @@
 "Copied to clipboard." = "已复制到剪贴板。";
 "If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output." = "如果 VPN 连接失败，请复制此日志并发送——它记录了内置工具、其架构以及连接工具的完整输出。";
 
-"When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." = "启用后，VPN/隧道适配器（utun、tun、tap、ipsec、ppp）将从总计中排除。回环和 AirDrop 始终被排除，因为它们不承载互联网流量。所有适配器仍会显示在适配器列表中。";
 
 // MARK: - Network Slice (2.5)
 "Network Slice" = "网络切片";
-"Who your Mac is talking to right now." = "你的 Mac 此刻正在与谁通信。";
 "Traffic Rate" = "流量速率";
 "Network Hosts" = "网络主机";
 "Services" = "服务";
@@ -397,7 +385,6 @@
 "Protocol" = "协议";
 "Service" = "服务";
 "Back" = "返回";
-"%d connections" = "%d 个连接";
 
 // MARK: - Network Slice hosts mode toggle (2.5)
 "Live view — traffic from the last few seconds." = "实时视图——最近几秒的流量。";
@@ -776,3 +763,99 @@
 "Unsupported profile type." = "不支持的配置类型。";
 "The profile's files are incomplete or unsafe." = "该配置的文件不完整或不安全。";
 "Disconnect it first, then import again." = "请先断开连接，然后重新导入。";
+"Instrument" = "仪表";
+"Classic" = "经典";
+"Everything in one wide view" = "宽视图，一览全部信息";
+"One narrow column" = "单列窄视图";
+"Last 60 seconds" = "最近 60 秒";
+"Last 60 seconds, peak ↓ %@ ↑ %@" = "最近 60 秒，峰值 ↓ %@ ↑ %@";
+"Since %@" = "自 %@ 起";
+"Show all %ld networks" = "显示全部 %ld 个网络";
+"Show fewer" = "收起";
+"Close" = "关闭";
+"Startup" = "启动";
+"Measurement" = "测量";
+"Updates and privacy" = "更新与隐私";
+"Location" = "位置";
+"Privileged helper" = "特权辅助工具";
+"Totals" = "总计";
+"Drag to change the order in the main window." = "拖动以更改主窗口中的顺序。";
+"The Download and Upload summary and the menu bar use only the adapters switched on here." = "下载/上传汇总和菜单栏只使用此处已开启的适配器。";
+"Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." = "不计入 utun、tun、tap、ipsec 和 ppp。回环和 AirDrop 从不计入，因为它们不承载互联网流量。";
+"Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." = "保存每个适配器的小时和每日总计。默认关闭，以避免额外后台工作和耗电。";
+"Samples per-app network usage in the background, which may increase energy use." = "在后台采样每个 App 的网络使用量，可能会增加耗电。";
+"Proxy controller" = "代理控制器";
+"Apps that used bandwidth in the last 60 seconds" = "最近 60 秒使用过带宽的 App";
+"Hidden apps" = "已隐藏的 App";
+"Main window view" = "主窗口视图";
+"Default" = "默认";
+"Menu bar rates" = "菜单栏速率";
+"Colors" = "颜色";
+"Automatic uses the colors of the selected main window view." = "“自动”使用所选主窗口视图的颜色。";
+"Menu bar indicators" = "菜单栏指示器";
+"Menu bar preview" = "菜单栏预览";
+"Main window sections" = "主窗口分区";
+"Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." = "拖动以重新排序。“仪表”从上到下填充各列。每个视图保留自己的顺序。在此切换的分区也会在其所属面板中切换。";
+"Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." = "拖动以重新排序。每个视图保留自己的顺序。在此切换的分区也会在其所属面板中切换。";
+"Drag to reorder" = "拖动以重新排序";
+"Automatic" = "自动";
+"Custom" = "自定义";
+"Green" = "绿色";
+"Blue" = "蓝色";
+"Orange" = "橙色";
+"Red" = "红色";
+"Yellow" = "黄色";
+"Teal" = "青色";
+"Purple" = "紫色";
+"Pink" = "粉色";
+"White" = "白色";
+"Black" = "黑色";
+"Rename “%@”" = "重命名“%@”";
+"Quiet" = "简洁";
+"Tiles" = "磁贴";
+"One column, details fold away" = "单列，详情可折叠";
+"Glance first, open what you need" = "先看概览，按需展开";
+"of %@" = "共 %@";
+"%ld nearby" = "附近 %ld 个";
+"Month" = "本月";
+"Profile" = "配置文件";
+"Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." = "拖动以重新排序。“磁贴”会并排放置小分区，因此某个分区可能上移以填满一行。每个视图保留自己的顺序。在此切换的分区也会在其所属面板中切换。";
+"Down" = "下载";
+"Up" = "上传";
+"Sort by %@" = "按%@排序";
+"at %@" = "于 %@";
+"on %@" = "于 %@";
+"in %@" = "于 %@";
+"Last app update %1$@, sampled every %2$@" = "应用上次更新 %1$@，每 %2$@ 采样一次";
+"%@ more" = "另外 %@ 个";
+"Average %@ per minute" = "平均每分钟 %@";
+"Average %@ per hour" = "平均每小时 %@";
+"Average %@ per day" = "平均每天 %@";
+"Average %@ per month" = "平均每月 %@";
+"Traffic rate, last 4 minutes" = "流量速率，最近 4 分钟";
+"Now" = "当前";
+"Connections" = "连接";
+"%@ more hosts" = "另外 %@ 个主机";
+"%@ more services" = "另外 %@ 个服务";
+"%@ more apps" = "另外 %@ 个应用";
+"Click a host, service or app to see only its connections" = "点按主机、服务或应用，只查看它的连接";
+"Show all connections" = "显示所有连接";
+"Show all" = "全部显示";
+"Show lists" = "显示列表";
+"1 connection" = "1 个连接";
+"%@ connections" = "%@ 个连接";
+"1 connection of this host" = "此主机的 1 个连接";
+"%@ connections of this host" = "此主机的 %@ 个连接";
+"1 connection of this service" = "此服务的 1 个连接";
+"%@ connections of this service" = "此服务的 %@ 个连接";
+"1 connection of this app" = "此应用的 1 个连接";
+"%@ connections of this app" = "此应用的 %@ 个连接";
+"Since opening %@" = "打开以来 %@";
+"Paused at %@" = "已于 %@ 暂停";
+"Measuring since %1$@ (%2$@)" = "自 %1$@ 起测量（%2$@）";
+"This test, %@" = "本次测试，%@";
+"Last test" = "最近一次测试";
+"Last %@ tests" = "最近 %@ 次测试";
+"Average %@" = "平均 %@";
+"Best %@" = "最佳 %@";
+"Duration" = "用时";

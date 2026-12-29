@@ -25,9 +25,7 @@
 "Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list." = "Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list.";
 "Statistics" = "Statistics";
 "Collect historical statistics" = "Collect historical statistics";
-"Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." = "Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis.";
 "Collect app statistics" = "Collect app statistics";
-"App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." = "App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background.";
 "Appearance" = "Appearance";
 "Upload arrow ↑" = "Upload arrow ↑";
 "Download arrow ↓" = "Download arrow ↓";
@@ -102,7 +100,6 @@
 "To" = "To";
 "Cancel" = "Cancel";
 "Apply" = "Apply";
-"Change" = "Change";
 "Done" = "Done";
 "Save" = "Save";
 "Clear" = "Clear";
@@ -160,7 +157,6 @@
 "Queries your OPNsense router via its REST API over HTTPS. Auto uses the current default gateway. If the web interface uses plain HTTP or a different port, enter the full URL (e.g. http://192.168.1.1 or https://192.168.1.1:8443). Requires an API key and secret configured in OPNsense." = "Queries your OPNsense router via its REST API over HTTPS. Auto uses the current default gateway. If the web interface uses plain HTTP or a different port, enter the full URL (e.g. http://192.168.1.1 or https://192.168.1.1:8443). Requires an API key and secret configured in OPNsense.";
 "Queries your OpenWRT router via ubus JSON-RPC over HTTPS. Auto uses the current default gateway, which may be the wrong router on dual-router setups. Set a fixed OpenWRT IP or URL if needed — for plain HTTP, enter http://<IP>. Requires the router's admin credentials and the uhttpd-mod-ubus package." = "Queries your OpenWRT router via ubus JSON-RPC over HTTPS. Auto uses the current default gateway, which may be the wrong router on dual-router setups. Set a fixed OpenWRT IP or URL if needed — for plain HTTP, enter http://<IP>. Requires the router's admin credentials and the uhttpd-mod-ubus package.";
 "Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller." = "Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller.";
-"Recent results saved on this Mac. Add notes to remember the exact place." = "Recent results saved on this Mac. Add notes to remember the exact place.";
 "Release Notes ↗" = "Release Notes ↗";
 "Release Page ↗" = "Release Page ↗";
 "Released under the" = "Released under the";
@@ -192,14 +188,12 @@
 "Not enough statistics yet" = "Not enough statistics yet";
 "Statistics collection is off" = "Statistics collection is off";
 "Previewing generated sample statistics for the last year. Live collection continues with your current preferences." = "Previewing generated sample statistics for the last year. Live collection continues with your current preferences.";
-"Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every %@." = "Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every %@.";
 "Adapter statistics are being collected. App statistics are currently disabled." = "Adapter statistics are being collected. App statistics are currently disabled.";
 "Statistics collection is disabled in Preferences." = "Statistics collection is disabled in Preferences.";
 "Keep NetFluss running for a while and this view will fill in with adapter and app history." = "Keep NetFluss running for a while and this view will fill in with adapter and app history.";
 "Enable statistics in Preferences to start collecting preset and custom date range network history." = "Enable statistics in Preferences to start collecting preset and custom date range network history.";
 "Collecting since %@" = "Collecting since %@";
 "Last adapter update %@" = "Last adapter update %@";
-"Last app update %@" = "Last app update %@";
 "Peak" = "Peak";
 "Avg" = "Avg";
 "Last Hour" = "Last Hour";
@@ -223,10 +217,8 @@
 "Server" = "Server";
 "Waiting for a server selection" = "Waiting for a server selection";
 "Started" = "Started";
-"Started %@" = "Started %@";
 "Not started" = "Not started";
 "Finished" = "Finished";
-"Finished %@" = "Finished %@";
 "In progress" = "In progress";
 "Notes" = "Notes";
 "Error" = "Error";
@@ -334,8 +326,6 @@
 "Dashboard (basic)" = "Dashboard (basic)";
 "Clear custom date range" = "Clear custom date range";
 
-"Apps to Hide…" = "Apps to Hide…";
-"Apps to Hide (%d)…" = "Apps to Hide (%d)…";
 
 
 /* VPN (v2.4) */
@@ -375,11 +365,9 @@
 "Copied to clipboard." = "Copied to clipboard.";
 "If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output." = "If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output.";
 
-"When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." = "When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list.";
 
 // MARK: - Network Slice (2.5)
 "Network Slice" = "Network Slice";
-"Who your Mac is talking to right now." = "Who your Mac is talking to right now.";
 "Traffic Rate" = "Traffic Rate";
 "Network Hosts" = "Network Hosts";
 "Services" = "Services";
@@ -397,7 +385,6 @@
 "Protocol" = "Protocol";
 "Service" = "Service";
 "Back" = "Back";
-"%d connections" = "%d connections";
 
 // MARK: - Network Slice hosts mode toggle (2.5)
 "Live view — traffic from the last few seconds." = "Live view — traffic from the last few seconds.";
@@ -776,3 +763,99 @@
 "Unsupported profile type." = "Unsupported profile type.";
 "The profile's files are incomplete or unsafe." = "The profile's files are incomplete or unsafe.";
 "Disconnect it first, then import again." = "Disconnect it first, then import again.";
+"Instrument" = "Instrument";
+"Classic" = "Classic";
+"Everything in one wide view" = "Everything in one wide view";
+"One narrow column" = "One narrow column";
+"Last 60 seconds" = "Last 60 seconds";
+"Last 60 seconds, peak ↓ %@ ↑ %@" = "Last 60 seconds, peak ↓ %@ ↑ %@";
+"Since %@" = "Since %@";
+"Show all %ld networks" = "Show all %ld networks";
+"Show fewer" = "Show fewer";
+"Close" = "Close";
+"Startup" = "Startup";
+"Measurement" = "Measurement";
+"Updates and privacy" = "Updates and privacy";
+"Location" = "Location";
+"Privileged helper" = "Privileged helper";
+"Totals" = "Totals";
+"Drag to change the order in the main window." = "Drag to change the order in the main window.";
+"The Download and Upload summary and the menu bar use only the adapters switched on here." = "The Download and Upload summary and the menu bar use only the adapters switched on here.";
+"Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." = "Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic.";
+"Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." = "Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use.";
+"Samples per-app network usage in the background, which may increase energy use." = "Samples per-app network usage in the background, which may increase energy use.";
+"Proxy controller" = "Proxy controller";
+"Apps that used bandwidth in the last 60 seconds" = "Apps that used bandwidth in the last 60 seconds";
+"Hidden apps" = "Hidden apps";
+"Main window view" = "Main window view";
+"Default" = "Default";
+"Menu bar rates" = "Menu bar rates";
+"Colors" = "Colors";
+"Automatic uses the colors of the selected main window view." = "Automatic uses the colors of the selected main window view.";
+"Menu bar indicators" = "Menu bar indicators";
+"Menu bar preview" = "Menu bar preview";
+"Main window sections" = "Main window sections";
+"Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." = "Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane.";
+"Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." = "Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane.";
+"Drag to reorder" = "Drag to reorder";
+"Automatic" = "Automatic";
+"Custom" = "Custom";
+"Green" = "Green";
+"Blue" = "Blue";
+"Orange" = "Orange";
+"Red" = "Red";
+"Yellow" = "Yellow";
+"Teal" = "Teal";
+"Purple" = "Purple";
+"Pink" = "Pink";
+"White" = "White";
+"Black" = "Black";
+"Rename “%@”" = "Rename “%@”";
+"Quiet" = "Quiet";
+"Tiles" = "Tiles";
+"One column, details fold away" = "One column, details fold away";
+"Glance first, open what you need" = "Glance first, open what you need";
+"of %@" = "of %@";
+"%ld nearby" = "%ld nearby";
+"Month" = "Month";
+"Profile" = "Profile";
+"Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." = "Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane.";
+"Down" = "Down";
+"Up" = "Up";
+"Sort by %@" = "Sort by %@";
+"at %@" = "at %@";
+"on %@" = "on %@";
+"in %@" = "in %@";
+"Last app update %1$@, sampled every %2$@" = "Last app update %1$@, sampled every %2$@";
+"%@ more" = "%@ more";
+"Average %@ per minute" = "Average %@ per minute";
+"Average %@ per hour" = "Average %@ per hour";
+"Average %@ per day" = "Average %@ per day";
+"Average %@ per month" = "Average %@ per month";
+"Traffic rate, last 4 minutes" = "Traffic rate, last 4 minutes";
+"Now" = "Now";
+"Connections" = "Connections";
+"%@ more hosts" = "%@ more hosts";
+"%@ more services" = "%@ more services";
+"%@ more apps" = "%@ more apps";
+"Click a host, service or app to see only its connections" = "Click a host, service or app to see only its connections";
+"Show all connections" = "Show all connections";
+"Show all" = "Show all";
+"Show lists" = "Show lists";
+"1 connection" = "1 connection";
+"%@ connections" = "%@ connections";
+"1 connection of this host" = "1 connection of this host";
+"%@ connections of this host" = "%@ connections of this host";
+"1 connection of this service" = "1 connection of this service";
+"%@ connections of this service" = "%@ connections of this service";
+"1 connection of this app" = "1 connection of this app";
+"%@ connections of this app" = "%@ connections of this app";
+"Since opening %@" = "Since opening %@";
+"Paused at %@" = "Paused at %@";
+"Measuring since %1$@ (%2$@)" = "Measuring since %1$@ (%2$@)";
+"This test, %@" = "This test, %@";
+"Last test" = "Last test";
+"Last %@ tests" = "Last %@ tests";
+"Average %@" = "Average %@";
+"Best %@" = "Best %@";
+"Duration" = "Duration";

@@ -41,15 +41,7 @@ final class PreferencesWindowController: NSObject, NSWindowDelegate {
                 .environmentObject(PreferencesNetworkState(monitor: monitor))
                 .environmentObject(VPNManager.shared)
         }
-        let hosting = NSHostingController(rootView: view)
-        hosting.sizingOptions = []
-
-        let window = NSWindow(contentViewController: hosting)
-        window.title = L10n.text("Preferences")
-        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-        window.setContentSize(NSSize(width: 840, height: 680))
-        window.minSize = NSSize(width: 720, height: 520)
-        window.maxSize = NSSize(width: 1100, height: 10000)
+        let window = Self.makeWindow(content: view)
         window.isReleasedWhenClosed = false
         window.animationBehavior = .none
         window.delegate = self
@@ -59,6 +51,26 @@ final class PreferencesWindowController: NSObject, NSWindowDelegate {
         NSApp.activate(ignoringOtherApps: true)
 
         self.window = window
+    }
+
+    static func makeWindow(content: some View) -> NSWindow {
+        let hosting = NSHostingController(rootView: content)
+        hosting.sizingOptions = []
+
+        let window = NSWindow(contentViewController: hosting)
+        window.title = L10n.text("Preferences")
+        // The tabs sit in the title bar. The empty toolbar makes it tall enough
+        // for them and centres the window buttons in it.
+        window.styleMask = [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView]
+        window.titleVisibility = .hidden
+        window.titlebarAppearsTransparent = true
+        window.toolbar = NSToolbar()
+        window.toolbarStyle = .unified
+        let available = (NSScreen.main ?? NSScreen.screens.first)?.visibleFrame.size ?? NSSize(width: 1032, height: 740)
+        window.setContentSize(NSSize(width: min(1032, available.width - 40), height: min(740, available.height - 40)))
+        window.minSize = NSSize(width: 720, height: 520)
+        window.maxSize = NSSize(width: 1200, height: 10000)
+        return window
     }
 
     func windowWillClose(_ notification: Notification) {

@@ -87,10 +87,23 @@ Netfluss is a pure-SwiftPM macOS menu bar app. Its only third-party dependency i
 | `AppState.swift` | Owns `NetworkMonitor` + `StatusBarController`; registers all `UserDefaults` defaults |
 | `NetworkMonitor.swift` | `@MainActor ObservableObject`; drives a `DispatchSourceTimer`; publishes `adapters`, `totals`, `topApps`, IP addresses, DNS state |
 | `StatusBarController.swift` | Owns `NSStatusItem` + `NSPopover`; subscribes to `monitor.$totals` via Combine; handles menu bar label vs icon mode |
-| `MenuBarView.swift` | SwiftUI popover content (header totals, adapter cards in a ScrollView capped at 6, IP section, DNS switcher, Top Apps) |
-| `PreferencesView.swift` | SwiftUI `Form` inside an `NSWindow` managed by `PreferencesWindowController` |
+| `MainWindowStyle.swift` | The main window views (`mainWindowStyle`: `instrument`, the default, `quiet`, `tiles` or `classic`), and per view: section order key, default order, popover height key. Also the pure layouts `InstrumentLayout` and `TilesLayout`. `PopoverSection.isEnabled` / `setEnabled` map a section to its preference |
+| `MainWindowParts.swift`, `MainWindowSections.swift`, `RateGraph.swift` | What Instrument, Quiet and Tiles share: window scaffold (height, scrolling, resize grip), `MainWindowLook` (number font, track and line colours), and per section what it shows, when it warns and what a click does. The views only arrange these; Classic has its own |
+| `InstrumentView.swift`, `InstrumentSections.swift` | The Instrument view: rates and 60 s graph on top, network flow, then the sections in up to three columns |
+| `QuietView.swift` | The Quiet view: one 360 pt column; DNS, Wi-Fi and VPN fold away, one open at a time (`quietOpenSection`) |
+| `TilesView.swift` | The Tiles view: 404 pt wide, tiles in one or two columns; DNS, Wi-Fi and VPN open a page in place of the tiles |
+| `MenuBarView.swift` | The Classic view: one 340 pt column (header totals, adapter cards in a ScrollView capped at 6, IP section, DNS switcher, Top Apps) |
+| `RateHistory.swift` | The last 60 s of total rates for the graph, filled while no window is open |
+| `PreferencesView.swift` | Settings window: tabs in the title bar plus search; one `Preferences…Pane.swift` per tab. The `NSWindow` is made by `PreferencesWindowController` |
+| `StatisticsView.swift`, `StatisticsChart.swift`, `StatisticsTable.swift` | The statistics window: sums and chart on top, adapters and proxy nodes beside the apps below. `StatisticsLayout` says how many lines each list gets |
+| `NetworkSliceView.swift`, `NetworkSliceChart.swift`, `NetworkSliceTables.swift` | The Network Slice window: rates and a 4 min graph on top, hosts, services and apps side by side, every connection below; a click on an entry filters them. Nothing scrolls except "Show all". `NetworkSliceLayout` says how many lines each part gets and how high the window is with them |
+| `NetworkSliceManager.swift` | Rates of the last interval and sums since opening per host, service, app and connection; peaks; reverse DNS and countries, only for the 12 biggest hosts. `NetworkSliceTop` cuts a list to the lines there are and sums up the rest |
+| `SpeedTestView.swift`, `SpeedTestChart.swift`, `SpeedTestTable.swift` | The speed test window: the numbers of one test and all saved tests side by side on top (the curve of the running one instead), the saved tests with their notes below; a click on one shows it at the top. `SpeedTestLayout` says how many lines the table gets, `SpeedTestSubject` which test is at the top |
+| `SpeedTestManager.swift` | Runs M-Lab or Cloudflare in a hidden web page (`Packaging/Resources/SpeedTest`), which must be in a window for that; `receive(_:at:)` takes its reports. Keeps the last 30 results. Never start a test from a unit test: M-Lab publishes the IP address |
+| `FittingWindow.swift`, `DataWindowParts.swift` | What the statistics, the Network Slice and the speed test share: the window that is as high as its content until the user sets a height, figures, bars, sortable headings |
+| `SettingsControls.swift` | The rows, switches, segments, colour menus and reorder list all panes are built from. A new setting also needs an entry in `PreferencesSearch.swift` (a test checks) |
 | `Models.swift` | Value types: `AdapterStatus`, `RateTotals`, `AppTraffic`, `InterfaceSample`, `DNSPreset` |
-| `Themes.swift` | `AppTheme` struct + Dracula/Nord/Solarized presets; `Color(hex:)` extension |
+| `Themes.swift` | `AppTheme` struct + Dracula/Nord/Solarized presets; `Palette` (colours of Instrument, Quiet, Tiles and the settings window, light and dark); `Color(hex:)` extension |
 | `Formatters.swift` | `RateFormatter.formatRate()` — bits vs bytes, auto-scaling |
 | `EncryptedDNS.swift` | DoH/DoT via `NEDNSSettingsManager` (no helper, no proxy): one per-app system config; switching to plain DNS *pauses* it by limiting it to the dummy match domain `paused.netfluss.invalid` instead of removing it, so the user's approval survives (an on-demand Disconnect rule does NOT stop a running config). The user must switch it on in System Settings › Network › VPN & Filters — apps can't. Needs the `dns-settings` entitlement (raw builds report it unavailable). No DNS-over-QUIC: macOS has no native support |
 | `AppUpdater.swift` | Sparkle 2 wrapper: feed = `appcast.xml` on the latest GitHub release (`SUFeedURL`), EdDSA key `SUPublicEDKey` in `Info.plist`; only starts inside a bundled `.app` with that key, otherwise "Check for Updates" opens the releases page |
@@ -120,7 +133,7 @@ Top Apps, app statistics and the Network Slice come from `NetworkStatisticsClien
 
 ### Popover layout constraint
 
-Adapter cards are in a `ScrollView` capped at 6 cards tall (`adapterScrollHeight` in `MenuBarView.swift`). IP addresses and Top Apps are always outside the scroll area. This prevents the popover from growing beyond screen height when many VPN/virtual interfaces are active.
+In the Classic view adapter cards are in a `ScrollView` capped at 6 cards tall (`adapterScrollHeight` in `MenuBarView.swift`). IP addresses and Top Apps are always outside the scroll area. This prevents the popover from growing beyond screen height when many VPN/virtual interfaces are active.
 
 ### Adapter ordering and custom names
 
@@ -128,7 +141,11 @@ Stored in `UserDefaults`:
 - `"adapterOrder"` — `[String]` of BSD names in user-defined order
 - `"adapterCustomNames"` — JSON-encoded `[String: String]` BSD name → custom label
 
-Both are read in `MenuBarView.filteredAdapters()` and `PreferencesView.sortedAdapterRows`.
+Both are read in `MenuBarView.filteredAdapters()`, `NetworkMonitor.listedAdapters` (the other views) and `PreferencesAdaptersPane.swift`.
+
+### Pictures of the windows
+
+`NETFLUSS_SNAPSHOTS=<folder> swift test --filter WindowSnapshotTests` renders the main window, every settings pane, the statistics window, the Network Slice and the speed test with sample data, light and dark.
 
 ## Releasing
 

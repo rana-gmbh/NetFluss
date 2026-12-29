@@ -646,3 +646,14 @@ extension WifiManager: CLLocationManagerDelegate {
         }
     }
 }
+
+#if DEBUG
+extension WifiManager {
+    /// Puts sample data on screen for the window snapshots.
+    func show(networks: [WifiNetwork], locationStatus: WifiLocationStatus = .authorized) {
+        self.networks = networks
+        self.locationStatus = locationStatus
+        currentSSID = networks.first { $0.isCurrent }?.ssid
+    }
+}
+#endif

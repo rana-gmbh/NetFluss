@@ -368,19 +368,10 @@ actor StatisticsStore {
         let nodeTotals = aggregate(items: nodeSource, keys: relevantKeys)
         let timeline = timelinePoints(granularity: timelineGranularity, source: totalsSource, keys: relevantKeys)
 
-        let adapters = topAdapters(from: adapterTotals, customAdapterNames: customAdapterNames)
-        let topDownloadApps = appRows(
-            from: appTotals,
-            hiddenApps: hiddenApps,
-            keyPath: \.downloadBytes
-        )
-        let topUploadApps = appRows(
-            from: appTotals,
-            hiddenApps: hiddenApps,
-            keyPath: \.uploadBytes
-        )
-
-        let nodes = nodeRows(from: nodeTotals)
+        let adapters = list(from: adapterTotals) { resolvedAdapterName(id: $0, customAdapterNames: customAdapterNames) }
+        let apps = list(from: appTotals.filter { !hiddenApps.contains($0.key) })
+        // All of them: they are there to account for a quota.
+        let nodes = list(from: nodeTotals, depth: .max)
 
         return StatisticsReport(
             range: range,
@@ -397,8 +388,7 @@ actor StatisticsStore {
             totalUploadBytes: totalsAmounts.values.reduce(0) { $0 + $1.uploadBytes },
             timeline: timeline,
             adapters: adapters,
-            topDownloadApps: topDownloadApps,
-            topUploadApps: topUploadApps,
+            apps: apps,
             nodes: nodes
         )
     }
@@ -427,12 +417,16 @@ actor StatisticsStore {
         switch granularity {
         case .month:
             var monthlyTotals: [String: StatisticsTrafficAmounts] = [:]
+            var recorded: Set<String> = []
             for key in keys {
-                guard let bucketDate = Self.date(fromDayKey: key, calendar: calendar),
-                      let bucket = source[key]
-                else { continue }
+                guard let bucketDate = Self.date(fromDayKey: key, calendar: calendar) else { continue }
                 let monthKey = Self.monthKey(for: bucketDate, calendar: calendar)
                 var combined = monthlyTotals[monthKey] ?? StatisticsTrafficAmounts()
+                guard let bucket = source[key] else {
+                    monthlyTotals[monthKey] = combined
+                    continue
+                }
+                recorded.insert(monthKey)
                 for amounts in bucket.values {
                     combined.merge(amounts)
                 }
@@ -446,7 +440,8 @@ actor StatisticsStore {
                     id: key,
                     date: date,
                     downloadBytes: totals.downloadBytes,
-                    uploadBytes: totals.uploadBytes
+                    uploadBytes: totals.uploadBytes,
+                    isRecorded: recorded.contains(key)
                 )
             }
         case .minute, .hour, .day:
@@ -462,105 +457,34 @@ actor StatisticsStore {
                 case .month:
                     date = nil
                 }
-                guard let date, let bucket = source[key] else { return nil }
-                let totals = bucket.values.reduce(into: StatisticsTrafficAmounts()) { partial, amounts in
+                guard let date else { return nil }
+                let bucket = source[key]
+                let totals = (bucket ?? [:]).values.reduce(into: StatisticsTrafficAmounts()) { partial, amounts in
                     partial.merge(amounts)
                 }
                 return StatisticsTimelinePoint(
                     id: key,
                     date: date,
                     downloadBytes: totals.downloadBytes,
-                    uploadBytes: totals.uploadBytes
+                    uploadBytes: totals.uploadBytes,
+                    isRecorded: bucket != nil
                 )
             }
         }
     }
 
-    private func topAdapters(
+    /// Everything that moved any data.
+    private func list(
         from totals: [String: StatisticsTrafficAmounts],
-        customAdapterNames: [String: String]
-    ) -> [StatisticsAdapterRow] {
-        var rows: [StatisticsAdapterRow] = []
-        rows.reserveCapacity(totals.count)
-        for (key, amounts) in totals {
-            rows.append(
-                StatisticsAdapterRow(
-                    id: key,
-                    name: resolvedAdapterName(id: key, customAdapterNames: customAdapterNames),
-                    downloadBytes: amounts.downloadBytes,
-                    uploadBytes: amounts.uploadBytes
-                )
-            )
-        }
-
-        let sorted = rows.sorted { lhs, rhs in
-            lhs.totalBytes == rhs.totalBytes
-                ? lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
-                : lhs.totalBytes > rhs.totalBytes
-        }
-
-        guard sorted.count > 5 else { return sorted }
-
-        let top = Array(sorted.prefix(5))
-        let overflow = sorted.dropFirst(5)
-        let overflowDownload = overflow.reduce(0) { $0 + $1.downloadBytes }
-        let overflowUpload = overflow.reduce(0) { $0 + $1.uploadBytes }
-
-        guard overflowDownload > 0 || overflowUpload > 0 else { return top }
-
-        return top + [
-            StatisticsAdapterRow(
-                id: "other",
-                name: "Other",
-                downloadBytes: overflowDownload,
-                uploadBytes: overflowUpload
-            )
-        ]
-    }
-
-    private func appRows(
-        from totals: [String: StatisticsTrafficAmounts],
-        hiddenApps: Set<String>,
-        keyPath: KeyPath<StatisticsTrafficAmounts, UInt64>
-    ) -> [StatisticsAppRow] {
-        var rows: [StatisticsAppRow] = []
-        rows.reserveCapacity(totals.count)
-
-        for (key, amounts) in totals {
-            let bytes = amounts[keyPath: keyPath]
-            guard !hiddenApps.contains(key), bytes > 0 else { continue }
-            rows.append(StatisticsAppRow(id: key, name: key, bytes: bytes))
-        }
-
-        return rows
-            .sorted { lhs, rhs in
-                lhs.bytes == rhs.bytes
-                    ? lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
-                    : lhs.bytes > rhs.bytes
-            }
-            .prefix(10)
-            .map { $0 }
-    }
-
-    /// Every node that moved anything, biggest first. Unlike apps this is not
-    /// capped at ten: the point is to account for a quota, and a truncated list
-    /// would not add up to the total the user is trying to reconcile.
-    private func nodeRows(from totals: [String: StatisticsTrafficAmounts]) -> [StatisticsNodeRow] {
-        totals
-            .compactMap { key, amounts -> StatisticsNodeRow? in
-                guard amounts.totalBytes > 0 else { return nil }
-                return StatisticsNodeRow(
-                    id: key,
-                    name: key,
-                    downloadBytes: amounts.downloadBytes,
-                    uploadBytes: amounts.uploadBytes
-                )
-            }
-            .sorted { lhs, rhs in
-                lhs.totalBytes == rhs.totalBytes
-                    ? lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
-                    : lhs.totalBytes > rhs.totalBytes
-            }
+        depth: Int = 40,
+        name: (String) -> String = { $0 }
+    ) -> StatisticsList {
+        StatisticsList(
+            totals.compactMap { key, amounts in
+                amounts.totalBytes > 0 ? StatisticsRow(id: key, name: name(key), amounts: amounts) : nil
+            },
+            depth: depth
+        )
     }
 
     private func resolvedAdapterName(id: String, customAdapterNames: [String: String]) -> String {
@@ -800,9 +724,10 @@ actor StatisticsStore {
     }
 
     private static func customRangeTitle(from start: Date, to end: Date) -> String {
-        let startText = start.formatted(date: .abbreviated, time: .shortened)
-        let endText = end.formatted(date: .abbreviated, time: .shortened)
-        return "\(startText) – \(endText)"
+        // Whole days, and today up to now.
+        let style = Date.FormatStyle(date: .abbreviated, time: .omitted, locale: AppLanguage.selected.regionalLocale)
+        let days = [start.formatted(style), end.formatted(style)]
+        return days[0] == days[1] ? days[0] : days.joined(separator: " – ")
     }
 
     private static func bucketTitle(for granularity: StatisticsTimelineGranularity) -> String {

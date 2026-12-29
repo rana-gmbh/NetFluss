@@ -288,7 +288,10 @@ enum PopoverSection: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    static func resolvedOrder(from raw: [String]?) -> [PopoverSection] {
+    static func resolvedOrder(
+        from raw: [String]?,
+        defaultOrder: [PopoverSection] = PopoverSection.defaultOrder
+    ) -> [PopoverSection] {
         guard let raw, !raw.isEmpty else { return defaultOrder }
         var seen = Set<PopoverSection>()
         var ordered: [PopoverSection] = []

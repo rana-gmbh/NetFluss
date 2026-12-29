@@ -25,9 +25,7 @@
 "Tunnel adapters such as utun, tun, tap, ipsec, and ppp are excluded from totals but remain visible in the adapter list." = "Les adaptateurs tunnel comme utun, tun, tap, ipsec et ppp sont exclus des totaux, mais restent visibles dans la liste des adaptateurs.";
 "Statistics" = "Statistiques";
 "Collect historical statistics" = "Collecter l'historique des statistiques";
-"Disabled by default to avoid extra background work and energy use. When enabled, NetFluss keeps hourly and daily rollups for adapters and optional app traffic analysis." = "Désactivé par défaut pour éviter un travail en arrière-plan et une consommation d'énergie supplémentaires. Si cette option est activée, NetFluss conserve des cumuls horaires et quotidiens pour les adaptateurs et, en option, une analyse du trafic par app.";
 "Collect app statistics" = "Collecter les statistiques des apps";
-"App statistics are on by default and may increase energy consumption because NetFluss periodically samples per-app network usage in the background." = "Les statistiques des apps sont activées par défaut et peuvent augmenter la consommation d'énergie, car NetFluss échantillonne régulièrement l'utilisation du réseau par app en arrière-plan.";
 "Appearance" = "Apparence";
 "Upload arrow ↑" = "Flèche d'envoi ↑";
 "Download arrow ↓" = "Flèche de téléchargement ↓";
@@ -102,7 +100,6 @@
 "To" = "Au";
 "Cancel" = "Annuler";
 "Apply" = "Appliquer";
-"Change" = "Modifier";
 "Done" = "Terminé";
 "Save" = "Enregistrer";
 "Clear" = "Effacer";
@@ -160,7 +157,6 @@
 "Queries your OPNsense router via its REST API over HTTPS. Auto uses the current default gateway. If the web interface uses plain HTTP or a different port, enter the full URL (e.g. http://192.168.1.1 or https://192.168.1.1:8443). Requires an API key and secret configured in OPNsense." = "Interroge votre routeur OPNsense via son API REST en HTTPS. « Auto » utilise la passerelle par défaut actuelle. Si l'interface web utilise HTTP simple ou un autre port, saisissez l'URL complète (p. ex. http://192.168.1.1 ou https://192.168.1.1:8443). Nécessite une clé et un secret d'API configurés dans OPNsense.";
 "Queries your OpenWRT router via ubus JSON-RPC over HTTPS. Auto uses the current default gateway, which may be the wrong router on dual-router setups. Set a fixed OpenWRT IP or URL if needed — for plain HTTP, enter http://<IP>. Requires the router's admin credentials and the uhttpd-mod-ubus package." = "Interroge votre routeur OpenWRT via ubus JSON-RPC en HTTPS. « Auto » utilise la passerelle par défaut actuelle, qui peut être le mauvais routeur dans une configuration à deux routeurs. Indiquez si besoin une IP ou une URL OpenWRT fixe — pour HTTP simple, saisissez http://<IP>. Nécessite les identifiants administrateur du routeur et le paquet uhttpd-mod-ubus.";
 "Queries your UniFi gateway via its local API (HTTPS). Requires a local admin account on the UniFi controller." = "Interroge votre passerelle UniFi via son API locale (HTTPS). Nécessite un compte administrateur local sur le contrôleur UniFi.";
-"Recent results saved on this Mac. Add notes to remember the exact place." = "Résultats récents enregistrés sur ce Mac. Ajoutez des notes pour vous rappeler le lieu exact.";
 "Release Notes ↗" = "Notes de version ↗";
 "Release Page ↗" = "Page de la version ↗";
 "Released under the" = "Publié sous la";
@@ -192,14 +188,12 @@
 "Not enough statistics yet" = "Pas encore assez de statistiques";
 "Statistics collection is off" = "La collecte des statistiques est désactivée";
 "Previewing generated sample statistics for the last year. Live collection continues with your current preferences." = "Aperçu de statistiques d'exemple générées pour l'année écoulée. La collecte en direct continue selon vos préférences actuelles.";
-"Adapter statistics are collected continuously while NetFluss runs. App statistics are sampled every %@." = "Les statistiques des adaptateurs sont collectées en continu tant que NetFluss est ouvert. Intervalle d'échantillonnage des statistiques des apps : %@.";
 "Adapter statistics are being collected. App statistics are currently disabled." = "Les statistiques des adaptateurs sont collectées. Les statistiques des apps sont actuellement désactivées.";
 "Statistics collection is disabled in Preferences." = "La collecte des statistiques est désactivée dans les Préférences.";
 "Keep NetFluss running for a while and this view will fill in with adapter and app history." = "Laissez NetFluss tourner un moment : cette vue se remplira avec l'historique des adaptateurs et des apps.";
 "Enable statistics in Preferences to start collecting preset and custom date range network history." = "Activez les statistiques dans les Préférences pour commencer à collecter l'historique réseau, par période prédéfinie ou personnalisée.";
 "Collecting since %@" = "Collecte depuis %@";
 "Last adapter update %@" = "Dernière mise à jour des adaptateurs : %@";
-"Last app update %@" = "Dernière mise à jour des apps : %@";
 "Peak" = "Pic";
 "Avg" = "Moy.";
 "Last Hour" = "Dernière heure";
@@ -223,10 +217,8 @@
 "Server" = "Serveur";
 "Waiting for a server selection" = "En attente de la sélection d'un serveur";
 "Started" = "Démarré";
-"Started %@" = "Démarré %@";
 "Not started" = "Non démarré";
 "Finished" = "Terminé";
-"Finished %@" = "Terminé %@";
 "In progress" = "En cours";
 "Notes" = "Notes";
 "Error" = "Erreur";
@@ -334,8 +326,6 @@
 "Dashboard (basic)" = "Tableau de bord (simple)";
 "Clear custom date range" = "Effacer la période personnalisée";
 
-"Apps to Hide…" = "Apps à masquer…";
-"Apps to Hide (%d)…" = "Apps à masquer (%d)…";
 
 
 /* VPN (v2.4) */
@@ -375,11 +365,9 @@
 "Copied to clipboard." = "Copié dans le presse-papiers.";
 "If a VPN connection fails, copy this log and send it — it records the bundled tools, their architecture, and the connection tool's full output." = "Si une connexion VPN échoue, copiez ce journal et envoyez-le — il indique les outils intégrés, leur architecture et la sortie complète de l'outil de connexion.";
 
-"When enabled, VPN/tunnel adapters (utun, tun, tap, ipsec, ppp) are excluded from totals. Loopback and AirDrop are always excluded, since they never carry internet traffic. All adapters remain visible in the adapter list." = "Si cette option est activée, les adaptateurs VPN/tunnel (utun, tun, tap, ipsec, ppp) sont exclus des totaux. Le bouclage et AirDrop sont toujours exclus, car ils ne transportent jamais de trafic Internet. Tous les adaptateurs restent visibles dans la liste des adaptateurs.";
 
 // MARK: - Network Slice (2.5)
 "Network Slice" = "Network Slice";
-"Who your Mac is talking to right now." = "Avec qui votre Mac communique en ce moment.";
 "Traffic Rate" = "Débit du trafic";
 "Network Hosts" = "Hôtes réseau";
 "Services" = "Services";
@@ -397,7 +385,6 @@
 "Protocol" = "Protocole";
 "Service" = "Service";
 "Back" = "Retour";
-"%d connections" = "%d connexions";
 
 // MARK: - Network Slice hosts mode toggle (2.5)
 "Live view — traffic from the last few seconds." = "Vue en direct — trafic des dernières secondes.";
@@ -776,3 +763,99 @@
 "Unsupported profile type." = "Type de profil non pris en charge.";
 "The profile's files are incomplete or unsafe." = "Les fichiers du profil sont incomplets ou dangereux.";
 "Disconnect it first, then import again." = "Déconnectez-le d'abord, puis importez à nouveau.";
+"Instrument" = "Instrument";
+"Classic" = "Classique";
+"Everything in one wide view" = "Tout dans une vue large";
+"One narrow column" = "Une colonne étroite";
+"Last 60 seconds" = "60 dernières secondes";
+"Last 60 seconds, peak ↓ %@ ↑ %@" = "60 dernières secondes, pic ↓ %@ ↑ %@";
+"Since %@" = "Depuis %@";
+"Show all %ld networks" = "Afficher les %ld réseaux";
+"Show fewer" = "Afficher moins";
+"Close" = "Fermer";
+"Startup" = "Démarrage";
+"Measurement" = "Mesure";
+"Updates and privacy" = "Mises à jour et confidentialité";
+"Location" = "Localisation";
+"Privileged helper" = "Assistant privilégié";
+"Totals" = "Totaux";
+"Drag to change the order in the main window." = "Faites glisser pour changer l'ordre dans la fenêtre principale.";
+"The Download and Upload summary and the menu bar use only the adapters switched on here." = "Le résumé Téléchargement/Envoi et la barre des menus n'utilisent que les adaptateurs activés ici.";
+"Leaves out utun, tun, tap, ipsec and ppp. Loopback and AirDrop never count, since they carry no internet traffic." = "Ignore utun, tun, tap, ipsec et ppp. Le bouclage et AirDrop ne sont jamais comptés, car ils ne transportent pas de trafic Internet.";
+"Keeps hourly and daily totals for each adapter. Off by default to avoid extra background work and energy use." = "Conserve des totaux horaires et quotidiens pour chaque adaptateur. Désactivé par défaut pour éviter un travail en arrière-plan et une consommation d'énergie supplémentaires.";
+"Samples per-app network usage in the background, which may increase energy use." = "Échantillonne l'utilisation du réseau par app en arrière-plan, ce qui peut augmenter la consommation d'énergie.";
+"Proxy controller" = "Contrôleur de proxy";
+"Apps that used bandwidth in the last 60 seconds" = "Apps ayant utilisé de la bande passante au cours des 60 dernières secondes";
+"Hidden apps" = "Apps masquées";
+"Main window view" = "Vue de la fenêtre principale";
+"Default" = "Par défaut";
+"Menu bar rates" = "Débits dans la barre des menus";
+"Colors" = "Couleurs";
+"Automatic uses the colors of the selected main window view." = "« Automatique » utilise les couleurs de la vue choisie pour la fenêtre principale.";
+"Menu bar indicators" = "Indicateurs de la barre des menus";
+"Menu bar preview" = "Aperçu de la barre des menus";
+"Main window sections" = "Sections de la fenêtre principale";
+"Drag to reorder. Instrument fills its columns from top to bottom. Each view keeps its own order. A section switched here is also switched in its own pane." = "Faites glisser pour réordonner. « Instrument » remplit ses colonnes de haut en bas. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.";
+"Drag to reorder. Each view keeps its own order. A section switched here is also switched in its own pane." = "Faites glisser pour réordonner. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.";
+"Drag to reorder" = "Faire glisser pour réordonner";
+"Automatic" = "Automatique";
+"Custom" = "Personnalisée";
+"Green" = "Vert";
+"Blue" = "Bleu";
+"Orange" = "Orange";
+"Red" = "Rouge";
+"Yellow" = "Jaune";
+"Teal" = "Bleu sarcelle";
+"Purple" = "Violet";
+"Pink" = "Rose";
+"White" = "Blanc";
+"Black" = "Noir";
+"Rename “%@”" = "Renommer « %@ »";
+"Quiet" = "Calme";
+"Tiles" = "Tuiles";
+"One column, details fold away" = "Une colonne, détails repliables";
+"Glance first, open what you need" = "L'essentiel d'abord, le détail à la demande";
+"of %@" = "sur %@";
+"%ld nearby" = "%ld à proximité";
+"Month" = "Mois";
+"Profile" = "Profil";
+"Drag to reorder. Tiles puts small sections side by side, so one can move up to fill a row. Each view keeps its own order. A section switched here is also switched in its own pane." = "Faites glisser pour réordonner. « Tuiles » place les petites sections côte à côte ; l'une d'elles peut donc remonter pour compléter une ligne. Chaque vue garde son propre ordre. Une section activée ou désactivée ici l'est aussi dans son propre panneau.";
+"Down" = "Reçu";
+"Up" = "Envoyé";
+"Sort by %@" = "Trier par %@";
+"at %@" = "à %@";
+"on %@" = "le %@";
+"in %@" = "en %@";
+"Last app update %1$@, sampled every %2$@" = "Dernière mise à jour des apps %1$@, échantillon toutes les %2$@";
+"%@ more" = "%@ de plus";
+"Average %@ per minute" = "Moyenne %@ par minute";
+"Average %@ per hour" = "Moyenne %@ par heure";
+"Average %@ per day" = "Moyenne %@ par jour";
+"Average %@ per month" = "Moyenne %@ par mois";
+"Traffic rate, last 4 minutes" = "Débit, 4 dernières minutes";
+"Now" = "Actuel";
+"Connections" = "Connexions";
+"%@ more hosts" = "%@ hôtes de plus";
+"%@ more services" = "%@ services de plus";
+"%@ more apps" = "%@ apps de plus";
+"Click a host, service or app to see only its connections" = "Cliquez sur un hôte, un service ou une app pour ne voir que ses connexions";
+"Show all connections" = "Afficher toutes les connexions";
+"Show all" = "Tout afficher";
+"Show lists" = "Afficher les listes";
+"1 connection" = "1 connexion";
+"%@ connections" = "%@ connexions";
+"1 connection of this host" = "1 connexion de cet hôte";
+"%@ connections of this host" = "%@ connexions de cet hôte";
+"1 connection of this service" = "1 connexion de ce service";
+"%@ connections of this service" = "%@ connexions de ce service";
+"1 connection of this app" = "1 connexion de cette app";
+"%@ connections of this app" = "%@ connexions de cette app";
+"Since opening %@" = "Depuis l’ouverture %@";
+"Paused at %@" = "En pause depuis %@";
+"Measuring since %1$@ (%2$@)" = "Mesure depuis %1$@ (%2$@)";
+"This test, %@" = "Ce test, %@";
+"Last test" = "Dernier test";
+"Last %@ tests" = "%@ derniers tests";
+"Average %@" = "Moyenne %@";
+"Best %@" = "Record %@";
+"Duration" = "Durée";

@@ -262,8 +262,9 @@ final class PreferenceSearchTests: XCTestCase {
         URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     }
 
+    /// The texts a pane shows: titles, explanations and buttons.
     private func labels(in source: String) -> [String] {
-        let pattern = #/(?:LText|PreferenceNote)\(\s*"((?:[^"\\]|\\.)*)"/#
+        let pattern = #/(?:(?:LText|Settings[A-Z]\w+)\(\s*|(?:note|footer):\s*)"((?:[^"\\]|\\.)*)"/#
         return source.matches(of: pattern).map { String($0.1).replacingOccurrences(of: "\\\"", with: "\"") }
     }
 
@@ -277,12 +278,20 @@ final class PreferenceSearchTests: XCTestCase {
 
     /// Fails when a setting is added to Preferences without being made findable.
     func testEverySettingOnThePanesCanBeFound() throws {
-        let source = try String(contentsOf: repository.appendingPathComponent("Sources/Netfluss/PreferencesView.swift"), encoding: .utf8)
-        let start = try XCTUnwrap(source.range(of: "if selectedPane == .general"))
-        let end = try XCTUnwrap(source.range(of: "private var launchAtLoginControls"))
-        let indexed = Set(PreferenceSearch.entries.map(\.key))
-        for label in labels(in: String(source[start.lowerBound..<end.lowerBound])) where label.count > 2 {
-            XCTAssertTrue(indexed.contains(label), label)
+        // Parts of another setting, or messages that only show at times.
+        let notSettings: Set = [
+            "Edit…", "Default", "Server", "Save credentials",
+            "No recent apps detected yet. Keep Top Apps enabled and check back shortly.",
+            "OpenVPN and WireGuard need macOS 14 or later. IKEv2 and system VPNs still work."
+        ]
+        let sources = repository.appendingPathComponent("Sources/Netfluss")
+        for pane in PreferencePane.allCases {
+            let name = pane.rawValue == "dns" || pane.rawValue == "vpn" ? pane.rawValue.uppercased() : pane.rawValue.prefix(1).uppercased() + pane.rawValue.dropFirst()
+            let source = try String(contentsOf: sources.appendingPathComponent("Preferences\(name)Pane.swift"), encoding: .utf8)
+            let indexed = Set(PreferenceSearch.entries.filter { $0.pane == pane }.map(\.key)).union(notSettings)
+            let found = labels(in: source).filter { $0.count > 2 }
+            XCTAssertFalse(found.isEmpty, "\(name): no labels recognised")
+            for label in found { XCTAssertTrue(indexed.contains(label), "\(name): \(label)") }
         }
     }
 

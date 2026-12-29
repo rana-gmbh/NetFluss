@@ -215,33 +215,83 @@ struct StatisticsTimelinePoint: Identifiable, Sendable {
     let date: Date
     let downloadBytes: UInt64
     let uploadBytes: UInt64
+    /// false = NetFluss wasn't running then, or not collecting.
+    let isRecorded: Bool
 }
 
-struct StatisticsAdapterRow: Identifiable, Sendable {
+/// An adapter, app or proxy node and what it moved.
+struct StatisticsRow: Identifiable, Equatable, Sendable {
     let id: String
     let name: String
-    let downloadBytes: UInt64
-    let uploadBytes: UInt64
-
-    var totalBytes: UInt64 { downloadBytes + uploadBytes }
+    let amounts: StatisticsTrafficAmounts
 }
 
-struct StatisticsAppRow: Identifiable, Sendable {
-    let id: String
-    let name: String
-    let bytes: UInt64
+enum StatisticsSort: CaseIterable, Sendable {
+    case download
+    case upload
+    case total
+
+    func bytes(_ amounts: StatisticsTrafficAmounts) -> UInt64 {
+        switch self {
+        case .download: return amounts.downloadBytes
+        case .upload: return amounts.uploadBytes
+        case .total: return amounts.totalBytes
+        }
+    }
 }
 
-/// A proxy node's totals for the selected range. Shaped like
-/// `StatisticsAdapterRow` because it renders the same way: a quota reader wants
-/// sent and received side by side, not two separate top-ten lists.
-struct StatisticsNodeRow: Identifiable, Sendable {
-    let id: String
-    let name: String
-    let downloadBytes: UInt64
-    let uploadBytes: UInt64
+/// The biggest rows of a list, and what the whole list adds up to. A year can
+/// hold thousands of apps, so the small ones are only there as a sum.
+struct StatisticsList: Equatable, Sendable {
+    struct Rest: Equatable, Sendable {
+        let count: Int
+        let amounts: StatisticsTrafficAmounts
+    }
 
-    var totalBytes: UInt64 { downloadBytes + uploadBytes }
+    /// In no particular order. Holds the `depth` biggest rows of every sort.
+    let rows: [StatisticsRow]
+    let count: Int
+    let total: StatisticsTrafficAmounts
+    private let depth: Int
+
+    init(_ all: [StatisticsRow], depth: Int = 40) {
+        count = all.count
+        total = all.reduce(into: StatisticsTrafficAmounts()) { $0.merge($1.amounts) }
+        self.depth = depth
+        if all.count <= depth {
+            rows = all
+        } else {
+            var kept: [String: StatisticsRow] = [:]
+            for sort in StatisticsSort.allCases {
+                for row in Self.sorted(all, by: sort).prefix(depth) { kept[row.id] = row }
+            }
+            rows = Array(kept.values)
+        }
+    }
+
+    var isEmpty: Bool { count == 0 }
+
+    /// What fits into that many lines: every row, or the biggest ones and a last
+    /// line for the rest.
+    func top(lines: Int, by sort: StatisticsSort) -> (rows: [StatisticsRow], rest: Rest?) {
+        let sorted = Self.sorted(rows, by: sort)
+        guard count > lines || count > rows.count else { return (sorted, nil) }
+        let shown = Array(sorted.prefix(min(max(lines - 1, 1), depth)))
+        let sum = shown.reduce(into: StatisticsTrafficAmounts()) { $0.merge($1.amounts) }
+        return (shown, Rest(count: count - shown.count, amounts: StatisticsTrafficAmounts(
+            downloadBytes: total.downloadBytes - sum.downloadBytes,
+            uploadBytes: total.uploadBytes - sum.uploadBytes
+        )))
+    }
+
+    private static func sorted(_ rows: [StatisticsRow], by sort: StatisticsSort) -> [StatisticsRow] {
+        rows.sorted { lhs, rhs in
+            let left = sort.bytes(lhs.amounts), right = sort.bytes(rhs.amounts)
+            return left == right
+                ? lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
+                : left > right
+        }
+    }
 }
 
 struct StatisticsReport: Sendable {
@@ -257,21 +307,17 @@ struct StatisticsReport: Sendable {
     let lastAppSampleAt: Date?
     let totalDownloadBytes: UInt64
     let totalUploadBytes: UInt64
+    /// Every bucket of the range, also those without data.
     let timeline: [StatisticsTimelinePoint]
-    let adapters: [StatisticsAdapterRow]
-    let topDownloadApps: [StatisticsAppRow]
-    let topUploadApps: [StatisticsAppRow]
-    let nodes: [StatisticsNodeRow]
+    let adapters: StatisticsList
+    let apps: StatisticsList
+    let nodes: StatisticsList
 
     var hasAdapterData: Bool {
-        totalDownloadBytes > 0 || totalUploadBytes > 0 || !adapters.isEmpty || !timeline.isEmpty
+        totalDownloadBytes > 0 || totalUploadBytes > 0 || !adapters.isEmpty || timeline.contains(where: \.isRecorded)
     }
 
     var hasAppData: Bool {
-        !topDownloadApps.isEmpty || !topUploadApps.isEmpty
-    }
-
-    var hasNodeData: Bool {
-        !nodes.isEmpty
+        !apps.isEmpty
     }
 }

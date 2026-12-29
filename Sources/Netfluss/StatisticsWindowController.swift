@@ -18,60 +18,35 @@
 import AppKit
 import SwiftUI
 
-@MainActor
-final class StatisticsWindowController: NSObject, NSWindowDelegate {
+final class StatisticsWindowController: FittingWindowController {
     static let shared = StatisticsWindowController()
 
-    private var window: NSWindow?
-    private var closingWindows: [NSWindow] = []
+    init() {
+        super.init(firstHeight: 640)
+    }
 
     func show(manager: StatisticsManager) {
         NotificationCenter.default.post(name: .closePopover, object: nil)
-
-        if let window, window.isVisible {
-            window.makeKeyAndOrderFront(nil)
-            window.orderFrontRegardless()
-            NSApp.activate(ignoringOtherApps: true)
+        if showAgain() {
             manager.refreshCurrentReport()
             return
         }
-
-        let view = LocalizedRoot {
-            StatisticsView()
-                .environmentObject(manager)
-                .environmentObject(manager.monitoredNetwork)
-                .environment(\.appTheme, .system)
-        }
-        let hosting = NSHostingController(rootView: view)
-        hosting.sizingOptions = []
-
-        let window = NSWindow(contentViewController: hosting)
-        window.title = L10n.text("Statistics")
-        window.styleMask = [.titled, .closable, .miniaturizable, .resizable]
-        window.setContentSize(NSSize(width: 960, height: 720))
-        window.minSize = NSSize(width: 860, height: 620)
-        window.maxSize = NSSize(width: 1440, height: 1400)
-        window.isReleasedWhenClosed = false
-        window.animationBehavior = .none
-        window.delegate = self
+        let window = makeWindow(manager: manager)
         window.center()
-        window.makeKeyAndOrderFront(nil)
-        window.orderFrontRegardless()
-        NSApp.activate(ignoringOtherApps: true)
-
-        self.window = window
+        bringToFront(window)
     }
 
-    func windowWillClose(_ notification: Notification) {
-        guard let closingWindow = notification.object as? NSWindow, closingWindow == window else { return }
-        window = nil
-        closingWindows.append(closingWindow)
-
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { [weak self, weak closingWindow] in
-            guard let self, let closingWindow else { return }
-            closingWindow.delegate = nil
-            closingWindow.contentViewController = nil
-            self.closingWindows.removeAll { $0 === closingWindow }
+    /// Not on screen yet.
+    func makeWindow(manager: StatisticsManager) -> NSWindow {
+        let shape = Shape(
+            title: L10n.text("Statistics"), width: 960,
+            minSize: NSSize(width: StatisticsLayout.minWidth, height: 420), maxWidth: 1440
+        )
+        return makeWindow(shape) { height in
+            LocalizedRoot {
+                StatisticsView(height: height)
+                    .environmentObject(manager)
+            }
         }
     }
 }

@@ -73,33 +73,6 @@ enum SpeedTestPhase: Equatable, Sendable {
     case cancelled
     case failed
 
-    var title: String {
-        switch self {
-        case .idle:
-            return "Ready"
-        case .consentRequired:
-            return "Consent required"
-        case .preparing:
-            return "Preparing"
-        case .discoveringServer:
-            return "Finding server"
-        case .testingLatency:
-            return "Measuring latency"
-        case .testingDownload:
-            return "Testing download"
-        case .testingUpload:
-            return "Testing upload"
-        case .finalizing:
-            return "Finalizing"
-        case .completed:
-            return "Complete"
-        case .cancelled:
-            return "Cancelled"
-        case .failed:
-            return "Failed"
-        }
-    }
-
     var isRunning: Bool {
         switch self {
         case .preparing, .discoveringServer, .testingLatency, .testingDownload, .testingUpload, .finalizing:
@@ -108,6 +81,28 @@ enum SpeedTestPhase: Equatable, Sendable {
             return false
         }
     }
+
+    /// How far a test is, 0 to 1.
+    var progress: Double {
+        switch self {
+        case .idle, .consentRequired, .cancelled, .failed: return 0
+        case .preparing: return 0.08
+        case .discoveringServer: return 0.2
+        case .testingLatency: return 0.34
+        case .testingDownload: return 0.62
+        case .testingUpload: return 0.86
+        case .finalizing: return 0.96
+        case .completed: return 1
+        }
+    }
+}
+
+/// A speed on the way to a result, for the curve of the running test.
+struct SpeedTestSample: Equatable, Sendable {
+    /// Since the test was started.
+    let seconds: TimeInterval
+    let isDownload: Bool
+    let mbps: Double
 }
 
 struct SpeedTestResult: Equatable, Sendable, Codable, Identifiable {
