@@ -111,6 +111,9 @@ struct PreferencesHeader: View {
     /// The height of the title bar of a window with a toolbar.
     static let height: CGFloat = 52
     static let windowButtonsWidth: CGFloat = 82
+    /// Where a window title starts. The tabs bring their own padding, a title needs the
+    /// distance macOS keeps.
+    static let titleLeading = windowButtonsWidth + 14
 
     var body: some View {
         ViewThatFits(in: .horizontal) {

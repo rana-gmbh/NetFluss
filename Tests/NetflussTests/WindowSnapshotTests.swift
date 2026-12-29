@@ -392,6 +392,11 @@ final class WindowSnapshotTests: XCTestCase {
         func wait() { RunLoop.main.run(until: Date().addingTimeInterval(0.7)) }
         wait()
         let content = try XCTUnwrap(window.contentView)
+        let zoom = try XCTUnwrap(window.standardWindowButton(.zoomButton))
+        XCTAssertGreaterThan(
+            PreferencesHeader.titleLeading, zoom.convert(zoom.bounds, to: nil).maxX + 10,
+            "the title keeps clear of the window buttons"
+        )
 
         window.click(x: 850, y: 326)   // Apps: Up
         wait()

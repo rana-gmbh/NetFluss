@@ -384,7 +384,7 @@ private struct StatisticsHeader: View {
             customRangeButton
             SmallIconButton(symbol: "arrow.clockwise", name: "Refresh") { statisticsManager.refreshCurrentReport() }
         }
-        .padding(.leading, PreferencesHeader.windowButtonsWidth)
+        .padding(.leading, PreferencesHeader.titleLeading)
         .padding(.trailing, 14)
         .frame(height: StatisticsLayout.headerHeight)
         .background(Palette.card)

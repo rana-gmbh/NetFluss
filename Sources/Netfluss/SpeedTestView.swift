@@ -295,7 +295,7 @@ private struct SpeedTestHeader: View {
                 .buttonStyle(ProminentButtonStyle())
             }
         }
-        .padding(.leading, PreferencesHeader.windowButtonsWidth)
+        .padding(.leading, PreferencesHeader.titleLeading)
         .padding(.trailing, 14)
         .frame(height: SpeedTestLayout.headerHeight)
         .background(Palette.card)

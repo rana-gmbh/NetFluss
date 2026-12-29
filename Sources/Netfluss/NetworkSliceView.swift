@@ -254,7 +254,7 @@ private struct NetworkSliceHeader: View {
             }
             .buttonStyle(SettingsButtonStyle())
         }
-        .padding(.leading, PreferencesHeader.windowButtonsWidth)
+        .padding(.leading, PreferencesHeader.titleLeading)
         .padding(.trailing, 14)
         .frame(height: NetworkSliceLayout.headerHeight)
         .background(Palette.card)
